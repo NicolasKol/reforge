@@ -47,7 +47,7 @@ A pinned lockfile (`requirements-lock.txt`) is available for reproducible instal
 
 ### Pre-built Data (no LLM calls needed)
 
-Download the [data-v1.0 release](https://github.com/YOUR_USER/reforge/releases/tag/data-v1.0), extract into `docker/local-files/`, and run the notebooks directly.
+Download the [data-v1.0 release](https://github.com/NicolasKol/reforge/releases/tag/data-v1.0), extract into `docker/local-files/`, and run the notebooks directly.
 
 ### Docker (full pipeline)
 
@@ -86,6 +86,8 @@ Test notebooks to investigate join criteria: `data/results/join_health`
 
 Notebook with selected Thesis Figures: `data/results/THESIS_FINAL`
 
+Standalone scripts reproducing the camera-ready paper analyses (§4.3/Figure 4 and §4.4) against the data-v1.0 release: [`data/results/paper_camera_ready`](data/results/paper_camera_ready/README.md)
+
 
 See [data/README.md](data/README.md) for details.
 
@@ -93,9 +95,28 @@ See [data/README.md](data/README.md) for details.
 
 Each worker defines its own scope lock (`LOCK.md`) specifying supported inputs, outputs, non-goals, and extension points. Refer to those files and per-worker READMEs for implementation details.
 
+## Publication
+
+This pipeline and the data-v1.0 release underpin:
+
+> Nicolas Koller and Andreas U. Schmidt. *REFORGE: A Method for Benchmarking LLMs' Reverse
+> Engineering Capabilities in Decompiled Binary Function Naming.* 23rd International
+> Conference on Applied Computing 2026, Lisbon. [arXiv:2607.07738](https://arxiv.org/abs/2607.07738)
+
+```bibtex
+@inproceedings{koller2026reforge,
+  title     = {{REFORGE}: A Method for Benchmarking {LLMs}' Reverse Engineering
+               Capabilities in Decompiled Binary Function Naming},
+  author    = {Koller, Nicolas and Schmidt, Andreas U.},
+  booktitle = {Proceedings of the 23rd International Conference on Applied Computing},
+  year      = {2026},
+  note      = {arXiv:2607.07738}
+}
+```
+
 ## License
 
-TBD
+[MIT](LICENSE)
 
 ## Acknowledgements
 
