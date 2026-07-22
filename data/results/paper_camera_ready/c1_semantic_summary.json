@@ -1,0 +1,93 @@
+{
+  "n_predictions": 4837,
+  "seed": 42,
+  "models": {
+    "codebert": "microsoft/codebert-base",
+    "bge": "BAAI/bge-small-en-v1.5"
+  },
+  "codebert_raw": {
+    "mean_rank1": 0.8982,
+    "mean_top3": 0.908,
+    "baseline_mean": 0.8922,
+    "baseline_p95": 0.9706,
+    "baseline_p99": 0.976,
+    "n_token_f1_zero": 2632,
+    "f1zero_frac_above_baseline_p95": 0.0695,
+    "f1zero_frac_above_baseline_p99": 0.0255,
+    "spearman_vs_token_f1": 0.5547
+  },
+  "codebert_words": {
+    "mean_rank1": 0.9115,
+    "mean_top3": 0.9186,
+    "baseline_mean": 0.9063,
+    "baseline_p95": 0.9754,
+    "baseline_p99": 0.9803,
+    "n_token_f1_zero": 2632,
+    "f1zero_frac_above_baseline_p95": 0.0756,
+    "f1zero_frac_above_baseline_p99": 0.0239,
+    "spearman_vs_token_f1": 0.621
+  },
+  "bge_words": {
+    "mean_rank1": 0.6583,
+    "mean_top3": 0.6981,
+    "baseline_mean": 0.5302,
+    "baseline_p95": 0.6504,
+    "baseline_p99": 0.7372,
+    "n_token_f1_zero": 2632,
+    "f1zero_frac_above_baseline_p95": 0.1926,
+    "f1zero_frac_above_baseline_p99": 0.0479,
+    "spearman_vs_token_f1": 0.8294
+  },
+  "per_model": {
+    "anthropic/claude-sonnet-4.5": {
+      "mean_token_f1": 0.2916,
+      "mean_semantic": 0.9151,
+      "median_token_f1": 0.0,
+      "median_semantic": 0.9689,
+      "n": 692
+    },
+    "openai/gpt-5.1": {
+      "mean_token_f1": 0.2658,
+      "mean_semantic": 0.9087,
+      "median_token_f1": 0.2857,
+      "median_semantic": 0.9657,
+      "n": 692
+    },
+    "deepseek/deepseek-r1-0528": {
+      "mean_token_f1": 0.2639,
+      "mean_semantic": 0.9097,
+      "median_token_f1": 0.0,
+      "median_semantic": 0.9663,
+      "n": 685
+    },
+    "qwen/qwen3-coder": {
+      "mean_token_f1": 0.2462,
+      "mean_semantic": 0.9126,
+      "median_token_f1": 0.0,
+      "median_semantic": 0.9674,
+      "n": 692
+    },
+    "deepseek/deepseek-chat-v3-0324": {
+      "mean_token_f1": 0.227,
+      "mean_semantic": 0.912,
+      "median_token_f1": 0.0,
+      "median_semantic": 0.966,
+      "n": 692
+    },
+    "meta-llama/llama-3.1-70b-instruct": {
+      "mean_token_f1": 0.2218,
+      "mean_semantic": 0.9122,
+      "median_token_f1": 0.0,
+      "median_semantic": 0.9656,
+      "n": 692
+    },
+    "openai/gpt-4o-mini": {
+      "mean_token_f1": 0.1773,
+      "mean_semantic": 0.9101,
+      "median_token_f1": 0.0,
+      "median_semantic": 0.964,
+      "n": 692
+    }
+  },
+  "model_ranking_spearman": 0.0714
+}
