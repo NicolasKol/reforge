@@ -226,25 +226,34 @@ def main():
         }
         print(json.dumps({label: summary[label]}, indent=2))
 
-    # per-model table + ranking concordance (primary variant: codebert_words)
-    prim = "sem_codebert_words"
+    # per-model table + ranking concordance.
+    # PRIMARY variant is bge_words — the paper's reported metric. CodeBERT columns are
+    # kept for reference only; its compressed scale makes per-model means meaningless
+    # (all ~0.91), which is why its ranking Spearman (~0.07) must not be read as the
+    # paper's concordance figure.
+    prim = "sem_bge_words"
     per_model = df.groupby("model").agg(
         mean_token_f1=("token_f1", "mean"),
-        mean_semantic=(prim, "mean"),
+        mean_bge=("sem_bge_words", "mean"),
         median_token_f1=("token_f1", "median"),
-        median_semantic=(prim, "median"),
+        median_bge=("sem_bge_words", "median"),
+        mean_codebert_words=("sem_codebert_words", "mean"),
         n=("token_f1", "size"),
     ).round(4).sort_values("mean_token_f1", ascending=False)
-    print("\n=== per-model: Token F1 vs semantic (codebert_words) ===")
+    print("\n=== per-model: Token F1 vs semantic (primary: bge_words) ===")
     print(per_model.to_string())
-    rank_rho = spearman(per_model.mean_token_f1, per_model.mean_semantic)
-    print(f"\nmodel-ranking Spearman rho (token F1 vs semantic): {rank_rho:.3f}")
     summary["per_model"] = json.loads(per_model.to_json(orient="index"))
-    summary["model_ranking_spearman"] = round(rank_rho, 4)
+    summary["model_ranking_spearman"] = {}
+    for label in ("bge_words", "codebert_words", "codebert_raw"):
+        pm = df.groupby("model").agg(f1=("token_f1", "mean"), sem=(f"sem_{label}", "mean"))
+        rho = round(spearman(pm.f1, pm.sem), 4)
+        summary["model_ranking_spearman"][label] = rho
+        print(f"model-ranking Spearman rho (token F1 vs {label}): {rho}")
+    print("(paper cites the bge_words value)")
 
     # showcase: lexically-zero but semantically apt (for the paper text)
     zero = df[df.token_f1 == 0.0].nlargest(15, prim)
-    print("\n=== token_f1 == 0 but semantically apt (top 15 by codebert_words) ===")
+    print("\n=== token_f1 == 0 but semantically apt (top 15 by bge_words) ===")
     for _, r in zero.iterrows():
         print(f"  {r[prim]:.3f}  pred={r.predicted_name!r:40s} gt={r.ground_truth_name!r}  [{r.model.split('/')[-1]}]")
 
