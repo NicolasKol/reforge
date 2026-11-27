@@ -40,10 +40,17 @@ Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
 pip install -r requirements.txt
 
 # Run tests
-python -m pytest data/tests/ workers/ -q
+python -m pytest data/tests/ app/tests/ workers/ -q
 ```
 
 A pinned lockfile (`requirements-lock.txt`) is available for reproducible installs.
+Everything pipeline stages 2–5 import (`pyelftools`, `pydantic`, `tree-sitter`,
+`tree-sitter-c`) is pinned in every `requirements.txt` to the versions the published
+artifacts were produced with; change them only together with a re-run of those stages.
+
+Some `oracle_dwarf` tests compile fixtures and need a gcc that emits ELF (they skip
+otherwise); others run the oracle in memory on the stored debug binaries under
+`docker/local-files/artifacts/synthetic` and skip when that tree is absent.
 
 ### Pre-built Data (no LLM calls needed)
 

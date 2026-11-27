@@ -1,6 +1,9 @@
-pyelftools>=0.31
+# Pinned: these are the versions the published artifacts were produced
+# with (see workers/oracle_dwarf/LOCK.md v0.1.2).  Change them only together
+# with a full re-run of the stages that import them.
+pyelftools==0.32
 fastapi>=0.115
 uvicorn[standard]>=0.34
-pydantic>=2.10
+pydantic==2.12.5
 pydantic-settings>=2.0
 pytest>=7.0

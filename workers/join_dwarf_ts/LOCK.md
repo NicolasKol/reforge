@@ -211,7 +211,7 @@ synthetic/<name>/<Ox>/<variant>/join_dwarf_ts/alignment_report.json
 |----------------|----------------|-------------------------------|
 | `oracle_dwarf` | v0 schema ≥0.2 | DWARF function targets        |
 | `oracle_ts`    | v0 schema ≥0.1 | Tree-sitter function nodes    |
-| `pydantic`     | ≥ 2.10         | Schema validation             |
+| `pydantic`     | == 2.12.5      | Schema validation             |
 
 ---
 
