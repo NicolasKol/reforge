@@ -1,7 +1,7 @@
 # join_oracles_to_ghidra_decompile v1 — Scope Lock
 
 > **Package name:** `join_oracles_to_ghidra_decompile`
-> **Joiner version:** v1.2
+> **Joiner version:** v1.3
 > **Schema version:** 0.3
 > **Profile ID:** `join-oracles-ghidra-v1`
 
@@ -90,10 +90,20 @@ Three files per `<test_case>/<opt>/<variant>/join_oracles_ghidra/`:
 
 **Primary key:** `binary_sha256` (cross-validated across all sources).
 
+**Address conventions:** DWARF ranges are half-open, `[low_pc, high_pc)`.
+The Ghidra exporter (`ghidra_scripts/ExportDecompJsonl.java`) writes
+`body_start_va = body.getMinAddress()` and `body_end_va =
+body.getMaxAddress()`: the address of the **last byte** of the body,
+i.e. an *inclusive* end (`size_bytes = body.getNumAddresses()`).  The
+join converts each Ghidra body to the half-open interval
+`[body_start_va, body_end_va + 1)` before comparing; `body_end_va` itself
+is stored unchanged.  A one-byte body (`body_start_va == body_end_va`, a
+lone `ret`) is a valid interval.
+
 **Mapping rule:** For each DWARF function with `[low_pc, high_pc)` ranges:
 
-1. Find all Ghidra functions whose `[body_start_va, body_end_va)` overlaps
-   any DWARF interval.
+1. Find all Ghidra functions whose interval `[body_start_va,
+   body_end_va + 1)` overlaps any DWARF interval.
 2. Sum `overlap_bytes` across fragmented DWARF ranges for each candidate.
 3. `pc_overlap_ratio = overlap_bytes / dwarf_total_range_bytes`.
 4. Select best candidate by: max overlap_bytes → min distance to low_pc →
@@ -108,8 +118,21 @@ Three files per `<test_case>/<opt>/<variant>/join_oracles_ghidra/`:
 | `NO_MATCH`       | No overlap or ratio < 0.3           |
 | `NO_RANGE`       | DWARF ranges missing/unusable        |
 
-Ghidra functions with `body_start_va = null` or `body_end_va = null` are
-excluded from the interval index.
+Ghidra functions with `body_start_va = null` or `body_end_va = null`, or
+with `body_end_va < body_start_va`, are excluded from the interval index.
+
+The interval is the hull `[min, max]` of the body: a Ghidra body made of
+several address ranges is treated as one contiguous interval.
+
+**Row invariants** (`core/invariants.py`, recorded in
+`join_report.json → invariant_violations`):
+
+- `exact_pc_overlap_exists` — if any row of the binary is mapped to a
+  Ghidra function, at least one has `pc_overlap_bytes ==
+  dwarf_total_range_bytes`.  No fully covered function in a whole binary
+  means the two address conventions disagree.
+- `tier_implies_name` — a row with a `confidence_tier` has a non-empty
+  `dwarf_function_name`.
 
 ---
 
@@ -169,7 +192,7 @@ available from `oracle_dwarf` schema ≤ 0.2.  In v1:
 | `join_dwarf_ts`               | v0 schema ≥ 0.1 | DWARF↔TS alignment pairs         |
 | `analyzer_ghidra_decompile`   | v1 schema ≥ 1.0 | Ghidra decompiler outputs        |
 | `builder` (receipt)           | v2               | Build provenance                 |
-| `pydantic`                    | ≥ 2.10           | Schema validation                |
+| `pydantic`                    | == 2.12.5        | Schema validation                |
 
 ---
 
@@ -200,3 +223,4 @@ to a future version.
 | v1 → v1.1 | Added eligibility classifier (Phase 0), confidence funnel, quality_weight audit, collision summary. Schema 0.1 → 0.2. |
 | v1.1-fix1 | §6 corrected: HC alignment gate is `overlap_ratio >= 0.95` (code always used 0.95; LOCK had stale `== 1.0`). |
 | v1.1 → v1.2 | Schema 0.2 → 0.3. Pass-through decompiler metrics to JoinedFunctionRow: `cyclomatic`, `asm_insn_count`, `insn_to_c_ratio`, `has_indirect_jumps`, `total_vars_in_func`. Report gains `cyclomatic_percentiles`, `insn_to_c_ratio_percentiles`, `asm_insn_count_percentiles`, `n_has_indirect_jumps` in `DecompilerDistributions`. Added `join_warning_histogram` to report. Added `invariant_violations` audit trail in report JSON. Removed deprecated `_quality_weight_bin`. Added unit tests for `_decompiler_quality_flags`, `_assign_confidence_tier`, `_detect_upstream_collapse`, `_build_collision_summary`. |
+| v1.2 → v1.3 (2026-11) | Two behaviour fixes; **outputs change**. `joiner_version` is `v1.3` (published artifacts: `v1.2`). No schema change (0.3). `join_report.json` / `joined_functions.jsonl` written by v1.2 must be regenerated, not mixed with v1.3 output. **(1) Ghidra body end.** §5 corrected and code changed. Ghidra `body_end_va` is `getMaxAddress()` (last byte, inclusive); §5 and the code read it as an exclusive end. Every Ghidra body was one byte short: `pc_overlap_ratio` was `(N−1)/N` for an N-byte function and never 1.0, so every function of ≤ 9 bytes fell below the 0.9 threshold (`JOINED_WEAK` → BRONZE instead of GOLD/SILVER) and one-byte functions (`body_start_va == body_end_va`) were not indexed at all (`NO_MATCH`, no tier). The interval index is now `[body_start_va, body_end_va + 1)` and one-byte bodies are indexed. On the published corpus (60 binaries): 0 → 700 of 702 joined rows with ratio 1.0; high-confidence yield O0–O3 87.2 / 74.2 / 68.7 / 65.9 % → 87.2 / 85.9 / 75.4 / 72.9 %. **(2) Tier needs a name.** No confidence tier without a ground-truth name. `_assign_confidence_tier` returns `""` when `dwarf_function_name` is empty, whatever the join quality (37 nameless rows were tiered BRONZE in the published corpus and scored against an empty string). Added row invariants `tier_implies_name` and `exact_pc_overlap_exists` (see §5). With `oracle_dwarf` v0.1.2 and (1) the corpus has 0 nameless tiered rows and tiers GOLD / SILVER / BRONZE = 560 / 127 / 15 (published: 495 / 118 / 80). |

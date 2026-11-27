@@ -57,6 +57,13 @@ def _make_ghidra_func(
     is_external: bool = False,
     warnings: list | None = None,
 ) -> dict:
+    """Raw Ghidra function row as ``ExportDecompJsonl.java`` writes it.
+
+    ``body_end`` is the address of the LAST byte of the body
+    (``getMaxAddress()``, inclusive); ``size_bytes`` is
+    ``getNumAddresses()``.  A body equal to the half-open DWARF range
+    ``[low, high)`` therefore has ``body_end == high - 1``.
+    """
     sha = TEST_SHA256
     return {
         "binary_id": sha,
@@ -67,7 +74,7 @@ def _make_ghidra_func(
         "namespace": None,
         "body_start_va": body_start,
         "body_end_va": body_end,
-        "size_bytes": body_end - body_start,
+        "size_bytes": body_end - body_start + 1,
         "is_external_block": is_external,
         "is_thunk": is_thunk,
         "is_import": False,
@@ -99,11 +106,12 @@ class TestImageBaseRebasing:
     def test_rebase_aligns_overlap(
         self, oracle_functions, alignment_pairs,
     ):
-        """DWARF func at 0x401000-0x401030, Ghidra at 0x501000-0x501030
-        with image_base=0x100000 should rebase to 0x401000 and join."""
+        """DWARF func [0x401000, 0x401030), Ghidra body 0x501000..0x50102F
+        (last byte) with image_base=0x100000 should rebase to 0x401000 and
+        join with full overlap."""
         image_base = 0x100000
         ghidra_funcs = [
-            _make_ghidra_func(0x501000, 0x501000, 0x501030, name="FUN_rebased"),
+            _make_ghidra_func(0x501000, 0x501000, 0x50102F, name="FUN_rebased"),
         ]
         ghidra_cfg: list = []
         ghidra_vars: list = []
@@ -113,10 +121,13 @@ class TestImageBaseRebasing:
             image_base=image_base,
         )
 
-        # After rebasing, the Ghidra function should be at 0x401000
+        # After rebasing, the Ghidra function should be at 0x401000.  The
+        # index is half-open: one past the (inclusive) last byte 0x40102F.
         assert len(interval_index) == 1
         assert interval_index[0].body_start == 0x401000
         assert interval_index[0].body_end == 0x401030
+        rebased = next(iter(ghidra_table.values()))
+        assert rebased.body_end_va == 0x40102F
 
         # Build DWARF table and join
         profile = _make_profile()
@@ -127,9 +138,11 @@ class TestImageBaseRebasing:
             dwarf_table, ghidra_table, interval_index, profile,
         )
 
-        # "add" function at 0x401000-0x401030 should get JOINED_STRONG
+        # "add" function [0x401000, 0x401030) should get JOINED_STRONG with
+        # every byte covered
         add_result = next(r for r in results if r.dwarf.name == "add")
         assert add_result.match_kind == "JOINED_STRONG"
+        assert add_result.pc_overlap_bytes == 0x30
         assert add_result.pc_overlap_ratio == 1.0
 
 
@@ -190,8 +203,9 @@ class TestManyToOne:
         }
 
         # Single large Ghidra function covering both DWARF ranges
+        # [0x401000, 0x401040) -> last byte 0x40103F
         ghidra_funcs = [
-            _make_ghidra_func(0x401000, 0x401000, 0x401040, name="FUN_big"),
+            _make_ghidra_func(0x401000, 0x401000, 0x40103F, name="FUN_big"),
         ]
 
         profile = _make_profile()
@@ -246,7 +260,11 @@ class TestNearTieEpsilon:
         ghidra_ranges: list,
         alignment_pairs,
     ):
-        """Helper: one DWARF func, N Ghidra funcs."""
+        """Helper: one DWARF func, N Ghidra funcs.
+
+        ``ghidra_ranges`` are given half-open ``(start, end)`` like the
+        DWARF range, and converted here to Ghidra's inclusive last byte.
+        """
         oracle_functions = {
             "package_name": "oracle_dwarf",
             "oracle_version": "v0",
@@ -274,7 +292,7 @@ class TestNearTieEpsilon:
             ],
         }
         ghidra_funcs = [
-            _make_ghidra_func(r[0], r[0], r[1], name=f"FUN_{i}")
+            _make_ghidra_func(r[0], r[0], r[1] - 1, name=f"FUN_{i}")
             for i, r in enumerate(ghidra_ranges)
         ]
 

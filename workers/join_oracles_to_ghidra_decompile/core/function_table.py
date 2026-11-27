@@ -387,12 +387,18 @@ def build_ghidra_function_table(
         )
         table[fid] = row
 
-        # Interval index — only functions with usable body ranges
-        if has_body and body_start < body_end: #type: ignore
+        # Interval index — only functions with usable body ranges.
+        #
+        # ExportDecompJsonl.java writes body_end_va = body.getMaxAddress(),
+        # i.e. the address of the LAST byte of the body (inclusive), whereas
+        # DWARF high_pc and this index are half-open.  Convert here:
+        # [body_start, body_end_inclusive + 1).  A one-byte body (a lone
+        # `ret`) has body_start == body_end and is a valid interval.
+        if has_body and body_start <= body_end: #type: ignore
             interval_index.append(
                 IntervalEntry(
                     body_start=body_start, #type: ignore
-                    body_end=body_end, #type: ignore
+                    body_end=body_end + 1, #type: ignore
                     function_id=fid,
                 )
             )

@@ -44,18 +44,21 @@ class TestAddressJoin:
         assert len(results) == 4
 
     def test_exact_overlap_joined_strong(self, tables, profile):
-        """add: DWARF [0x401000, 0x401030) == Ghidra [0x401000, 0x401030)."""
+        """add: DWARF [0x401000, 0x401030) == Ghidra 0x401000..0x40102F
+        (inclusive last byte), i.e. every DWARF byte is covered."""
         dt, gt, idx = tables
         results = join_dwarf_to_ghidra(dt, gt, idx, profile)
 
         by_fid = {r.dwarf.function_id: r for r in results}
         r = by_fid["cu0:0x100"]
         assert r.match_kind == "JOINED_STRONG"
-        assert r.pc_overlap_ratio == pytest.approx(1.0)
+        assert r.pc_overlap_bytes == 0x30
+        assert r.pc_overlap_ratio == 1.0
         assert r.ghidra_entry_va == 0x401000
 
     def test_partial_overlap_joined(self, tables, profile):
-        """multiply: DWARF [0x401030, 0x401080) overlaps Ghidra [0x401030, 0x401085)."""
+        """multiply: DWARF [0x401030, 0x401080) overlaps Ghidra
+        0x401030..0x401084 (index entry [0x401030, 0x401085))."""
         dt, gt, idx = tables
         results = join_dwarf_to_ghidra(dt, gt, idx, profile)
 
@@ -85,7 +88,8 @@ class TestAddressJoin:
 
         by_fid = {r.dwarf.function_id: r for r in results}
         r = by_fid["cu0:0x300"]
-        # Ghidra func at 0x401080 with body [0x401080, 0x4010f0)
+        # Ghidra func at 0x401080 with body 0x401080..0x4010ef
+        # (index entry [0x401080, 0x4010f0))
         # DWARF ranges: [0x401080, 0x4010a0) and [0x4010c0, 0x4010e0)
         # Overlap1 = [0x401080, 0x4010a0) = 0x20 = 32 bytes
         # Overlap2 = [0x4010c0, 0x4010e0) = 0x20 = 32 bytes
@@ -133,14 +137,14 @@ class TestAddressJoinEdgeCases:
                 function_id="g1",
                 entry_va=0x1000,
                 body_start_va=0x1000,
-                body_end_va=0x1080,
+                body_end_va=0x107F,   # last byte; index entry ends at 0x1080
                 has_body_range=True,
             ),
             "g2": GhidraFunctionRow(
                 function_id="g2",
                 entry_va=0x1080,
                 body_start_va=0x1080,
-                body_end_va=0x1100,
+                body_end_va=0x10FF,   # last byte; index entry ends at 0x1100
                 has_body_range=True,
             ),
         }
@@ -182,9 +186,10 @@ class TestAddressJoinEdgeCases:
                 function_id="g1",
                 entry_va=0x1050,
                 body_start_va=0x1050,
-                body_end_va=0x10e0,  # overlap = [0x1050, 0x1100) = 0xB0 = 176
+                body_end_va=0x10df,  # last byte; index entry [0x1050, 0x10e0)
                 has_body_range=True,
-                # But DWARF is 0x100 = 256 bytes, so ratio = 176/256 ≈ 0.6875
+                # overlap = [0x1050, 0x10e0) = 0x90 = 144 bytes
+                # DWARF is 0x100 = 256 bytes, so ratio = 144/256 = 0.5625
             ),
         }
         interval_index = [
@@ -194,8 +199,9 @@ class TestAddressJoinEdgeCases:
             dwarf_table, ghidra_table, interval_index, profile,
         )
         r = results[0]
-        # 176/256 ≈ 0.6875 → between 0.3 and 0.9 → JOINED_WEAK
+        # 144/256 = 0.5625 → between 0.3 and 0.9 → JOINED_WEAK
         assert r.match_kind == "JOINED_WEAK"
+        assert r.pc_overlap_bytes == 144
 
     def test_below_weak_threshold(self, profile):
         """Very small overlap → NO_MATCH."""
@@ -215,7 +221,7 @@ class TestAddressJoinEdgeCases:
                 function_id="g1",
                 entry_va=0x1F00,
                 body_start_va=0x1F00,
-                body_end_va=0x2100,
+                body_end_va=0x20FF,   # last byte; index entry ends at 0x2100
                 has_body_range=True,
                 # Overlap = [0x1F00, 0x2000) = 256 bytes
                 # DWARF = 0x1000 = 4096 bytes → ratio = 256/4096 = 0.0625

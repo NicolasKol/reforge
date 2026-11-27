@@ -142,6 +142,7 @@ def build_joined_function_rows(
             hc=hc,
             match_kind=jr.match_kind,
             eligible_for_gold=drow.eligible_for_gold,
+            has_name=bool((drow.name or "").strip()),
         )
 
         # Upstream collapse reason
@@ -238,14 +239,20 @@ def _assign_confidence_tier(
     hc: bool,
     match_kind: str,
     eligible_for_gold: bool,
+    has_name: bool = True,
 ) -> str:
     """Assign a confidence tier label (orthogonal to is_high_confidence).
 
     GOLD   — is_high_confidence is True.
     SILVER — not HC but JOINED_STRONG and gold-eligible.
     BRONZE — JOINED_STRONG or JOINED_WEAK but not gold-eligible.
-    ""     — everything else (NO_RANGE, NO_MATCH, MULTI_MATCH).
+    ""     — everything else (NO_RANGE, NO_MATCH, MULTI_MATCH), and any
+             function without a ground-truth name: a tier is a licence to
+             evaluate a naming prediction, and there is nothing to score
+             a prediction against.
     """
+    if not has_name:
+        return ""
     if hc:
         return "GOLD"
     if match_kind == "JOINED_STRONG" and eligible_for_gold:

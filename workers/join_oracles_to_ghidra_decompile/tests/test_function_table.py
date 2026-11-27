@@ -146,6 +146,8 @@ class TestGhidraImageBaseRebase:
     IMAGE_BASE = 0x100000
 
     def _make_func(self, entry_va, body_start, body_end, name="FUN"):
+        """Raw Ghidra function row.  ``body_end`` is the address of the last
+        byte (``getMaxAddress()``, inclusive), as the exporter writes it."""
         sha = TEST_SHA256
         return {
             "binary_id": sha,
@@ -156,7 +158,11 @@ class TestGhidraImageBaseRebase:
             "namespace": None,
             "body_start_va": body_start,
             "body_end_va": body_end,
-            "size_bytes": body_end - body_start if body_end and body_start else None,
+            "size_bytes": (
+                body_end - body_start + 1
+                if body_end is not None and body_start is not None
+                else None
+            ),
             "is_external_block": False,
             "is_thunk": False,
             "is_import": False,
@@ -195,18 +201,57 @@ class TestGhidraImageBaseRebase:
         assert row.body_end_va == 0x119E
 
     def test_rebase_interval_index(self):
-        """Interval index entries should use rebased addresses."""
+        """Interval index entries use rebased addresses and are half-open.
+
+        Ghidra's ``body_end_va`` is the last byte of the body, so the index
+        entry ends one past it: ``[0x1159, 0x119E]`` → ``[0x1159, 0x119F)``.
+        The table row keeps the exporter's inclusive value.
+        """
         raw_start = 0x100000 + 0x1159
-        raw_end   = 0x100000 + 0x119E
+        raw_end   = 0x100000 + 0x119E   # last byte (inclusive)
         funcs = [self._make_func(raw_start, raw_start, raw_end)]
 
-        _, idx = build_ghidra_function_table(
+        table, idx = build_ghidra_function_table(
             funcs, [], [], image_base=self.IMAGE_BASE,
         )
 
         assert len(idx) == 1
         assert idx[0].body_start == 0x1159
-        assert idx[0].body_end == 0x119E
+        assert idx[0].body_end == 0x119E + 1
+        assert idx[0].body_end - idx[0].body_start == funcs[0]["size_bytes"]
+        row = table[f"{TEST_SHA256}:{raw_start}"]
+        assert row.body_end_va == 0x119E
+
+    def test_one_byte_body_is_indexed(self):
+        """A lone ``ret``: body_start_va == body_end_va is a 1-byte interval."""
+        funcs = [self._make_func(0x2000, 0x2000, 0x2000)]
+
+        _, idx = build_ghidra_function_table(funcs, [], [])
+
+        assert funcs[0]["size_bytes"] == 1
+        assert len(idx) == 1
+        assert (idx[0].body_start, idx[0].body_end) == (0x2000, 0x2001)
+
+    def test_inverted_body_not_indexed(self):
+        """body_end_va < body_start_va is not a usable range."""
+        funcs = [self._make_func(0x2000, 0x2000, 0x1FFF)]
+
+        table, idx = build_ghidra_function_table(funcs, [], [])
+
+        assert len(table) == 1
+        assert idx == []
+
+    def test_adjacent_functions_do_not_overlap_in_index(
+        self, ghidra_functions, ghidra_cfg, ghidra_variables,
+    ):
+        """FUN_00401000 ends at 0x40102F, FUN_00401030 starts at 0x401030:
+        their half-open index entries touch but share no byte."""
+        _, idx = build_ghidra_function_table(
+            ghidra_functions, ghidra_cfg, ghidra_variables,
+        )
+        by_start = {e.body_start: e for e in idx}
+        assert by_start[0x401000].body_end == 0x401030
+        assert by_start[0x401030].body_start == by_start[0x401000].body_end
 
     def test_zero_image_base_is_noop(self):
         """image_base=0 must leave addresses unchanged."""
@@ -224,7 +269,7 @@ class TestGhidraImageBaseRebase:
     def test_default_image_base_is_zero(self):
         """Omitting image_base should default to 0 (no rebase)."""
         entry = 0x401000
-        funcs = [self._make_func(entry, entry, 0x401030)]
+        funcs = [self._make_func(entry, entry, 0x40102F)]
 
         table, _ = build_ghidra_function_table(funcs, [], [])
 

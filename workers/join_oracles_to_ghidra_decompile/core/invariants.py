@@ -31,6 +31,8 @@ def check_invariants(
     violations.extend(_check_exclusion_consistency(rows))
     violations.extend(_check_quality_weight_formula(rows))
     violations.extend(_check_match_kind_ratio_consistency(rows))
+    violations.extend(_check_tier_implies_name(rows))
+    violations.extend(_check_exact_overlap_exists(rows))
     if violations:
         log.warning("Invariant violations detected: %d", len(violations))
     else:
@@ -146,6 +148,61 @@ def _check_match_kind_ratio_consistency(
         log.warning("INVARIANT: %s", msg)
         return [{"check": "match_kind_ratio", "ids": bad, "message": msg}]
     return []
+
+
+def _check_tier_implies_name(
+    rows: List[JoinedFunctionRow],
+) -> List[Dict[str, Any]]:
+    """A confidence tier requires a ground-truth name.
+
+    A tier is a licence to evaluate a naming prediction; a tiered row
+    without ``dwarf_function_name`` would be scored against an empty
+    string (Token F1 = 0 by construction).
+    """
+    bad = [
+        r.dwarf_function_id for r in rows
+        if r.confidence_tier and not (r.dwarf_function_name or "").strip()
+    ]
+    if bad:
+        msg = f"Tiered without dwarf_function_name: {bad}"
+        log.warning("INVARIANT: %s", msg)
+        return [{"check": "tier_implies_name", "ids": bad, "message": msg}]
+    return []
+
+
+def _check_exact_overlap_exists(
+    rows: List[JoinedFunctionRow],
+) -> List[Dict[str, Any]]:
+    """At least one joined row must have its DWARF range fully covered.
+
+    ``rows`` is one binary.  DWARF and Ghidra describe the same machine
+    code, so for ordinary functions the best Ghidra body covers the DWARF
+    range byte for byte.  If *no* joined row reaches
+    ``pc_overlap_bytes == dwarf_total_range_bytes`` the two address
+    conventions disagree systematically (inclusive vs. exclusive body end,
+    missing image-base rebase), which silently turns the 0.9
+    ``JOINED_STRONG`` threshold into a function-size filter.
+    """
+    joined = [
+        r for r in rows
+        if r.ghidra_func_id is not None and r.dwarf_total_range_bytes > 0
+    ]
+    if not joined:
+        return []
+    if any(r.pc_overlap_bytes >= r.dwarf_total_range_bytes for r in joined):
+        return []
+    max_ratio = max(r.pc_overlap_ratio for r in joined)
+    msg = (
+        f"No joined row has a fully covered DWARF range "
+        f"({len(joined)} joined rows, max pc_overlap_ratio={max_ratio:.6f})"
+    )
+    log.warning("INVARIANT: %s", msg)
+    return [{
+        "check": "exact_pc_overlap_exists",
+        "n_joined": len(joined),
+        "max_pc_overlap_ratio": max_ratio,
+        "message": msg,
+    }]
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

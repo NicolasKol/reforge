@@ -44,6 +44,63 @@ class TestIntegrationEndToEnd:
         assert (out / "joined_functions.jsonl").exists()
         assert (out / "joined_variables.jsonl").exists()
 
+    def test_report_carries_joiner_version(self, fixture_dirs):
+        """``joiner_version`` identifies the generation of a join output.
+
+        v1.3 = inclusive Ghidra body end + no tier without a name.  The
+        published artifacts were written by v1.2; the string is what tells
+        the two apart.  It lives in ``join_report.json`` only — the rows
+        of ``joined_functions.jsonl`` carry no version field.
+        """
+        from join_oracles_to_ghidra_decompile import JOINER_VERSION
+
+        assert JOINER_VERSION == "v1.3"
+
+        report, funcs, _ = run_join_oracles_ghidra(
+            oracle_dir=fixture_dirs["oracle_dir"],
+            alignment_dir=fixture_dirs["alignment_dir"],
+            ghidra_dir=fixture_dirs["ghidra_dir"],
+            receipt_path=fixture_dirs["receipt_path"],
+            binary_sha256=TEST_SHA256,
+            output_dir=fixture_dirs["output_dir"],
+        )
+        assert report.joiner_version == "v1.3"
+        written = json.loads(
+            (fixture_dirs["output_dir"] / "join_report.json").read_text(
+                encoding="utf-8",
+            )
+        )
+        assert written["joiner_version"] == "v1.3"
+        assert written["schema_version"] == "0.3"
+        assert "joiner_version" not in JoinedFunctionRow.model_fields
+
+    def test_upstream_version_strings_are_not_gated(
+        self, fixture_dirs, oracle_functions, oracle_report,
+    ):
+        """The join accepts oracle output of any ``oracle_version`` — the
+        published ``v0.1`` as well as ``v0.1.2``.  Only ``schema_version``
+        is checked, so published artifacts stay loadable."""
+        results = {}
+        for version in ("v0.1", "v0.1.2"):
+            for name, doc in (
+                ("oracle_report.json", oracle_report),
+                ("oracle_functions.json", oracle_functions),
+            ):
+                doc = dict(doc, oracle_version=version)
+                (fixture_dirs["oracle_dir"] / name).write_text(
+                    json.dumps(doc), encoding="utf-8",
+                )
+            _, funcs, _ = run_join_oracles_ghidra(
+                oracle_dir=fixture_dirs["oracle_dir"],
+                alignment_dir=fixture_dirs["alignment_dir"],
+                ghidra_dir=fixture_dirs["ghidra_dir"],
+                receipt_path=fixture_dirs["receipt_path"],
+                binary_sha256=TEST_SHA256,
+            )
+            results[version] = [f.model_dump() for f in funcs]
+        assert results["v0.1"] == results["v0.1.2"]
+        assert len(results["v0.1"]) == 4
+
     def test_sha256_in_all_rows(self, fixture_dirs):
         _, funcs, _ = run_join_oracles_ghidra(
             oracle_dir=fixture_dirs["oracle_dir"],

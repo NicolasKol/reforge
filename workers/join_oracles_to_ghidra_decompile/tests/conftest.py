@@ -393,7 +393,21 @@ def _ghidra_func_id(sha: str, entry_va: int) -> str:
 
 @pytest.fixture
 def ghidra_functions() -> List[dict]:
-    """Five Ghidra functions with known body ranges."""
+    """Five Ghidra functions with known body ranges.
+
+    Address semantics follow ``ExportDecompJsonl.java``:
+    ``body_end_va`` is ``body.getMaxAddress()``, the address of the LAST
+    byte of the body (inclusive), and ``size_bytes`` is
+    ``body.getNumAddresses()``, i.e. ``body_end_va - body_start_va + 1``
+    for a contiguous body.  DWARF ranges are half-open ``[low, high)``,
+    so a Ghidra body that matches DWARF ``[0x401000, 0x401030)`` exactly
+    ends at ``0x40102F``.
+
+    FUN_00401000 matches DWARF ``add`` exactly.  FUN_00401030 (five bytes
+    past DWARF ``multiply``) and FUN_00401080 (covers both fragments of
+    DWARF ``helper`` and the gap between them) deliberately extend past
+    their DWARF ranges.
+    """
     sha = TEST_SHA256
     return [
         {
@@ -404,7 +418,7 @@ def ghidra_functions() -> List[dict]:
             "name": "FUN_00401000",
             "namespace": None,
             "body_start_va": 0x401000,
-            "body_end_va": 0x401030,
+            "body_end_va": 0x40102F,  # last byte (inclusive)
             "size_bytes": 0x30,
             "is_external_block": False,
             "is_thunk": False,
@@ -433,7 +447,7 @@ def ghidra_functions() -> List[dict]:
             "name": "FUN_00401030",
             "namespace": None,
             "body_start_va": 0x401030,
-            "body_end_va": 0x401085,
+            "body_end_va": 0x401084,  # last byte (inclusive)
             "size_bytes": 0x55,
             "is_external_block": False,
             "is_thunk": False,
@@ -463,7 +477,7 @@ def ghidra_functions() -> List[dict]:
             "name": "FUN_00401080",
             "namespace": None,
             "body_start_va": 0x401080,
-            "body_end_va": 0x4010f0,
+            "body_end_va": 0x4010ef,  # last byte (inclusive)
             "size_bytes": 0x70,
             "is_external_block": False,
             "is_thunk": False,
@@ -523,7 +537,7 @@ def ghidra_functions() -> List[dict]:
             "name": "frame_dummy",
             "namespace": None,
             "body_start_va": 0x400800,
-            "body_end_va": 0x400820,
+            "body_end_va": 0x40081f,  # last byte (inclusive)
             "size_bytes": 0x20,
             "is_external_block": False,
             "is_thunk": False,
@@ -594,6 +608,8 @@ def ghidra_variables() -> List[dict]:
 
 @pytest.fixture
 def ghidra_cfg() -> List[dict]:
+    """CFG rows.  Block ``end_va`` is ``block.getMaxAddress()`` (inclusive),
+    like ``body_end_va``; the join does not read block addresses."""
     sha = TEST_SHA256
     return [
         {
@@ -606,7 +622,7 @@ def ghidra_cfg() -> List[dict]:
             "has_indirect_jumps": False,
             "unresolved_indirect_jump_count": 0,
             "cfg_completeness": "HIGH",
-            "blocks": [{"block_id": 0, "start_va": 0x401000, "end_va": 0x401030, "succ": []}],
+            "blocks": [{"block_id": 0, "start_va": 0x401000, "end_va": 0x40102F, "succ": []}],
         },
         {
             "binary_id": sha,
@@ -619,9 +635,9 @@ def ghidra_cfg() -> List[dict]:
             "unresolved_indirect_jump_count": 0,
             "cfg_completeness": "HIGH",
             "blocks": [
-                {"block_id": 0, "start_va": 0x401030, "end_va": 0x401040, "succ": [1]},
-                {"block_id": 1, "start_va": 0x401040, "end_va": 0x401060, "succ": [1, 2]},
-                {"block_id": 2, "start_va": 0x401060, "end_va": 0x401085, "succ": []},
+                {"block_id": 0, "start_va": 0x401030, "end_va": 0x40103F, "succ": [1]},
+                {"block_id": 1, "start_va": 0x401040, "end_va": 0x40105F, "succ": [1, 2]},
+                {"block_id": 2, "start_va": 0x401060, "end_va": 0x401084, "succ": []},
             ],
         },
         {
@@ -635,8 +651,8 @@ def ghidra_cfg() -> List[dict]:
             "unresolved_indirect_jump_count": 0,
             "cfg_completeness": "MEDIUM",
             "blocks": [
-                {"block_id": 0, "start_va": 0x401080, "end_va": 0x4010b0, "succ": [1]},
-                {"block_id": 1, "start_va": 0x4010b0, "end_va": 0x4010f0, "succ": []},
+                {"block_id": 0, "start_va": 0x401080, "end_va": 0x4010AF, "succ": [1]},
+                {"block_id": 1, "start_va": 0x4010b0, "end_va": 0x4010EF, "succ": []},
             ],
         },
     ]
