@@ -31,6 +31,35 @@ Provides read-only Pydantic models for deserializing oracle artifacts, scoring f
 - `noise_lists.py` — Known noise patterns and exclusion lists
 - `paths.py` — Path resolution utilities
 
+## Scored results: do not mix generations
+
+`scored_results.jsonl` files written before the post-publication fixes
+(branch `fix/post-publication-errata`) and files scored afterwards are **not
+comparable** and must never be combined in one analysis:
+
+- `metadata.stable_key` changed. Old keys have an empty column slot
+  (`t02…|…/arith.c|29||run_arith_tests`) and, for 43 rows, name another test
+  case; new keys carry the column (`…|29|6|run_arith_tests`, `-1` when DWARF
+  has none). Old and new keys never compare equal, so a mixed set silently
+  loses its cross-optimization pairs.
+- Old files contain 259 rows scored against an empty ground-truth name
+  (Token F1 = 0 by construction) and 43 rows scored against another program's
+  function. New scoring leaves a row without ground truth out and reports it
+  (`unscorable_no_ground_truth`).
+- `metadata.confidence_tier`, `overlap_ratio`, `bb_count`, `cyclomatic` are
+  wrong or null in old files. Take tier and structure from
+  `joined_functions.jsonl`.
+
+The pipeline artifacts themselves say which generation they are:
+`oracle_report.json` / `oracle_functions.json` carry `oracle_version`
+(`v0.1` published, `v0.1.2` fixed) and `join_report.json` carries
+`joiner_version` (`v1.2` published, `v1.3` fixed).
+
+Re-score **every** experiment that enters an analysis after regenerating
+`joined_functions.jsonl`. Every lookup is keyed on
+`(test_case, opt, dwarf_function_id)`: a `dwarf_function_id` alone is a DIE
+offset and repeats across binaries.
+
 ## Usage
 
 ```python

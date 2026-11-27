@@ -198,7 +198,10 @@ class LLMResultRow(BaseModel):
         ...,
         description=(
             "Deterministic per-row ID for idempotency. "
-            "Typically sha256(experiment_id|run_id|dwarf_function_id|model|prompt_template_id|temperature)."
+            "sha256(experiment_id|run_id|test_case|opt|dwarf_function_id|model|"
+            "prompt_template_id|temperature)[:16] — see workers/llm/runner.py::_job_id. "
+            "test_case and opt are part of the key because dwarf_function_id "
+            "(a DIE offset) repeats across binaries."
         ),
     )
     timestamp: str = Field(..., description="ISO-8601 timestamp")

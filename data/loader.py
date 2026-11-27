@@ -669,13 +669,20 @@ def load_functions_with_decompiled(
                                 or row.get("decompile_status"),
             "decl_file": row.get("decl_file"),
             "decl_line": row.get("decl_line"),
+            "decl_column": row.get("decl_column"),
             "confidence_tier": row.get("confidence_tier", ""),
             "quality_weight": row.get("quality_weight"),
+            "overlap_ratio": row.get("align_overlap_ratio"),
+            "pc_overlap_ratio": row.get("pc_overlap_ratio"),
             "is_high_confidence": row.get("is_high_confidence"),
             "eligible_for_gold": row.get("eligible_for_gold"),
-            "loc_decompiled": ghidra_info.get("loc_decompiled"),
-            "cyclomatic": ghidra_info.get("cyclomatic"),
-            "bb_count": ghidra_info.get("bb_count"),
+            # functions.jsonl carries c_line_count only; the CFG metrics live
+            # in cfg.jsonl and are already merged into the joined row.
+            "loc_decompiled": ghidra_info.get("loc_decompiled")
+                              if ghidra_info.get("loc_decompiled") is not None
+                              else row.get("loc_decompiled"),
+            "cyclomatic": row.get("cyclomatic"),
+            "bb_count": row.get("bb_count"),
         }
         results.append(merged)
 

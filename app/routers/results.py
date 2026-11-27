@@ -388,69 +388,89 @@ def _scored_path(experiment_id: str) -> Path:
     return RESULTS_ROOT / experiment_id / "scored_results.jsonl"
 
 
+# ``dwarf_function_id`` ("cu0x0:die0x94") is a DIE offset: unique inside ONE
+# binary only.  Every post-hoc lookup is therefore keyed on the full
+# (test_case, opt, dwarf_function_id) triple.
+FnKey = tuple  # (test_case, opt, dwarf_function_id)
+
+
+def _fn_key(row: Dict[str, Any]) -> FnKey:
+    return (
+        row.get("test_case") or "",
+        row.get("opt") or "",
+        row.get("dwarf_function_id") or "",
+    )
+
+
+def _result_combos(rows: List[Dict[str, Any]]) -> List[tuple]:
+    """Unique (test_case, opt) pairs in *rows*, in sorted (deterministic) order."""
+    return sorted({
+        (r.get("test_case"), r.get("opt"))
+        for r in rows
+        if r.get("test_case") and r.get("opt")
+    })
+
+
 def _build_gt_lookup(
     rows: List[Dict[str, Any]],
-) -> Dict[str, str]:
+) -> Dict[FnKey, str]:
     """Build a ground-truth lookup from the data layer.
 
     Scans the result rows for unique (test_case, opt) pairs, loads the
     full function data for each, and returns a map of
-    ``dwarf_function_id → dwarf_function_name``.
+    ``(test_case, opt, dwarf_function_id) → dwarf_function_name``.
 
     This is the **post-hoc join** — ground truth is fetched *after*
     predictions are recorded, never during the LLM pipeline.
-    """
-    # Collect unique (test_case, opt) combos present in results
-    combos: Set[tuple] = set()
-    for r in rows:
-        tc = r.get("test_case")
-        opt = r.get("opt")
-        if tc and opt:
-            combos.add((tc, opt))
 
-    gt_map: Dict[str, str] = {}
-    for tc, opt in combos:
-        try:
-            funcs = load_functions_with_decompiled(
-                test_case=tc,
-                opt=opt,
-                variant="stripped",
-                artifacts_root=SYNTHETIC_ROOT,
-            )
-            for fn in funcs:
-                fid = fn.get("dwarf_function_id", "")
-                name = fn.get("dwarf_function_name")
-                if fid and name:
-                    gt_map[fid] = name
-        except Exception as exc:
-            log.warning(
-                "could not load GT for %s/%s: %s", tc, opt, exc,
-            )
+    A (test_case, opt) whose artifacts cannot be loaded is an error: the
+    caller would otherwise score every prediction of that binary against
+    an empty name.
+    """
+    gt_map: Dict[FnKey, str] = {}
+    for tc, opt in _result_combos(rows):
+        funcs = load_functions_with_decompiled(
+            test_case=tc,
+            opt=opt,
+            variant="stripped",
+            artifacts_root=SYNTHETIC_ROOT,
+        )
+        for fn in funcs:
+            fid = fn.get("dwarf_function_id", "")
+            name = fn.get("dwarf_function_name")
+            if fid and name:
+                key = (tc, opt, fid)
+                if key in gt_map and gt_map[key] != name:
+                    raise ValueError(f"ambiguous ground truth for {key}")
+                gt_map[key] = name
     return gt_map
 
 
 def _build_stable_key_lookup(
     rows: List[Dict[str, Any]],
-) -> Dict[str, Dict[str, Any]]:
+) -> Dict[FnKey, Dict[str, Any]]:
     """Build a stable-key lookup for cross-opt pairing.
 
-    Returns a map of ``dwarf_function_id → {stable_key, decl_file,
-    decl_line, decl_column, dwarf_function_name_norm, confidence_tier,
-    quality_weight, overlap_ratio, bb_count, cyclomatic, loc_decompiled}``.
+    Returns a map of ``(test_case, opt, dwarf_function_id) → {stable_key,
+    decl_file, decl_line, decl_column, dwarf_function_name_norm,
+    confidence_tier, quality_weight, overlap_ratio, bb_count, cyclomatic,
+    loc_decompiled}``.
 
     The stable_key is ``test_case|decl_file|decl_line|decl_column|name_norm``
     and is consistent across optimization levels (unlike ``dwarf_function_id``
     which shifts ~86% between O0 and O1).
-    """
-    combos: Set[tuple] = set()
-    for r in rows:
-        tc = r.get("test_case")
-        opt = r.get("opt")
-        if tc and opt:
-            combos.add((tc, opt))
 
-    sk_map: Dict[str, Dict[str, Any]] = {}
-    for tc, opt in combos:
+    .. warning::
+       The key string changed with the (test_case, opt, id) fix: the
+       column slot is now filled (``...|29|5|run_arith_tests``; ``-1`` when
+       DWARF has no column), where files scored before the fix have it
+       empty (``...|29||run_arith_tests``) and, for 43 rows, name another
+       test case.  The two generations never compare equal.  Do not pair
+       rows of an old ``scored_results.jsonl`` with rows of a newly scored
+       one: re-score every experiment of an analysis first.
+    """
+    sk_map: Dict[FnKey, Dict[str, Any]] = {}
+    for tc, opt in _result_combos(rows):
         try:
             funcs = load_functions_with_decompiled(
                 test_case=tc,
@@ -463,20 +483,23 @@ def _build_stable_key_lookup(
                 if not fid:
                     continue
 
-                decl_file = fn.get("decl_file", "")
-                decl_line = fn.get("decl_line", "")
-                decl_column = fn.get("decl_column", "")
-                name = fn.get("dwarf_function_name", "")
-                name_norm = fn.get("dwarf_function_name_norm", name.lower() if name else "")
+                decl_file = fn.get("decl_file") or ""
+                decl_line = fn.get("decl_line")
+                decl_column = fn.get("decl_column")
+                name = fn.get("dwarf_function_name") or ""
+                name_norm = fn.get("dwarf_function_name_norm") or name.strip().lower()
 
-                # Build stable key (matches metrics.py _add_merge_key logic)
-                if decl_file and decl_line:
-                    stable_key = f"{tc}|{decl_file}|{decl_line}|{decl_column}|{name_norm}"
+                # Same recipe as data/metrics.py::_add_merge_key:
+                # tc|file|line|column(-1 when absent)|name_norm.  A function
+                # without a name or a declaration site gets a sentinel that
+                # never matches across optimization levels.
+                if decl_file and decl_line is not None and name_norm:
+                    col = decl_column if decl_column is not None else -1
+                    stable_key = f"{tc}|{decl_file}|{int(decl_line)}|{int(col)}|{name_norm}"
                 else:
-                    # No declaration info → use sentinel (not stable across opts)
                     stable_key = f"_unstable_{tc}_{opt}_{fid}"
 
-                sk_map[fid] = {
+                sk_map[(tc, opt, fid)] = {
                     "stable_key": stable_key,
                     "decl_file": decl_file,
                     "decl_line": decl_line,
@@ -596,7 +619,17 @@ async def score_results(experiment_id: str):
     overwrites the scored file.
 
     Ground truth is joined **post-hoc** from the data layer using
-    ``dwarf_function_id``.  The LLM pipeline never sees GT labels.
+    ``(test_case, opt, dwarf_function_id)``.  The LLM pipeline never sees
+    GT labels.
+
+    A row whose function has no ground-truth name is not scored (it would
+    get Token F1 = 0 by construction); such rows are left out of
+    ``scored_results.jsonl`` and counted in ``unscorable_no_ground_truth``.
+
+    **Do not mix scoring generations.**  ``metadata.stable_key`` written by
+    this endpoint is not comparable with files scored before the
+    (test_case, opt, id) fix (old keys have an empty column slot, e.g.
+    ``...|29||name``).  Re-score *all* experiments that enter one analysis.
     """
     results_path = _results_path(experiment_id)
     if not results_path.exists():
@@ -617,14 +650,29 @@ async def score_results(experiment_id: str):
         gt_map = _build_gt_lookup(rows)
         for row in rows:
             if not row.get("ground_truth_name"):
-                fid = row.get("dwarf_function_id", "")
-                row["ground_truth_name"] = gt_map.get(fid, "")
+                row["ground_truth_name"] = gt_map.get(_fn_key(row))
+
+    # A prediction without ground truth cannot be scored.  Scoring it
+    # against "" would record Token F1 = 0 by construction, so such rows are
+    # kept out of scored_results.jsonl and reported instead.
+    unscorable = [r for r in rows if not r.get("ground_truth_name")]
+    if unscorable:
+        log.error(
+            "%d result rows of %s have no ground-truth name and are NOT scored: %s",
+            len(unscorable), experiment_id,
+            sorted({_fn_key(r) for r in unscorable})[:20],
+        )
+        rows = [r for r in rows if r.get("ground_truth_name")]
+    if not rows:
+        return {
+            "status": "ok", "experiment_id": experiment_id,
+            "scored": 0, "unscorable_no_ground_truth": len(unscorable),
+        }
 
     # ── Stable key enrichment (for cross-opt pairing) ─────────────────
     sk_map = _build_stable_key_lookup(rows)
     for row in rows:
-        fid = row.get("dwarf_function_id", "")
-        sk_data = sk_map.get(fid)
+        sk_data = sk_map.get(_fn_key(row))
         if sk_data:
             metadata = row.get("metadata", {})
             if not isinstance(metadata, dict):
@@ -656,6 +704,7 @@ async def score_results(experiment_id: str):
         "status": "ok",
         "experiment_id": experiment_id,
         "scored": n,
+        "unscorable_no_ground_truth": len(unscorable),
         "exact_match_rate": round(em / n, 4),
         "mean_token_f1": round(avg_f1, 4),
         "trivial_count": trivial,
@@ -779,14 +828,21 @@ async def get_completed_ids(
     experiment_id: str,
     run_id: str = Query(..., description="Run ID to filter by"),
 ):
-    """Return the set of ``dwarf_function_id`` values already predicted.
+    """Return the functions already predicted in this run.
 
-    The LLM worker calls this before each run to skip already-completed
-    functions, enabling full run resume.
+    ``completed_keys`` is the list of ``[test_case, dwarf_function_id]``
+    pairs; the LLM worker skips exactly these on resume
+    (``workers/llm/runner.py`` refuses to run against an API that does not
+    send this field).  ``completed_ids`` is the bare id list for old
+    clients and must not be used to decide what to skip: a DIE offset
+    repeats across test cases.
     """
     rows = _read_results_jsonl(experiment_id)
-    completed = list({
-        r["dwarf_function_id"]
+    # dwarf_function_id repeats across test cases, so "completed" is tracked
+    # per (test_case, dwarf_function_id).  ``completed_ids`` is kept for old
+    # clients but must not be used to decide what to skip.
+    done = sorted({
+        (r.get("test_case") or "", r["dwarf_function_id"])
         for r in rows
         if r.get("run_id") == run_id and r.get("dwarf_function_id")
     })
@@ -794,8 +850,9 @@ async def get_completed_ids(
     return {
         "run_id": run_id,
         "experiment_id": experiment_id,
-        "completed_ids": completed,
-        "count": len(completed),
+        "completed_keys": [list(k) for k in done],
+        "completed_ids": sorted({fid for _, fid in done}),
+        "count": len(done),
     }
 
 

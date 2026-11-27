@@ -67,10 +67,18 @@ def _job_id(
     model: str,
     prompt_template_id: str,
     temperature: float,
+    test_case: str = "",
+    opt: str = "",
 ) -> str:
-    """Deterministic job ID for idempotency."""
+    """Deterministic job ID for idempotency.
+
+    ``dwarf_function_id`` is a DIE offset and repeats across binaries, so
+    the binary identity (test_case, opt) is part of the key.  Without it two
+    functions of different test cases share one job ID and the results API
+    silently drops the second one as a duplicate.
+    """
     key = "|".join([
-        experiment_id, run_id, dwarf_function_id,
+        experiment_id, run_id, test_case, opt, dwarf_function_id,
         model, prompt_template_id, str(temperature),
     ])
     return hashlib.sha256(key.encode()).hexdigest()[:16]
@@ -123,8 +131,16 @@ async def _fetch_completed_ids(
     api_base: str,
     experiment_id: str,
     run_id: str,
-) -> set[str]:
-    """GET /results/{experiment_id}/completed-ids?run_id=..."""
+) -> set[tuple[str, str]]:
+    """GET /results/{experiment_id}/completed-ids?run_id=...
+
+    Returns the set of completed ``(test_case, dwarf_function_id)`` pairs.
+
+    The runner and the API must come from the same commit: an API that
+    still answers with ``completed_ids`` only would make every function
+    look unfinished, and the run would repeat (and pay for) every call
+    that is already stored.  That mismatch is an error, not an empty set.
+    """
     resp = await client.get(
         f"{api_base}/results/{experiment_id}/completed-ids",
         params={"run_id": run_id},
@@ -133,7 +149,15 @@ async def _fetch_completed_ids(
         return set()
     resp.raise_for_status()
     data = resp.json()
-    return set(data.get("completed_ids", []))
+    if "completed_keys" not in data:
+        raise RuntimeError(
+            "The results API did not return 'completed_keys' "
+            f"(GET /results/{experiment_id}/completed-ids). It predates the "
+            "(test_case, dwarf_function_id) resume key; rebuild and restart "
+            "the API from the same commit as this runner. Refusing to "
+            "continue: every already completed call would be repeated."
+        )
+    return {(str(tc), str(fid)) for tc, fid in data["completed_keys"]}
 
 
 async def _post_batch(
@@ -288,7 +312,8 @@ async def run_experiment(
         # 5. Filter to remaining work
         todo = [
             f for f in functions
-            if f["dwarf_function_id"] not in completed_ids
+            if ((f.get("test_case") or ""), f["dwarf_function_id"])
+            not in completed_ids
         ]
         skipped = len(functions) - len(todo)
         log.info("Remaining work: %d functions (%d skipped)", len(todo), skipped)
@@ -366,7 +391,9 @@ async def run_experiment(
                 variables=fn.get("variables_text"),
             )
             jid = _job_id(experiment_id, run_id, func_id,
-                          model, prompt_template_id, temperature)
+                          model, prompt_template_id, temperature,
+                          test_case=fn.get("test_case") or "",
+                          opt=fn.get("opt") or opt)
 
             async with sem:
                 try:
