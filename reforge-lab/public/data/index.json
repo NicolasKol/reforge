@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "published",
+      "label": "Published artifacts",
+      "kind": "published-artifacts",
+      "file": "published.json",
+      "generated_at": "2026-11-27T14:24:06.481Z",
+      "functions": 1792
+    },
+    {
+      "id": "fix-replay",
+      "label": "Fix-branch replay (in memory)",
+      "kind": "in-memory-replay",
+      "file": "fix-replay.json",
+      "generated_at": "2026-11-27T14:24:06.820Z",
+      "functions": 1792
+    }
+  ]
+}

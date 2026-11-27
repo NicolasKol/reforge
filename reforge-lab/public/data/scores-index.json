@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "datasets": [
+    {
+      "id": "published",
+      "kind": "stored-as-published",
+      "file": "published.scores.json",
+      "generated_at": "2026-11-27T14:24:09Z",
+      "bundle_generated_at": "2026-11-27T14:24:06.481Z",
+      "scorer_version": "2.0.0",
+      "rows": 4837,
+      "unscorable": 0
+    },
+    {
+      "id": "fix-replay",
+      "kind": "rescored",
+      "file": "fix-replay.scores.json",
+      "generated_at": "2026-11-27T14:24:37Z",
+      "bundle_generated_at": "2026-11-27T14:24:06.820Z",
+      "scorer_version": "2.0.0",
+      "rows": 4837,
+      "unscorable": 0
+    }
+  ]
+}
