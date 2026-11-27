@@ -1,7 +1,7 @@
 # oracle_dwarf v0.1 — Scope Lock
 
 > **Package name:** `oracle_dwarf`
-> **Oracle version:** v0.1
+> **Oracle version:** v0.1.2
 > **Support profile:** `linux-x86_64-gcc-O0O1O2O3`
 > **Schema version:** 0.3
 
@@ -72,7 +72,7 @@ Complete function-body extraction is a later package and must not be coupled as 
 | `NO_DEBUG_LINE`      | `.debug_line` section missing              |
 | `UNSUPPORTED_ARCH`   | Not ELF x86-64                             |
 | `SPLIT_DWARF`        | `.dwo`-style or `.gnu_debugaltlink` found  |
-| `DWARF_PARSE_ERROR`  | pyelftools cannot parse                    |
+| `DWARF_PARSE_ERROR`  | pyelftools cannot parse (including a range list or origin reference that cannot be read) |
 
 ### Function-level rejects
 
@@ -89,7 +89,7 @@ Complete function-body extraction is a later package and must not be coupled as 
 | `MULTI_FILE_RANGE`        | Dominant-file ratio below profile threshold (0.7)|
 | `SYSTEM_HEADER_DOMINANT`  | Dominant file under excluded paths               |
 | `RANGES_FRAGMENTED`       | More than `max_fragments_warn` range segments    |
-| `NAME_MISSING`            | No `DW_AT_name`; function keyed by DIE/range     |
+| `NAME_MISSING`            | No `DW_AT_name` on the DIE or on its `DW_AT_abstract_origin` / `DW_AT_specification` chain; function keyed by DIE/range |
 
 ---
 
@@ -130,7 +130,67 @@ Each future package must define its own lock before implementation begins.
 
 ---
 
+## Attribute inheritance (v0.1.2)
+
+A `DW_TAG_subprogram` DIE that lacks an attribute inherits it from the DIE
+referenced by `DW_AT_abstract_origin` or `DW_AT_specification` (DWARF 5
+§3.3.8.3), followed transitively (at most 8 hops, cycles stop):
+
+| Field             | Inherited | Note |
+|-------------------|-----------|------|
+| `name`, `linkage_name` | yes  | |
+| `decl_line`, `decl_column` | yes | |
+| `decl_file`       | yes, same CU only | the file index refers to the owning CU's file table; a cross-CU origin is left unresolved rather than mis-resolved |
+| external / inline flags | yes | internal only, not emitted |
+| `DW_AT_declaration` | **no** | a definition that completes a declaration is a definition |
+| ranges            | **no**    | only the DIE's own `low_pc`/`high_pc`/`DW_AT_ranges` |
+
+This is what gives the concrete out-of-line instance of a function that
+GCC also inlined (abstract instance: name + declaration, no PC; concrete
+instance: PC range, no name) its name and declaration.  Both DIEs are
+still emitted as two entries with their own `function_id`; the abstract
+one remains `REJECT` / `MISSING_RANGE`.  It is not inline-chain resolution
+(`DW_TAG_inlined_subroutine` is still out of scope).
+
+A reference that cannot be followed raises and fails the binary
+(`DWARF_PARSE_ERROR`).
+
+---
+
 ## Version History
+
+### v0.1.2 (November 2026)
+- **Name and declaration through `DW_AT_abstract_origin` /
+  `DW_AT_specification`** (see "Attribute inheritance").  Before, name and
+  `decl_*` were read from the DIE itself only, so the concrete instance of
+  a partially inlined function was `WARN` / `NAME_MISSING` with no
+  declaration.  On the published corpus (60 binaries, 1,792 entries) 39
+  records change, all at -O1…-O3 (1 / 17 / 21): `name`, `decl_file`,
+  `decl_line`, `decl_column`, `decl_missing_reason`, `reasons`; 37 of them
+  go `WARN` → `ACCEPT`.  No range, line-row or dominant-file field changes.
+- **Range lists read with their CU; failures are loud.**
+  `_normalize_ranges` passes `cu=` to pyelftools, honours absolute entries
+  (`DW_RLE_start_end` / `start_length`: the CU base is not added again) and
+  `DW_RLE_base_address`, and no longer wraps the read in
+  `except Exception: return []`.  With pyelftools 0.33 the old call raised
+  for DWARF 5 `.debug_rnglists` and the exception was swallowed: the two
+  multi-range functions of the corpus (`t09_string_format::format_int_array`
+  at -O2/-O3) silently became `MISSING_RANGE`.  A range list that cannot be
+  read now rejects the binary with `DWARF_PARSE_ERROR`.
+- **Dependencies pinned** (`requirements.txt`): `pyelftools==0.32`, the
+  version the published artifacts were produced with (the unpatched oracle
+  reproduces all 1,792 stored records under 0.32 and loses two under 0.33).
+  v0.1.2 gives identical output under 0.32 and 0.33.
+- **`oracle_version` is now `v0.1.2`** (`ORACLE_VERSION`, written to
+  `oracle_report.json` and `oracle_functions.json`).  The published
+  artifacts carry `v0.1`: the v0.1.1 changes below did not change the
+  string, so `v0.1` covers both v0.1 and v0.1.1 output.  Nothing reads or
+  compares the string; it is provenance only.  Consumers gate on
+  `schema_version`, which is unchanged (0.3), so published output still
+  loads.
+- No schema version bump — output format is unchanged.  Oracle output
+  written before v0.1.2 (`oracle_version: v0.1`) must be regenerated
+  together with stages 3 and 5, not mixed with new output.
 
 ### v0.1.1 (February 2026)
 - **Overlapping range merge**: `_normalize_ranges` now merges overlapping and

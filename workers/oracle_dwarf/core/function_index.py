@@ -64,6 +64,49 @@ def _decode_attr(die: DIE, attr_name: str) -> Optional[str]:
     return str(raw)
 
 
+# From -O1 on GCC describes a function that is inlined somewhere *and* kept
+# out of line as two DIEs: an abstract instance (DW_AT_name, DW_AT_decl_*,
+# DW_AT_inline, no PC) and a concrete out-of-line instance (DW_AT_low_pc /
+# DW_AT_high_pc, DW_AT_abstract_origin -> abstract instance, no name, no
+# decl).  DWARF 5 section 3.3.8.3: attributes missing on the concrete instance are
+# inherited from the abstract one.  DW_AT_specification works the same way
+# for a definition that completes an earlier declaration.
+_ORIGIN_ATTRS = ("DW_AT_abstract_origin", "DW_AT_specification")
+_MAX_ORIGIN_DEPTH = 8
+
+
+def _origin_chain(die: DIE) -> List[DIE]:
+    """Return ``[die, origin, origin-of-origin, ...]``.
+
+    Raises on a reference pyelftools cannot follow: a concrete instance
+    whose origin is unreadable has no trustworthy name, and that must be
+    loud rather than silently nameless.
+    """
+    chain: List[DIE] = [die]
+    seen = {die.offset}
+    cur = die
+    while len(chain) <= _MAX_ORIGIN_DEPTH:
+        nxt: Optional[DIE] = None
+        for attr in _ORIGIN_ATTRS:
+            if attr in cur.attributes:
+                nxt = cur.get_DIE_from_attribute(attr)
+                break
+        if nxt is None or nxt.offset in seen:
+            break
+        chain.append(nxt)
+        seen.add(nxt.offset)
+        cur = nxt
+    return chain
+
+
+def _inherited(chain: List[DIE], attr_name: str) -> Optional[DIE]:
+    """First DIE in the origin chain that carries *attr_name*, else None."""
+    for d in chain:
+        if attr_name in d.attributes:
+            return d
+    return None
+
+
 def _normalize_ranges(die: DIE, cu: CompileUnit, dwarf: DWARFInfo) -> List[AddressRange]:
     """
     Compute a list of [low, high) address ranges for a subprogram DIE.
@@ -97,14 +140,18 @@ def _normalize_ranges(die: DIE, cu: CompileUnit, dwarf: DWARFInfo) -> List[Addre
 
     # ── Case 3: DW_AT_ranges ─────────────────────────────────────────
     if "DW_AT_ranges" in attrs:
-        ranges_offset = attrs["DW_AT_ranges"].value
-        try:
-            range_lists = dwarf.range_lists()
-            if range_lists is None:
-                return []
-            entries = range_lists.get_range_list_at_offset(ranges_offset)
-        except Exception:
+        range_lists = dwarf.range_lists()
+        if range_lists is None:
             return []
+        # No blanket ``except``: a range list that cannot be parsed must
+        # fail the binary (DWARF_PARSE_ERROR in the runner), not quietly
+        # turn an existing function into MISSING_RANGE.  pyelftools 0.33
+        # asserts when a DWARF 5 .debug_rnglists list is read without its
+        # CU (0.32 still returned the list), which the old
+        # ``except Exception: return []`` swallowed.
+        entries = range_lists.get_range_list_at_offset(
+            attrs["DW_AT_ranges"].value, cu=cu,
+        )
 
         # Each entry has begin_offset / end_offset relative to CU base.
         # Obtain the CU base address.
@@ -115,6 +162,18 @@ def _normalize_ranges(die: DIE, cu: CompileUnit, dwarf: DWARFInfo) -> List[Addre
 
         result: List[AddressRange] = []
         for entry in entries:
+            # DWARF 5 DW_RLE_base_address(x): pyelftools BaseAddressEntry
+            if hasattr(entry, "base_address"):
+                cu_base = entry.base_address
+                continue
+            # DWARF 5 DW_RLE_start_end / start_length: already absolute,
+            # the CU base must NOT be added a second time.
+            if getattr(entry, "is_absolute", False):
+                if entry.end_offset > entry.begin_offset:
+                    result.append(AddressRange(
+                        low=entry.begin_offset, high=entry.end_offset,
+                    ))
+                continue
             # A base-address-selection entry has begin == max addr; skip.
             if hasattr(entry, "is_absolute") or hasattr(entry, "entry_offset"):
                 # pyelftools RangeEntry: begin_offset, end_offset
@@ -208,31 +267,46 @@ def index_functions(
             val = die.attributes["DW_AT_declaration"].value
             is_decl = bool(val)
 
-        name = _decode_attr(die, "DW_AT_name")
+        # DW_AT_declaration is NOT inherited: a definition that points at a
+        # declaration through DW_AT_specification is still a definition.
+        chain = _origin_chain(die)
+
+        def _inh_str(attr_name: str) -> Optional[str]:
+            owner = _inherited(chain, attr_name)
+            return _decode_attr(owner, attr_name) if owner is not None else None
+
+        name = _inh_str("DW_AT_name")
         linkage_name = (
-            _decode_attr(die, "DW_AT_linkage_name")
-            or _decode_attr(die, "DW_AT_MIPS_linkage_name")
+            _inh_str("DW_AT_linkage_name")
+            or _inh_str("DW_AT_MIPS_linkage_name")
         )
 
         is_external = False
-        if "DW_AT_external" in die.attributes:
-            is_external = bool(die.attributes["DW_AT_external"].value)
+        ext_owner = _inherited(chain, "DW_AT_external")
+        if ext_owner is not None:
+            is_external = bool(ext_owner.attributes["DW_AT_external"].value)
 
-        is_inlined = False
-        if "DW_AT_inline" in die.attributes:
-            is_inlined = True
+        is_inlined = _inherited(chain, "DW_AT_inline") is not None
 
         decl_line = None
-        if "DW_AT_decl_line" in die.attributes:
-            decl_line = die.attributes["DW_AT_decl_line"].value
+        owner = _inherited(chain, "DW_AT_decl_line")
+        if owner is not None:
+            decl_line = owner.attributes["DW_AT_decl_line"].value
 
         decl_column = None
-        if "DW_AT_decl_column" in die.attributes:
-            decl_column = die.attributes["DW_AT_decl_column"].value
+        owner = _inherited(chain, "DW_AT_decl_column")
+        if owner is not None:
+            decl_column = owner.attributes["DW_AT_decl_column"].value
 
+        # DW_AT_decl_file is an index into the line-program file table of
+        # the CU that owns the DIE carrying it.  Only inherit it when that
+        # DIE lives in this CU (always true for GCC without LTO); a
+        # cross-CU origin (DW_FORM_ref_addr) would need the other CU's
+        # file table and is left unresolved rather than mis-resolved.
         decl_file_index = None
-        if "DW_AT_decl_file" in die.attributes:
-            decl_file_index = die.attributes["DW_AT_decl_file"].value
+        owner = _inherited(chain, "DW_AT_decl_file")
+        if owner is not None and owner.cu.cu_offset == cu.cu_offset:
+            decl_file_index = owner.attributes["DW_AT_decl_file"].value
 
         ranges = _normalize_ranges(die, cu, dwarf) if not is_decl else []
 
