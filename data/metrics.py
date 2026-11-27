@@ -285,12 +285,51 @@ def compute_transitions(
                 + df["dwarf_function_name"].astype(str)
             )
 
+    def _drop_abstract_instances(df: pd.DataFrame) -> pd.DataFrame:
+        """Drop a NON_TARGET entry that is the abstract half of a function
+        whose concrete half is present in the same table.
+
+        From -O1 on GCC describes a function that is inlined somewhere
+        *and* kept out of line as two DIEs in one CU: an abstract instance
+        (name + declaration, no address range → oracle REJECT → listed
+        under ``non_targets``) and a concrete instance (address range,
+        ``DW_AT_abstract_origin``).  Since the oracle resolves the origin
+        both carry the same name and declaration, i.e. the same merge key.
+        They are one function.  Left in, the rangeless entry (overlap NaN)
+        would win the worst-overlap dedup below and the function would be
+        reported as NON_TARGET / dropped although it has a body, a name
+        and an alignment verdict.
+
+        Deliberately narrow: only an entry of the *same CU* (the ``cu…``
+        part of ``dwarf_function_id``) with the same merge key is removed.
+        A rangeless entry of another CU, and every duplicate that has its
+        own address range, still takes part in the conservative dedup.
+        """
+        if not _has_stable or df.empty:
+            return df
+        cu = df["dwarf_function_id"].astype(str).str.partition(":")[0]
+        is_nt = df["verdict"] == AlignmentVerdict.NON_TARGET.value
+        with_code = set(zip(df.loc[~is_nt, "_mk"], cu[~is_nt]))
+        shadowed = is_nt & pd.Series(
+            [(mk, c) in with_code for mk, c in zip(df["_mk"], cu)],
+            index=df.index,
+        )
+        if shadowed.any():
+            log.info(
+                "dropped %d abstract-instance entries that have a concrete "
+                "instance in the same CU", int(shadowed.sum()),
+            )
+        return df.loc[~shadowed].reset_index(drop=True)
+
     # ── build per-opt tables ─────────────────────────────────────────────
     tbl_a = _build_function_table(opt_a)
     tbl_b = _build_function_table(opt_b)
 
     _add_merge_key(tbl_a, "a")
     _add_merge_key(tbl_b, "b")
+
+    tbl_a = _drop_abstract_instances(tbl_a)
+    tbl_b = _drop_abstract_instances(tbl_b)
 
     # ── rename value columns with opt suffix ─────────────────────────────
     val_renames = {
@@ -341,6 +380,11 @@ def compute_transitions(
     #
     # This does NOT collapse distinct functions — those have different
     # merge keys (different decl_file/decl_line/decl_column).
+    #
+    # ``na_position="first"`` makes an entry without overlap (NON_TARGET)
+    # the "worst case" of its group.  The abstract half of an abstract /
+    # concrete pair was removed above (``_drop_abstract_instances``) and
+    # does not reach this point; a rangeless entry from *another* CU does.
     _dedup_key = [c for c in id_cols if c in merged.columns]
     if _dedup_key:
         _pre = len(merged)

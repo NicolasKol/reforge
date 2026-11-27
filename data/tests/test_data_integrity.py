@@ -10,6 +10,7 @@ stable-identity patch.  They cover:
     D — ``dropped`` flag correctness
     E — ``n_candidates`` accuracy  (BUG-2 regression guard)
     F — Null-name preservation     (BUG-3 regression guard)
+    G — Abstract / concrete DIE pairs are one function in transitions
 
 Tests A and C are the most critical; they directly verify the BUG-1 fix
 (name-based dedup was silently dropping 35-55 % of pairs).
@@ -548,3 +549,230 @@ class TestF_NullNamePreservation:
         assert result.iloc[0]["key_quality"] == StableKeyQuality.HIGH.value
         assert result.iloc[0]["verdict_O0"] != "ABSENT"
         assert result.iloc[0]["verdict_O1"] != "ABSENT"
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Test G — Abstract / concrete instances (post-errata oracle)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+_FIB = dict(
+    test_case="t06", dwarf_function_name="fibonacci",
+    decl_file="/src/math_recurse.c", decl_line=4, decl_column=5,
+)
+_FIB_NT = dict(
+    test_case="t06", name="fibonacci",
+    decl_file="/src/math_recurse.c", decl_line=4, decl_column=5,
+)
+
+
+class TestG_AbstractConcreteInstances:
+    """From -O1 on, a function that is inlined somewhere and kept out of
+    line has two DIEs in its CU: an abstract instance (no address range →
+    oracle REJECT → ``non_targets``) and a concrete instance (address
+    range → a pair row).  Since the oracle follows
+    ``DW_AT_abstract_origin`` both carry the same name and declaration and
+    therefore the same stable key.
+
+    The worst-overlap dedup sorts NaN first, so without special handling
+    the rangeless entry wins and the function is reported as
+    ``NON_TARGET`` (``dropped``) although it has a body and a verdict.
+    Shapes below follow ``t06_recursion_inline::fibonacci`` at -O2.
+    """
+
+    def _fib_o0(self):
+        return _make_pair(opt="O0", dwarf_function_id="cu0x5e7:die0x6c0",
+                          overlap_ratio=1.0, **_FIB)
+
+    def _fib_o2_concrete(self, **kw):
+        args = dict(opt="O2", dwarf_function_id="cu0x5e7:die0x792",
+                    overlap_ratio=0.972414, overlap_count=141,
+                    total_count=145, gap_count=4)
+        args.update(kw)
+        return _make_pair(**args, **_FIB)
+
+    def _fib_o2_abstract(self, **kw):
+        args = dict(opt="O2", dwarf_function_id="cu0x5e7:die0x731",
+                    dwarf_reasons=["MISSING_RANGE"])
+        args.update(kw)
+        return _make_non_target(**args, **_FIB_NT)
+
+    def _prototype(self, opt):
+        """The header prototype in the CU of main.c: other CU, other
+        declaration site, so another key."""
+        return _make_non_target(
+            test_case="t06", opt=opt, dwarf_function_id="cu0x0:die0xc0",
+            name="fibonacci", dwarf_reasons=["DECLARATION_ONLY", "MISSING_RANGE"],
+            decl_file="/src/recurse.h", decl_line=21, decl_column=5,
+        )
+
+    def _run(self, pairs, non_targets, a="O0", b="O2"):
+        return compute_transitions(
+            enrich_pairs(pd.DataFrame(pairs)),
+            pd.DataFrame(non_targets) if non_targets else _empty_non_targets(),
+            opt_a=a, opt_b=b,
+        )
+
+    def test_concrete_instance_represents_the_function(self):
+        result = self._run(
+            [self._fib_o0(), self._fib_o2_concrete()],
+            [self._fib_o2_abstract()],
+        )
+        assert len(result) == 1
+        row = result.iloc[0]
+        assert row["transition"] == "MATCH→MATCH"
+        assert row["verdict_O2"] == AlignmentVerdict.MATCH.value
+        assert row["overlap_O2"] == pytest.approx(0.972414)
+        assert row["dwarf_function_id_O2"] == "cu0x5e7:die0x792"
+        assert not row["dropped"]
+        assert row["key_quality"] == StableKeyQuality.HIGH.value
+
+    def test_order_of_input_rows_does_not_matter(self):
+        for nts in ([self._fib_o2_abstract()],):
+            for pairs in ([self._fib_o0(), self._fib_o2_concrete()],
+                          [self._fib_o2_concrete(), self._fib_o0()]):
+                result = self._run(pairs, nts)
+                assert result["transition"].tolist() == ["MATCH→MATCH"]
+
+    def test_non_match_verdict_of_the_concrete_instance_is_kept(self):
+        """The concrete entry is used whatever its alignment verdict; the
+        function is 'targetable but not matched', not NON_TARGET."""
+        result = self._run(
+            [self._fib_o0(),
+             self._fib_o2_concrete(verdict="NO_MATCH", overlap_ratio=0.41)],
+            [self._fib_o2_abstract()],
+        )
+        assert result["transition"].tolist() == ["MATCH→NO_MATCH"]
+        assert not result.iloc[0]["dropped"]
+
+    def test_prototype_in_another_cu_stays_its_own_row(self):
+        result = self._run(
+            [self._fib_o0(), self._fib_o2_concrete()],
+            [self._prototype("O0"), self._prototype("O2"), self._fib_o2_abstract()],
+        )
+        by_file = {r["decl_file"]: r["transition"] for _, r in result.iterrows()}
+        assert by_file == {
+            "/src/math_recurse.c": "MATCH→MATCH",
+            "/src/recurse.h": "NON_TARGET→NON_TARGET",
+        }
+
+    def test_abstract_only_function_is_still_dropped(self):
+        """Fully inlined: no concrete instance at -O2.  That is a real
+        loss and must stay MATCH→NON_TARGET."""
+        result = self._run([self._fib_o0()], [self._fib_o2_abstract()])
+        assert result["transition"].tolist() == ["MATCH→NON_TARGET"]
+        assert bool(result.iloc[0]["dropped"])
+
+    def test_pair_on_both_sides(self):
+        """Abstract + concrete at -O2 and at -O3."""
+        result = self._run(
+            [self._fib_o2_concrete(),
+             self._fib_o2_concrete(opt="O3", dwarf_function_id="cu0x5e7:die0x7a0",
+                                   overlap_ratio=0.93)],
+            [self._fib_o2_abstract(),
+             self._fib_o2_abstract(opt="O3", dwarf_function_id="cu0x5e7:die0x73f")],
+            a="O2", b="O3",
+        )
+        assert len(result) == 1
+        row = result.iloc[0]
+        assert row["transition"] == "MATCH→MATCH"
+        assert row["overlap_O2"] == pytest.approx(0.972414)
+        assert row["overlap_O3"] == pytest.approx(0.93)
+        assert row["delta_overlap"] == pytest.approx(0.93 - 0.972414)
+
+    # ── the documented conservative intent is unchanged ──────────────────
+
+    def test_multi_tu_duplicates_still_collapse_to_worst_overlap(self):
+        """A static header function compiled into two TUs: two entries
+        with code per level, same key.  One row, minimum overlap."""
+        hdr = dict(test_case="t03", dwarf_function_name="vec_push",
+                   decl_file="/src/vector.h", decl_line=30, decl_column=20)
+        result = self._run(
+            [
+                _make_pair(opt="O0", dwarf_function_id="cu0x0:die0x100",
+                           overlap_ratio=1.0, **hdr),
+                _make_pair(opt="O0", dwarf_function_id="cu0x900:die0xa00",
+                           overlap_ratio=0.8, **hdr),
+                _make_pair(opt="O1", dwarf_function_id="cu0x0:die0x110",
+                           overlap_ratio=0.9, **hdr),
+                _make_pair(opt="O1", dwarf_function_id="cu0x900:die0xa10",
+                           overlap_ratio=0.6, **hdr),
+            ],
+            [], a="O0", b="O1",
+        )
+        assert len(result) == 1
+        assert result.iloc[0]["overlap_O0"] == pytest.approx(0.8)
+        assert result.iloc[0]["overlap_O1"] == pytest.approx(0.6)
+
+    def test_multi_tu_duplicates_with_abstract_instances(self):
+        """Both TUs keep an out-of-line copy and each has its abstract
+        instance: the abstract entries go, the worst concrete overlap stays."""
+        hdr = dict(test_case="t03", dwarf_function_name="vec_push",
+                   decl_file="/src/vector.h", decl_line=30, decl_column=20)
+        hdr_nt = dict(test_case="t03", name="vec_push",
+                      decl_file="/src/vector.h", decl_line=30, decl_column=20,
+                      dwarf_reasons=["MISSING_RANGE"])
+        result = self._run(
+            [
+                _make_pair(opt="O0", dwarf_function_id="cu0x0:die0x100",
+                           overlap_ratio=1.0, **hdr),
+                _make_pair(opt="O0", dwarf_function_id="cu0x900:die0xa00",
+                           overlap_ratio=1.0, **hdr),
+                _make_pair(opt="O2", dwarf_function_id="cu0x0:die0x180",
+                           overlap_ratio=0.9, **hdr),
+                _make_pair(opt="O2", dwarf_function_id="cu0x900:die0xa80",
+                           overlap_ratio=0.7, **hdr),
+            ],
+            [
+                _make_non_target(opt="O2", dwarf_function_id="cu0x0:die0x150", **hdr_nt),
+                _make_non_target(opt="O2", dwarf_function_id="cu0x900:die0xa50", **hdr_nt),
+            ],
+        )
+        assert len(result) == 1
+        row = result.iloc[0]
+        assert row["transition"] == "MATCH→MATCH"
+        assert row["overlap_O2"] == pytest.approx(0.7)
+
+    def test_rangeless_entry_of_another_cu_still_wins(self):
+        """Pins the boundary of the fix.  TU A keeps an out-of-line copy;
+        TU B inlined every call and has only the abstract instance.  The
+        entry of TU B is not the abstract half of TU A's function (other
+        CU), so the conservative NaN-first rule still applies and the
+        function is reported NON_TARGET.  Whether that is the desired
+        reading for header functions is an open design decision (see
+        FIX_BRANCH_STATUS.md); this test must change with it."""
+        hdr = dict(test_case="t03", dwarf_function_name="vec_push",
+                   decl_file="/src/vector.h", decl_line=30, decl_column=20)
+        result = self._run(
+            [
+                _make_pair(opt="O0", dwarf_function_id="cu0x0:die0x100", **hdr),
+                _make_pair(opt="O2", dwarf_function_id="cu0x0:die0x180",
+                           overlap_ratio=0.9, **hdr),
+            ],
+            [
+                _make_non_target(
+                    opt="O2", dwarf_function_id="cu0x900:die0xa50",
+                    test_case="t03", name="vec_push",
+                    decl_file="/src/vector.h", decl_line=30, decl_column=20,
+                    dwarf_reasons=["MISSING_RANGE"],
+                ),
+            ],
+        )
+        assert result["transition"].tolist() == ["MATCH→NON_TARGET"]
+
+    def test_unresolved_entries_are_never_merged(self):
+        """Without declaration info there is no key to share: a nameless
+        concrete entry (pre-errata artifacts) and its abstract instance
+        stay two rows, as before."""
+        result = self._run(
+            [
+                self._fib_o0(),
+                _make_pair(test_case="t06", opt="O2",
+                           dwarf_function_id="cu0x5e7:die0x792",
+                           dwarf_function_name=None,
+                           decl_file=None, decl_line=None, decl_column=None),
+            ],
+            [self._fib_o2_abstract()],
+        )
+        assert sorted(result["transition"].tolist()) == [
+            "ABSENT→MATCH", "MATCH→NON_TARGET",
+        ]
