@@ -2,6 +2,9 @@
 
 REFORGE is a lab for checking what reverse-engineering tools and language models say about compiled programs.
 
+**See it first:** the lab's page at <https://nicolaskol.github.io/reforge/> walks through the targets, the truth,
+the tools and the results.
+
 The idea is simple. Build a program with debug information, so the truth about the binary is known: where each
 function starts and ends, what it is called, which source lines it came from. Then strip the binary, give the
 stripped copy to a tool or a model, and grade its answers against that truth. Every step writes files, so each
