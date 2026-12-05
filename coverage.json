@@ -1,0 +1,506 @@
+[
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 14477,
+  "paired_right": 6777
+ },
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 138,
+  "paired_right": 138
+ },
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 9859,
+  "paired_right": 8633
+ },
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 6
+ },
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1706,
+  "paired_right": 1640
+ },
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 762
+ },
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 724,
+  "paired_right": 723
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 14477,
+  "paired_right": 1370
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 138,
+  "paired_right": 137
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 9859,
+  "paired_right": 7230
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 5
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1706,
+  "paired_right": 1381
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 726
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 724,
+  "paired_right": 687
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 14477,
+  "paired_right": 768
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 138,
+  "paired_right": 107
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 9859,
+  "paired_right": 5222
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 5
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1706,
+  "paired_right": 1310
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 653
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 724,
+  "paired_right": 700
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 14633,
+  "paired_right": 6904
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 137,
+  "paired_right": 137
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 10018,
+  "paired_right": 8795
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 6
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1708,
+  "paired_right": 1645
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 762
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 729,
+  "paired_right": 728
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 14633,
+  "paired_right": 1360
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 137,
+  "paired_right": 134
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 10018,
+  "paired_right": 7247
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 5
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1708,
+  "paired_right": 1384
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 728
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 729,
+  "paired_right": 692
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 14633,
+  "paired_right": 771
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 137,
+  "paired_right": 106
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 10018,
+  "paired_right": 5215
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 4
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1708,
+  "paired_right": 1311
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 637
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 729,
+  "paired_right": 704
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 7308,
+  "paired_right": 4744
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 138,
+  "paired_right": 138
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 9755,
+  "paired_right": 8618
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 6
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1724,
+  "paired_right": 1654
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 762
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 759,
+  "paired_right": 755
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 7308,
+  "paired_right": 1520
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 138,
+  "paired_right": 135
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 9755,
+  "paired_right": 7510
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 5
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1724,
+  "paired_right": 1384
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 724
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 759,
+  "paired_right": 706
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "compiler_generated",
+  "group": "compiler",
+  "functions": 7308,
+  "paired_right": 799
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "crt_runtime",
+  "group": "library",
+  "functions": 138,
+  "paired_right": 107
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "openttd",
+  "group": "own",
+  "functions": 9755,
+  "paired_right": 5286
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "other (origins under 25 functions)",
+  "group": "library",
+  "functions": 6,
+  "paired_right": 5
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "stdlib",
+  "group": "library",
+  "functions": 1724,
+  "paired_right": 1311
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "vcpkg_dependency",
+  "group": "library",
+  "functions": 781,
+  "paired_right": 652
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "origin": "vendored_3rdparty",
+  "group": "library",
+  "functions": 759,
+  "paired_right": 714
+ }
+]

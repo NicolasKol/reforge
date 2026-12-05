@@ -1,0 +1,290 @@
+{
+ "c": {
+  "source": "reforge-lab/public/data/published.json",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "ghidra": "12.0.3",
+  "programs": [
+   {
+    "id": "t01_crossfile_calls",
+    "label": "t01 crossfile calls",
+    "files": 4,
+    "lines": 152,
+    "with_code": {
+     "O0": 13,
+     "O1": 9,
+     "O2": 9,
+     "O3": 9
+    }
+   },
+   {
+    "id": "t02_shared_header_macros",
+    "label": "t02 shared header macros",
+    "files": 4,
+    "lines": 154,
+    "with_code": {
+     "O0": 18,
+     "O1": 4,
+     "O2": 3,
+     "O3": 3
+    }
+   },
+   {
+    "id": "t03_header_dominant",
+    "label": "t03 header dominant",
+    "files": 4,
+    "lines": 176,
+    "with_code": {
+     "O0": 18,
+     "O1": 3,
+     "O2": 3,
+     "O3": 3
+    }
+   },
+   {
+    "id": "t04_static_dup_names",
+    "label": "t04 static dup names",
+    "files": 5,
+    "lines": 144,
+    "with_code": {
+     "O0": 17,
+     "O1": 4,
+     "O2": 4,
+     "O3": 4
+    }
+   },
+   {
+    "id": "t05_fptr_callbacks",
+    "label": "t05 fptr callbacks",
+    "files": 4,
+    "lines": 164,
+    "with_code": {
+     "O0": 10,
+     "O1": 10,
+     "O2": 10,
+     "O3": 10
+    }
+   },
+   {
+    "id": "t06_recursion_inline",
+    "label": "t06 recursion inline",
+    "files": 4,
+    "lines": 131,
+    "with_code": {
+     "O0": 12,
+     "O1": 8,
+     "O2": 8,
+     "O3": 8
+    }
+   },
+   {
+    "id": "t07_switch_parser",
+    "label": "t07 switch parser",
+    "files": 4,
+    "lines": 289,
+    "with_code": {
+     "O0": 12,
+     "O1": 12,
+     "O2": 11,
+     "O3": 10
+    }
+   },
+   {
+    "id": "t08_loop_heavy",
+    "label": "t08 loop heavy",
+    "files": 4,
+    "lines": 226,
+    "with_code": {
+     "O0": 16,
+     "O1": 16,
+     "O2": 16,
+     "O3": 16
+    }
+   },
+   {
+    "id": "t09_string_format",
+    "label": "t09 string format",
+    "files": 4,
+    "lines": 256,
+    "with_code": {
+     "O0": 11,
+     "O1": 10,
+     "O2": 9,
+     "O3": 9
+    }
+   },
+   {
+    "id": "t10_math_libm",
+    "label": "t10 math libm",
+    "files": 4,
+    "lines": 169,
+    "with_code": {
+     "O0": 12,
+     "O1": 12,
+     "O2": 12,
+     "O3": 12
+    }
+   },
+   {
+    "id": "t11_mixed_stress",
+    "label": "t11 mixed stress",
+    "files": 5,
+    "lines": 288,
+    "with_code": {
+     "O0": 23,
+     "O1": 20,
+     "O2": 18,
+     "O3": 17
+    }
+   },
+   {
+    "id": "t12_state_machine",
+    "label": "t12 state machine",
+    "files": 4,
+    "lines": 363,
+    "with_code": {
+     "O0": 33,
+     "O1": 33,
+     "O2": 27,
+     "O3": 27
+    }
+   },
+   {
+    "id": "t13_goto_labels",
+    "label": "t13 goto labels",
+    "files": 4,
+    "lines": 577,
+    "with_code": {
+     "O0": 11,
+     "O1": 8,
+     "O2": 7,
+     "O3": 7
+    }
+   },
+   {
+    "id": "t14_anon_aggregates",
+    "label": "t14 anon aggregates",
+    "files": 4,
+    "lines": 342,
+    "with_code": {
+     "O0": 11,
+     "O1": 10,
+     "O2": 9,
+     "O3": 9
+    }
+   },
+   {
+    "id": "t15_deep_nesting",
+    "label": "t15 deep nesting",
+    "files": 4,
+    "lines": 518,
+    "with_code": {
+     "O0": 9,
+     "O1": 9,
+     "O2": 9,
+     "O3": 9
+    }
+   }
+  ]
+ },
+ "pairs": {
+  "source": "PILOT_GODOT.md, Resemblance table; roles from TOOL_LOOP.md sections 3, 4, 10, 17.1",
+  "rows": [
+   {
+    "key": "tune",
+    "group": "tuning",
+    "builds": "OpenTTD 15.2 → 15.3",
+    "label": "release build",
+    "same_length_pct": 99.89,
+    "of": 23516
+   },
+   {
+    "key": "noltcg",
+    "group": "heldback",
+    "builds": "OpenTTD 15.2 → 15.3",
+    "label": "no link-time code generation",
+    "same_length_pct": 99.92,
+    "of": 25082
+   },
+   {
+    "key": "noicf",
+    "group": "heldback",
+    "builds": "OpenTTD 15.2 → 15.3",
+    "label": "no folding",
+    "same_length_pct": 99.94,
+    "of": 43777
+   },
+   {
+    "key": "od",
+    "group": "heldback",
+    "builds": "OpenTTD 15.2 → 15.3",
+    "label": "not optimised",
+    "same_length_pct": 99.98,
+    "of": 61042
+   },
+   {
+    "key": "source",
+    "group": "next",
+    "builds": "OpenTTD 15.3 → 16.0-RC1",
+    "label": "release build",
+    "same_length_pct": 78.62,
+    "of": 19361
+   },
+   {
+    "key": "gamelike",
+    "group": "next",
+    "builds": "OpenTTD 15.3 → 16.0-RC1",
+    "label": "game-like build",
+    "same_length_pct": 84.06,
+    "of": 26447
+   },
+   {
+    "key": "nogs",
+    "group": "next",
+    "builds": "OpenTTD 15.3 → 16.0-RC1",
+    "label": "game-like build, /GS-",
+    "same_length_pct": 83.6,
+    "of": 26759
+   },
+   {
+    "key": "compiler",
+    "group": "compiler",
+    "builds": "OpenTTD 15.3, no link-time code generation",
+    "label": "MSVC 14.51 → 14.44",
+    "same_length_pct": 57.75,
+    "of": 24331
+   },
+   {
+    "key": "godot",
+    "group": "heldout",
+    "builds": "Godot 4.7.1 → 4.7.2",
+    "label": "editor build",
+    "same_length_pct": 99.94,
+    "of": 229589
+   }
+  ],
+  "fold": [
+   {
+    "key": "godot",
+    "label": "Godot 4.7.2, editor",
+    "share": 76.2
+   },
+   {
+    "key": "openttd",
+    "label": "OpenTTD 15.3, release build",
+    "share": 51.7
+   },
+   {
+    "key": "gamelike",
+    "label": "OpenTTD 15.3, game-like build",
+    "share": 34.3
+   }
+  ],
+  "tuning_consultations": 27,
+  "frozen": "2026-11-29"
+ },
+ "field": {
+  "source": "CONSOLIDATED_RESULTS.md rows F01, F07",
+  "near_rows": 2107,
+  "far_rows": 632
+ }
+}

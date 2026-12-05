@@ -1,0 +1,65 @@
+[
+ {
+  "pair": "gamelike",
+  "tool": "matcher",
+  "config": "tool_loop-v2, all steps",
+  "consultation": "#218",
+  "source": "lab-corpus/tool_loop/runs/PILTCG/pair_15.3_Piltcg-msvc14.51__16.0-RC1_Piltcgnoassert-msvc14.51/grades.json"
+ },
+ {
+  "pair": "gamelike",
+  "tool": "bindiff",
+  "config": "names neutralised",
+  "consultation": "D83",
+  "source": "lab-corpus/diff_tools/out/pairs/15.3Pi-16.0RC1Pina/bindiff-noaddrnames/grade_breakdown.json"
+ },
+ {
+  "pair": "gamelike",
+  "tool": "vt",
+  "config": "8 GB heap (frozen 2 GB heap ran out of memory)",
+  "consultation": "D90",
+  "source": "lab-corpus/diff_tools/out/pairs/15.3Pi-16.0RC1Pina/vt-heap8g/grade_breakdown.json"
+ },
+ {
+  "pair": "nogs",
+  "tool": "matcher",
+  "config": "tool_loop-v2, all steps",
+  "consultation": "#225",
+  "source": "lab-corpus/tool_loop/runs/NOGS/pair_15.3_Piltcgnoassertnogs-msvc14.51__16.0-RC1_Piltcgnoassertnogs-msvc14.51/grades.json"
+ },
+ {
+  "pair": "nogs",
+  "tool": "bindiff",
+  "config": "names neutralised",
+  "consultation": "D88",
+  "source": "lab-corpus/diff_tools/out/pairs/15.3Pinogs-16.0RC1Pinogs/bindiff-noaddrnames/grade_breakdown.json"
+ },
+ {
+  "pair": "nogs",
+  "tool": "vt",
+  "config": "8 GB heap (frozen 2 GB heap ran out of memory)",
+  "consultation": "D92",
+  "source": "lab-corpus/diff_tools/out/pairs/15.3Pinogs-16.0RC1Pinogs/vt-heap8g/grade_breakdown.json"
+ },
+ {
+  "pair": "source",
+  "tool": "matcher",
+  "config": "tool_loop-v2, all steps",
+  "consultation": "#208",
+  "source": "lab-corpus/tool_loop/runs/NOASSERT/pair_15.3_P__16.0-RC1_Pnoassert-msvc14.51/grades.json"
+ },
+ {
+  "pair": "source",
+  "tool": "bindiff",
+  "config": "names neutralised",
+  "consultation": "D76",
+  "source": "lab-corpus/diff_tools/out/pairs/15.3P-16.0RC1na/bindiff-noaddrnames/grade_breakdown.json"
+ },
+ {
+  "pair": "source",
+  "tool": "vt",
+  "config": "default settings",
+  "consultation": "D78",
+  "source": "lab-corpus/diff_tools/out/pairs/15.3P-16.0RC1na/vt-default/grade_breakdown.json"
+ }
+]

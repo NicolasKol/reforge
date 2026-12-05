@@ -1,0 +1,431 @@
+{
+ "names": {
+  "source": "reforge-lab/public/data/fix-replay.scores.json",
+  "predictions": 4837,
+  "models": [
+   {
+    "id": "anthropic/claude-sonnet-4.5",
+    "label": "Claude Sonnet 4.5",
+    "n": 692,
+    "mean": 0.3131778144783925,
+    "ci_lo": 0.28794315992292874,
+    "ci_hi": 0.3382540255986788,
+    "median": 0.3333333333333333,
+    "nonzero": 371,
+    "exact": 49,
+    "shortlist_better": 186
+   },
+   {
+    "id": "deepseek/deepseek-r1-0528",
+    "label": "DeepSeek R1",
+    "n": 685,
+    "mean": 0.2867663074962345,
+    "ci_lo": 0.26229286872900015,
+    "ci_hi": 0.3107453076120959,
+    "median": 0.28571428571428575,
+    "nonzero": 360,
+    "exact": 42,
+    "shortlist_better": 197
+   },
+   {
+    "id": "openai/gpt-5.1",
+    "label": "GPT-5.1",
+    "n": 692,
+    "mean": 0.28394921552436003,
+    "ci_lo": 0.2623960913845307,
+    "ci_hi": 0.30543369804569226,
+    "median": 0.3333333333333333,
+    "nonzero": 400,
+    "exact": 21,
+    "shortlist_better": 193
+   },
+   {
+    "id": "qwen/qwen3-coder",
+    "label": "Qwen3 Coder",
+    "n": 692,
+    "mean": 0.25884943572804847,
+    "ci_lo": 0.23494322873658133,
+    "ci_hi": 0.2824733347096063,
+    "median": 0.0,
+    "nonzero": 322,
+    "exact": 31,
+    "shortlist_better": 108
+   },
+   {
+    "id": "deepseek/deepseek-chat-v3-0324",
+    "label": "DeepSeek V3",
+    "n": 692,
+    "mean": 0.2481833195706028,
+    "ci_lo": 0.2264175612441508,
+    "ci_hi": 0.2697151114781173,
+    "median": 0.0,
+    "nonzero": 337,
+    "exact": 13,
+    "shortlist_better": 129
+   },
+   {
+    "id": "meta-llama/llama-3.1-70b-instruct",
+    "label": "Llama-3.1 70B",
+    "n": 692,
+    "mean": 0.24032480044040738,
+    "ci_lo": 0.2181864161849711,
+    "ci_hi": 0.26246215249105426,
+    "median": 0.0,
+    "nonzero": 312,
+    "exact": 21,
+    "shortlist_better": 126
+   },
+   {
+    "id": "openai/gpt-4o-mini",
+    "label": "GPT-4o mini",
+    "n": 692,
+    "mean": 0.19084778420038534,
+    "ci_lo": 0.17047825488576931,
+    "ci_hi": 0.21185693641618497,
+    "median": 0.0,
+    "nonzero": 263,
+    "exact": 23,
+    "shortlist_better": 109
+   }
+  ],
+  "paired": [
+   {
+    "id": "anthropic/claude-sonnet-4.5",
+    "label": "Claude Sonnet 4.5",
+    "pairs": 152,
+    "lower_at_o3": 0.0004072681704260623,
+    "ci_lo": -0.03828320802005012,
+    "ci_hi": 0.03913063909774434,
+    "better": 21,
+    "worse": 20,
+    "same": 111,
+    "zero_both": 56,
+    "p_corrected": 0.7126369363821179
+   },
+   {
+    "id": "deepseek/deepseek-r1-0528",
+    "label": "DeepSeek R1",
+    "pairs": 150,
+    "lower_at_o3": 0.018523809523809526,
+    "ci_lo": -0.025511111111111085,
+    "ci_hi": 0.06306388888888889,
+    "better": 26,
+    "worse": 30,
+    "same": 94,
+    "zero_both": 54,
+    "p_corrected": 0.7126369363821179
+   },
+   {
+    "id": "openai/gpt-5.1",
+    "label": "GPT-5.1",
+    "pairs": 151,
+    "lower_at_o3": 0.008593503626616207,
+    "ci_lo": -0.03475283822138127,
+    "ci_hi": 0.05067841374960579,
+    "better": 26,
+    "worse": 40,
+    "same": 85,
+    "zero_both": 40,
+    "p_corrected": 0.7126369363821179
+   },
+   {
+    "id": "qwen/qwen3-coder",
+    "label": "Qwen3 Coder",
+    "pairs": 152,
+    "lower_at_o3": 0.016290726817042606,
+    "ci_lo": -0.025971177944862145,
+    "ci_hi": 0.05858474310776941,
+    "better": 15,
+    "worse": 20,
+    "same": 117,
+    "zero_both": 66,
+    "p_corrected": 0.7126369363821179
+   },
+   {
+    "id": "deepseek/deepseek-chat-v3-0324",
+    "label": "DeepSeek V3",
+    "pairs": 152,
+    "lower_at_o3": 0.02434210526315789,
+    "ci_lo": -0.006234335839599,
+    "ci_hi": 0.05541979949874687,
+    "better": 16,
+    "worse": 27,
+    "same": 109,
+    "zero_both": 66,
+    "p_corrected": 0.3619558776002507
+   },
+   {
+    "id": "meta-llama/llama-3.1-70b-instruct",
+    "label": "Llama-3.1 70B",
+    "pairs": 152,
+    "lower_at_o3": 0.03223684210526316,
+    "ci_lo": -0.0019736842105263133,
+    "ci_hi": 0.06688596491228072,
+    "better": 10,
+    "worse": 19,
+    "same": 123,
+    "zero_both": 71,
+    "p_corrected": 0.21633700023557348
+   },
+   {
+    "id": "openai/gpt-4o-mini",
+    "label": "GPT-4o mini",
+    "pairs": 152,
+    "lower_at_o3": 0.02929197994987469,
+    "ci_lo": 0.00018718671679198419,
+    "ci_hi": 0.06046444235588971,
+    "better": 10,
+    "worse": 19,
+    "same": 123,
+    "zero_both": 84,
+    "p_corrected": 0.16171074907594454
+   }
+  ],
+  "programs": [
+   {
+    "id": "t01_crossfile_calls",
+    "label": "t01 crossfile calls",
+    "n": 275,
+    "mean": 0.5764502164502164,
+    "zero": 52
+   },
+   {
+    "id": "t02_shared_header_macros",
+    "label": "t02 shared header macros",
+    "n": 194,
+    "mean": 0.3169612174766814,
+    "zero": 95
+   },
+   {
+    "id": "t03_header_dominant",
+    "label": "t03 header dominant",
+    "n": 189,
+    "mean": 0.2601914840010078,
+    "zero": 79
+   },
+   {
+    "id": "t04_static_dup_names",
+    "label": "t04 static dup names",
+    "n": 203,
+    "mean": 0.13804832277738682,
+    "zero": 150
+   },
+   {
+    "id": "t05_fptr_callbacks",
+    "label": "t05 fptr callbacks",
+    "n": 280,
+    "mean": 0.31486394557823133,
+    "zero": 91
+   },
+   {
+    "id": "t06_recursion_inline",
+    "label": "t06 recursion inline",
+    "n": 252,
+    "mean": 0.38541194255479966,
+    "zero": 85
+   },
+   {
+    "id": "t07_switch_parser",
+    "label": "t07 switch parser",
+    "n": 315,
+    "mean": 0.23417989417989418,
+    "zero": 182
+   },
+   {
+    "id": "t08_loop_heavy",
+    "label": "t08 loop heavy",
+    "n": 447,
+    "mean": 0.38673875217499376,
+    "zero": 147
+   },
+   {
+    "id": "t09_string_format",
+    "label": "t09 string format",
+    "n": 272,
+    "mean": 0.3324579831932773,
+    "zero": 83
+   },
+   {
+    "id": "t10_math_libm",
+    "label": "t10 math libm",
+    "n": 336,
+    "mean": 0.24057539682539686,
+    "zero": 212
+   },
+   {
+    "id": "t11_mixed_stress",
+    "label": "t11 mixed stress",
+    "n": 544,
+    "mean": 0.13905374649859945,
+    "zero": 404
+   },
+   {
+    "id": "t12_state_machine",
+    "label": "t12 state machine",
+    "n": 774,
+    "mean": 0.1348621877691645,
+    "zero": 477
+   },
+   {
+    "id": "t13_goto_labels",
+    "label": "t13 goto labels",
+    "n": 231,
+    "mean": 0.3877344877344877,
+    "zero": 79
+   },
+   {
+    "id": "t14_anon_aggregates",
+    "label": "t14 anon aggregates",
+    "n": 273,
+    "mean": 0.29234257805686376,
+    "zero": 112
+   },
+   {
+    "id": "t15_deep_nesting",
+    "label": "t15 deep nesting",
+    "n": 252,
+    "mean": 0.03602922650541699,
+    "zero": 224
+   }
+  ],
+  "examples": [
+   {
+    "program": "t01_crossfile_calls",
+    "level": "O0",
+    "real": "array_max",
+    "model": "Claude Sonnet 4.5",
+    "answer": "find_max_in_array",
+    "score": 0.6666666666666666
+   },
+   {
+    "program": "t01_crossfile_calls",
+    "level": "O0",
+    "real": "array_sum",
+    "model": "DeepSeek R1",
+    "answer": "sum_array",
+    "score": 1.0
+   },
+   {
+    "program": "t15_deep_nesting",
+    "level": "O0",
+    "real": "deep_do_while_cascade",
+    "model": "Claude Sonnet 4.5",
+    "answer": "collatz_sequence_reducer",
+    "score": 0.0
+   }
+  ],
+  "published_drop": [
+   0.01,
+   0.068
+  ],
+  "level_change": [
+   -0.024973405736563647,
+   0.03430896686159851
+  ]
+ },
+ "predictions": {
+  "source": "CONSOLIDATED_RESULTS.md rows BG01-BG11, BB20-BB22, F06, F14",
+  "tests": [
+   {
+    "key": "bigdiff1",
+    "label": "OpenTTD, two releases apart",
+    "hit": 10,
+    "partly": 2,
+    "miss": 2,
+    "note": "The two misses come from how the quantity was defined."
+   },
+   {
+    "key": "bigdiff2",
+    "label": "OpenTTD, and another compiler",
+    "hit": 10,
+    "partly": 0,
+    "miss": 4,
+    "note": "Missed: the order step's share, the changed share, the matcher on changed code, the baseline's coverage."
+   },
+   {
+    "key": "godot",
+    "label": "Godot, a patch release",
+    "hit": 0,
+    "partly": 0,
+    "miss": 8,
+    "note": "Every band was missed on the good side: more functions paired, fewer not right, than predicted. Both directional predictions held."
+   },
+   {
+    "key": "near",
+    "label": "the game, one patch apart",
+    "hit": 1,
+    "partly": 0,
+    "miss": 1,
+    "note": "Disagreement as predicted; agreement 0.86 points above the band."
+   },
+   {
+    "key": "far",
+    "label": "the game, many patches apart",
+    "hit": 1,
+    "partly": 0,
+    "miss": 1,
+    "note": "Disagreement as predicted; agreement well above the band."
+   }
+  ],
+  "godot_predicted_coverage": 81.5,
+  "godot_coverage": 99.2
+ },
+ "matcher": {
+  "source": "CONSOLIDATED_RESULTS.md rows B01, BG01, BG02, BB02, BB06, BB15",
+  "rows": [
+   {
+    "key": "tune",
+    "label": "OpenTTD 15.2 → 15.3 (tuning pair)",
+    "coverage_pct": 97.6,
+    "functions": 24911,
+    "not_right_pct": 0.01,
+    "not_right_note": "2 wrong of 24,305 graded pairs"
+   },
+   {
+    "key": "godot",
+    "label": "Godot 4.7.1 → 4.7.2 (held out)",
+    "coverage_pct": 99.2,
+    "functions": 231264,
+    "not_right_pct": 0.04,
+    "not_right_note": "52 wrong and 35 can't tell of 229,723"
+   },
+   {
+    "key": "bigdiff1",
+    "label": "OpenTTD 15.2 → 16.0-RC1",
+    "coverage_pct": 81.4,
+    "functions": 20472,
+    "not_right_pct": 15.0,
+    "not_right_note": "wrong or can't tell, of all graded pairs"
+   },
+   {
+    "key": "bigdiff2",
+    "label": "the same, with an older compiler",
+    "coverage_pct": 39.9,
+    "functions": 18522,
+    "not_right_pct": 20.6,
+    "not_right_note": "wrong or can't tell, of all graded pairs"
+   }
+  ],
+  "bigdiff2_no_counterpart": 5864,
+  "bigdiff2_coverage_all_starts": 30.3
+ },
+ "field": {
+  "source": "CONSOLIDATED_RESULTS.md rows F01, F07",
+  "rows": [
+   {
+    "key": "near",
+    "label": "one patch apart",
+    "agree": 2104,
+    "disagree": 0,
+    "no_answer": 3
+   },
+   {
+    "key": "far",
+    "label": "many patches apart",
+    "agree": 583,
+    "disagree": 30,
+    "no_answer": 19
+   }
+  ]
+ }
+}
