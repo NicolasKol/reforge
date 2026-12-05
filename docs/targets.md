@@ -4,7 +4,7 @@ _Last verified: 2026-12-05_ against this tree. Sources: the code cited per secti
 
 `targets/` holds what is reverse engineered: **source** programs (`targets/source/`) and the **binary** builders per
 binary type (`targets/binary/<type>/`). `targets/lab.py` resolves the data roots (see the environment table in
-[README.md](../README.md)).
+[overview.md](overview.md)).
 
 ## targets/source
 

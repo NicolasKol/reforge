@@ -1,158 +1,86 @@
 # REFORGE
 
-_Last verified: 2026-12-05_ against this tree. Sources: `pyproject.toml`, `targets/lab.py`, `tests/`, `docker/docker-compose.yml`.
+REFORGE is a lab for checking what reverse-engineering tools and language models say about compiled programs.
 
-## What REFORGE is
+The idea is simple. Build a program with debug information, so the truth about the binary is known: where each
+function starts and ends, what it is called, which source lines it came from. Then strip the binary, give the
+stripped copy to a tool or a model, and grade its answers against that truth. Every step writes files, so each
+result can be traced back to the records it came from.
 
-REFORGE builds **auditable ground truth** for reverse-engineering claims about compiled binaries and grades tools
-and models against it. It started as a controlled lab: small C programs compiled with GCC at -O0..-O3, ground truth
-from DWARF debug info and tree-sitter source parsing, a deterministic join with Ghidra's decompile, and
-GOLD/SILVER/BRONZE confidence tiers for scoring LLM function names (conference paper, tag `paper-ac2026`).
+There are two arms:
 
-The journal extension adds a Windows arm: C++ programs built with MSVC, truth from PDB files, a binary-to-binary
-matcher, a proof checker, graded comparisons with BinDiff and Ghidra Version Tracking, and the alignment ported to
-PDB/C++.
+- **C, GCC, Linux.** Small C programs built at -O0 to -O3. Truth comes from DWARF debug info and from parsing the
+  source; Ghidra decompiles the stripped binary; functions the three views agree on get a GOLD, SILVER or BRONZE
+  tier. This is the pipeline used to score LLM function naming.
+- **C++, MSVC, Windows.** Larger programs (OpenTTD and Godot as stand-ins). Truth comes from PDB files. This arm
+  holds a matcher that pairs the functions of two builds, a checker that tries to prove two compiled functions
+  equivalent, and graders that score both.
 
-## Toolbox vs lab
+## What is where
 
-| | `toolbox/` | everything else (lab side) |
-|---|---|---|
-| Holds | our own tools that work **without truth**: binaries in, claims or verdicts out | builders, oracles, joins, graders, harnesses, reports |
-| Tools | FuncMatch_msvc (matcher, Python + Rust port), FuncProve_x64 (equivalence checker) | FuncJudge_msvc / FuncJudge_gcc (graders), FuncTier_gcc (tiers), NameJudge (name scores) |
-| Rule | never imports from `oracles`, `bench`, `adapters`, `targets`; never names truth files | may use truth |
+| Folder | Content |
+|---|---|
+| `targets/` | the programs under study and the scripts that build them |
+| `oracles/` | code that reads truth from debug info and source |
+| `toolbox/` | our own tools: `FuncMatch_msvc` (matcher, with a Rust port) and `FuncProve_x64` (equivalence checker) |
+| `adapters/` | glue to other tools: Ghidra, BinDiff, Version Tracking, ghidriff, an LLM gateway |
+| `bench/` | everything that uses truth: the pipeline command line, tiers, graders, experiment drivers, reports |
+| `ui/` | a static web page for browsing pipeline results |
+| `docs/` | one page per folder, a glossary and an index |
 
-The rule is enforced by `tests/test_toolbox_isolation.py` (details in [toolbox.md](docs/toolbox.md)). Tools are named
-for what they do, with a binary-type suffix (`_msvc`, `_gcc`, `_x64`); oracles keep `oracle_<source>` names.
+One rule holds the tree together: nothing in `toolbox/` may read truth or import from the folders that do. A tool
+only ever sees what an analyst would see. `tests/test_toolbox_isolation.py` enforces it.
 
-## Layout
+## Getting started
 
-| Folder | Page | Content |
-|---|---|---|
-| `targets/` | [targets.md](docs/targets.md) | source programs and per-binary-type builders (ELF/GCC, PE/MSVC) |
-| `oracles/` | [oracles.md](docs/oracles.md) | DWARF, PDB, tree-sitter (C and C++) oracles and their joins |
-| `adapters/` | [adapters.md](docs/adapters.md) | glue to Ghidra, BinExport, BinDiff, VT, ghidriff, the LLM gateway, an outside RE agent; Docker images |
-| `toolbox/` | [toolbox.md](docs/toolbox.md) | FuncMatch_msvc, its Rust port, FuncProve_x64 |
-| `bench/` | [bench.md](docs/bench.md) | pipeline CLI, tiers, graders, name scoring, harnesses, lab pipelines, controls, outcome side, reports |
-| `ui/` | [ui.md](docs/ui.md) | static read-only lab interface (C lab) |
-| `tests/` | below | repo-wide guards |
-| `docker/` | below | compose file for the C pipeline |
-| `docs/` | [docs/INDEX.md](docs/INDEX.md) | these pages, the glossary and two inspection cheat sheets |
+You need Python 3.11 or newer.
 
-## How to run
-
-Python 3.11 or newer. From the repo root:
-
-```powershell
-python -m venv .venv; .venv\Scripts\Activate.ps1
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m pytest                      # testpaths and import roots come from pyproject.toml; about two minutes
-python -m pytest --deselect tests/regression   # without the memory regression test: under half a minute
+pip install -e .
+python -m pytest
 ```
 
-Import roots (`.`, `oracles`, `toolbox/FuncMatch_msvc`, `toolbox/FuncProve_x64`, `adapters/ghidra_decompile`,
-`bench/FuncJudge_msvc`, `bench/FuncJudge_gcc`, `bench/NameJudge`, `bench/FuncTier_gcc`) are set for pytest only. For
-command lines, either `pip install -e .` or put the roots on `PYTHONPATH`, then use `python -m`:
+The full test run takes about two minutes. Tests that need gcc, the published data or angr skip when those are
+missing.
 
-```powershell
-$env:PYTHONPATH = ".;oracles;toolbox/FuncMatch_msvc;toolbox/FuncProve_x64;adapters/ghidra_decompile;bench/FuncJudge_msvc;bench/FuncJudge_gcc;bench/NameJudge;bench/FuncTier_gcc"
+A few commands to get a feel for it:
+
+```bash
+# one stage of the C pipeline
+python -m bench.pipeline oracle-dwarf --optimization-level O0
+
+# score stored model predictions again
+python -m bench.naming.results_store score --all
+
+# pair the functions of two MSVC builds
+python -m funcmatch_msvc.run_loop <analyst_dir> <out_dir> --pairs OLD:NEW
 ```
 
-Main entry points (full options on each page):
+There is no server and no database. Each command reads files and writes files.
 
-| Job | Command |
-|---|---|
-| C pipeline stages 2–5 | `python -m bench.pipeline <stage> --optimization-level O0` |
-| Score stored LLM predictions | `python -m bench.naming.results_store score --all` |
-| Match two MSVC builds | `python -m funcmatch_msvc.run_loop <analyst_dir> <out_dir> --pairs OLD:NEW` |
-| Check two functions for equivalence | `python -m funcprove_x64.checker_pe_v04 <spec.json> <record.json>` |
-| Grade claims against PDB truth | `python -m funcjudge_msvc.grade_pilot grade <claims.jsonl>` |
-| Build an OpenTTD stand-in | `python -m targets.binary.pe_x64_msvc.openttd.build_openttd --release 15.3 --config P` |
+## Data
 
-There is no server: the FastAPI layer was replaced by plain functions and command lines (commit `2769aba`);
-`tests/test_no_server.py` guards this.
+No binaries, results or other large files are in git. The code finds them through a few environment variables.
+Two cover most uses:
 
-## Data roots (environment)
+- `REFORGE_ARTIFACTS`: the C pipeline's data. Default `docker/local-files/artifacts`.
+- `REFORGE_LAB`: the builds and truth of the MSVC arm. Default `lab-corpus`.
 
-Resolved by `targets/lab.py` and a few modules. Nothing large, generated or binary is in git.
+To get the published C data, download the
+[data-v1.0 release](https://github.com/NicolasKol/reforge/releases/tag/data-v1.0) and extract it into
+`docker/local-files/`. The full list of settings is in [docs/overview.md](docs/overview.md).
 
-| Variable | Default | Points to |
-|---|---|---|
-| `REFORGE_ARTIFACTS` | `docker/local-files/artifacts` (relative to the working directory) | C pipeline tree (`synthetic/`, `results/`) |
-| `REFORGE_LAB` | `lab-corpus` | MSVC lab root |
-| `REFORGE_LAB_<NAME>` | `<REFORGE_LAB>/<name>` | one project, e.g. `REFORGE_LAB_OPENTTD` |
-| `REFORGE_CONTROLS` | `<REFORGE_LAB>/controls` | recall controls |
-| `REFORGE_REPORTS` | `reports` | report output |
-| `REFORGE_SCRATCH` | `scratch` | large temporary output |
-| `REFORGE_RESULTS`, `REFORGE_TRUTH` | `results`, `truth` | results layout (`bench/results/layout.py`) |
-| `REFORGE_GRADER_WHO` | `unspecified` | label in grader logs |
-| `REFORGE_MSVC_DIR` | highest installed toolset | MSVC toolset override |
-| `REFORGE_BENCH_PYTHON` | current interpreter | Python for grader subprocesses |
-| `FUNCMATCH_CACHE` | `./funcmatch_cache` | matcher extraction cache |
-| `OPENROUTER_API_KEY` | – | LLM runner only |
-| `PILOT_ALIGN_SCRATCH` | `<REFORGE_SCRATCH>/pilot_align` | scratch of the MSVC alignment stages |
-| `REFORGE_CD_TOOLBOX` | – | test only: a checkout of the front end's source, to check the port against its pinned hashes |
+## Documentation
 
-Some modules set `REFORGE_LAB_OPENTTD` at import (renamed-build controls, the Godot compatibility shim): import
-them only in their own process.
-
-## Tests
-
-| File | Guards |
-|---|---|
-| `tests/test_toolbox_isolation.py` | toolbox never imports or names truth |
-| `tests/test_no_server.py` | no server, database or queue packages, ports or clients |
-| `tests/test_imports_resolve.py` | every import of a repo module resolves |
-| `tests/test_notebooks.py` | the notebooks' imports of repo modules resolve |
-| `tests/regression/test_fold_groups.py` | memory bound of the PDB oracle on a large fold group |
-
-## Versions and tags
-
-| Tag | Meaning |
-|---|---|
-| `paper-ac2026` | code of the conference paper |
-| `data-v1.0` | published data release |
-| `errata-2026-11-27` | post-publication fixes (corrected numbers come from here) |
-
-These tags are on the history before the lab rebuild. This tree starts from one commit; the steps of the
-rebuild between `errata-2026-11-27` and that commit are not published.
-
-## Doc and code disagree (repo level)
-
-- **`docker/docker-compose.yml`** has services `pipeline`, `builder` (both behind profiles), `inspector-box` and
-  `ghidra-worker`; no API service and no port 8080. Plain `docker compose up -d` starts only the last two. The
-  Ghidra image is `blacktop/ghidra:latest` (unpinned). `.env.example` lists `EXPERIMENT_PREFIX`, which no code reads.
-- **`requirements-lock.txt`** lists the environment the test suite and the reproduction checks ran in, without the
-  server, database and queue packages the tree no longer uses. It does not cover the MSVC side or the checker.
-- **`targets/lab.py:1`** says no file holds a machine path; `oracle_pdb` and `oracle_ts_cpp` hard-code Visual
-  Studio and Windows Kits paths.
-- Many READMEs, LOCK files and docstrings still say `workers/...`, `data/...`, "the API" or `python X.py`; each page
-  lists the ones in its area.
-
-## Not verified here
-
-The commands on these pages were read from the code; they were not run for the documentation.
-`tests/test_docs.py` checks that every repo path, module and environment variable the pages name exists.
-
-Checked on 2026-12-05 in a fresh clone with new Python 3.14 environments on Windows: `pip install -r requirements.txt`,
-`pip install -r requirements-lock.txt`, `pip install -e .` and `pip install -e toolbox/FuncMatch_msvc` all install, and
-the test suite passes. Tests that need gcc, the published data under `docker/local-files/` or angr skip without them.
-The Docker images were not rebuilt.
-
-## Dependencies
-
-Everything pipeline stages 2–5 import (`pyelftools`, `pydantic`, `tree-sitter`, `tree-sitter-c`) is pinned in every
-`requirements.txt` to the versions the published artifacts were produced with; change them only together with a
-re-run of those stages. Some `oracle_dwarf` tests compile fixtures and need a gcc that emits ELF (they skip
-otherwise); others run the oracle in memory on the stored debug binaries under `docker/local-files/artifacts/synthetic`
-and skip when that tree is absent.
-
-## Published data
-
-Download the [data-v1.0 release](https://github.com/NicolasKol/reforge/releases/tag/data-v1.0) and extract it into
-`docker/local-files/`. The scripts in `bench/reports/paper_ac2026/` reproduce the conference analyses from it; no
-model call is needed.
+Start with [docs/INDEX.md](docs/INDEX.md). Each top-level folder has its own page with commands, inputs, outputs
+and known traps, and [docs/GLOSSARY.md](docs/GLOSSARY.md) defines the terms.
 
 ## Publication
+
+The C arm was first described in:
 
 > Nicolas Koller and Andreas U. Schmidt. *REFORGE: A Method for Benchmarking LLMs' Reverse
 > Engineering Capabilities in Decompiled Binary Function Naming.* 23rd International
@@ -168,6 +96,11 @@ model call is needed.
   note      = {arXiv:2607.07738}
 }
 ```
+
+The original notebooks behind the pipeline statistics and the figures are in `bench/reports/thesis/`, with their
+outputs as they were produced. They are kept as records and do not run against this tree as they are. Scripts that
+reproduce the paper's analyses from the data release are in `bench/reports/paper_ac2026/`. The code as it stood
+for the paper, with the later corrections, is on the branch `fix/post-publication-errata`.
 
 ## License
 

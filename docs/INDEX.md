@@ -6,7 +6,8 @@ _Last verified: 2026-12-05_ against this tree.
 
 | File | Content |
 |---|---|
-| [../README.md](../README.md) | what REFORGE is, toolbox and lab, layout, how to run, data roots, tests, tags |
+| [../README.md](../README.md) | what the repository is and how to start |
+| [overview.md](overview.md) | reference: layout, commands, data folders and their environment variables, tests, known doc and code disagreements |
 | [toolbox.md](toolbox.md) | FuncMatch_msvc, its Rust port, FuncProve_x64; the isolation rule |
 | [adapters.md](adapters.md) | Ghidra decompile and inventory, Version Tracking, BinDiff, ghidriff, LLM gateway, an outside RE agent, images |
 | [oracles.md](oracles.md) | DWARF, tree-sitter (C and C++) and PDB oracles; the source-to-binary joins |

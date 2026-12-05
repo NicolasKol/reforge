@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
-PAGES = ["README.md"] + ["docs/%s.md" % n for n in ("INDEX", "GLOSSARY", "toolbox", "adapters", "oracles", "targets", "bench", "ui")]
+PAGES = ["README.md"] + ["docs/%s.md" % n for n in ("INDEX", "overview", "GLOSSARY", "toolbox", "adapters", "oracles", "targets", "bench", "ui")]
 TOP = ("targets", "oracles", "toolbox", "adapters", "bench", "ui", "tests", "docker", "docs")
 ROOTS = [REPO / r for r in tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))["tool"]["pytest"]["ini_options"]["pythonpath"]]
 NOT_OURS = {"pytest", "venv", "pip", "http", "json"}
