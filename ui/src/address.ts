@@ -30,22 +30,22 @@ function entry(): Entry | null {
   }
 }
 
-/** #lab-play → the Lab at "play"; #tools-ghidra or #ghidra → Tools at "ghidra". */
+/** #lab-play → the Lab at "play"; #tools-ghidra or #ghidra → Tools at "ghidra"; no hash → Targets. */
 function placeOfHash(hash: string): Place {
   const name = hash.replace(/^#/, "");
   const cut = name.indexOf("-");
   const head = cut < 0 ? name : name.slice(0, cut);
   const rest = cut < 0 ? "" : name.slice(cut + 1);
-  if (head === "tools") return { search: "", chapter: rest };
   if (VIEWS.includes(head)) return { search: `?view=${head}`, chapter: rest };
-  return { search: "", chapter: name };
+  return name ? { search: "?view=tools", chapter: name } : { search: "", chapter: "" };
 }
-const VIEWS = ["targets", "truth", "lab", "judgement", "proof", "next"];
+const VIEWS = ["targets", "truth", "lab", "tools", "judgement", "proof", "next"];
 
 function hashOfPlace(p: Place): string {
-  const view = new URLSearchParams(p.search).get("view") ?? "tools";
+  const q = new URLSearchParams(p.search);
+  const view = q.get("view") ?? (q.has("pair") || p.chapter ? "tools" : "targets");
   if (p.chapter) return `#${view}-${p.chapter}`;
-  return view === "tools" ? "" : `#${view}`;
+  return view === "targets" ? "" : `#${view}`;
 }
 
 function placeOfUrl(url: string): Place {
@@ -76,7 +76,7 @@ export const savedScroll = (): number | undefined => {
 /** What to put in a link's href for an address built the usual way. */
 export const addrLink = (url: string): string => {
   if (!HASH_ONLY) return url;
-  return hashOfPlace(placeOfUrl(url)) || "#tools";
+  return hashOfPlace(placeOfUrl(url)) || "#targets";
 };
 
 function write(kind: "push" | "replace", url: string, scrollY: number | undefined): void {

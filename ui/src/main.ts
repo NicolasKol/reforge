@@ -38,12 +38,16 @@ const isChapter = (v: string): v is ChapterId => CHAPTERS.some((c) => c.id === v
 // state: the experiment (query string) and the chapter in view (hash)
 
 type View = "targets" | "truth" | "lab" | "tools" | "judgement" | "proof" | "next";
-/** Which station is on screen. Tools is the plain address; the others carry ?view=. */
-const viewOf = (search: string): View => {
-  const v = new URLSearchParams(search).get("view");
-  return v === "lab" || v === "truth" || v === "targets" || v === "judgement" || v === "proof" || v === "next" ? v : "tools";
+/** Which station is on screen. Every station carries ?view=; the plain address opens Targets.
+ *  Tools used to be the plain address, so an address without a view that names an experiment or a
+ *  chapter is still read as Tools. */
+const viewOf = (search: string, chapter: string): View => {
+  const q = new URLSearchParams(search);
+  const v = q.get("view");
+  if (v === "lab" || v === "truth" || v === "targets" || v === "tools" || v === "judgement" || v === "proof" || v === "next") return v;
+  return q.has("pair") || chapter ? "tools" : "targets";
 };
-let view: View = viewOf(addrSearch());
+let view: View = viewOf(addrSearch(), addrChapter());
 const DEFAULT_PAIR = "gamelike";
 let base: Base | null = null;
 let pairId = new URLSearchParams(addrSearch()).get("pair") ?? DEFAULT_PAIR;
@@ -64,7 +68,7 @@ function listRest(thunk: number | null, other: number | null): string {
 
 const pairData = (): PairData => base!.byPair.get(pairId)!;
 const urlFor = (pair: string, chapter: ChapterId | null) =>
-  `${location.pathname}${pair === DEFAULT_PAIR ? "" : `?pair=${pair}`}${chapter ? `#${chapter}` : ""}`;
+  `${location.pathname}?view=tools${pair === DEFAULT_PAIR ? "" : `&pair=${pair}`}${chapter ? `#${chapter}` : ""}`;
 
 // ---------------------------------------------------------------------------
 // theme
@@ -178,7 +182,7 @@ function makeTimeline(label: string): Timeline {
       const pt = h("span", { class: "pt", "aria-hidden": "true" });
       if (!st.view) return h("li", {}, pt, h("span", { class: "later", text: st.name, "aria-label": `${st.name}, not built yet` }));
       const v = st.view;
-      const a = h("a", { href: addrLink(v === "tools" ? location.pathname : `?view=${v}`), text: st.name });
+      const a = h("a", { href: addrLink(`?view=${v}`), text: st.name });
       a.addEventListener("click", (e) => {
         e.preventDefault();
         goToView(v);
@@ -817,7 +821,7 @@ function setPair(next: string): void {
 
 onAddrChange((y) => {
   const q = new URLSearchParams(addrSearch());
-  view = viewOf(addrSearch());
+  view = viewOf(addrSearch(), addrChapter());
   if (view !== "tools") {
     showView(y);
     return;
