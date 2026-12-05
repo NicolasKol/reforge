@@ -18,11 +18,11 @@ export function createNext(): StoryPage {
     view: "next",
     title: "What's next?",
     lede: "What is decided, and what is only an idea so far. Nothing on this page is a result.",
-    setup: "The setup: the results on the other pages were frozen on 4 December 2026. This page lists what comes after, and says for each item where it stands and what it waits for. A proposal is an idea that was written down. It is not a commitment.",
+    setup: "The setup: the results on the other pages were frozen on 4 December 2026. The repository and this page have been public since 6 December 2026. This page lists what comes after, and says for each item where it stands and what it waits for. A proposal is an idea that was written down. It is not a commitment.",
     chapters: CHAPTERS,
     source:
-      "Each item is taken from a record that supports it: the paper notes, the repository notes and the alignment report for what is decided, " +
-      "and the future-work notes for what is proposed. Items without such a record are left off.",
+      "Each item is taken from a record that supports it: the paper notes and the alignment report for what is decided, " +
+      "and the future-work notes for what is proposed. More tools and other compilers are directions the author set on 6 December 2026. Items without such a record are left off.",
     loading: "Loading the list",
     failed: "The list could not be loaded.",
 

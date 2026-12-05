@@ -168,7 +168,7 @@ export function createTruth(go: { lab: () => void; labAt: (search: string, chapt
     h("footer", { class: "source" }, h("p", { text:
       "Part one is counted from the function records of the earlier lab app, as published and as corrected. " +
       "Part two quotes the per-build tables and the build report of the OpenTTD pilot. " +
-      "Part three quotes the consolidated results for the source alignment on MSVC (version 13, rows I01 to I103) and sections 3 to 8, 12 and 13 of the alignment report; OpenTTD's steps are read from that report's analysis file. " +
+      "Part three quotes the consolidated results for the source alignment on MSVC (version 14, rows I01 to I103) and sections 3 to 8, 12 and 13 of the alignment report; OpenTTD's steps are read from that report's analysis file. " +
       "The C side of its comparisons is counted from the lab's function records and the stored parse reports of the 15 programs. GOLD by origin comes from the Lab's count tables. " +
       "No debug file is read to draw this page." })));
   live.hidden = true;

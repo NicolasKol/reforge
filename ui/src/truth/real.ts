@@ -38,6 +38,7 @@ export interface RealData {
     parse_files: Record<B, Pair>;
     nofold_own_match: Pair;
     folded_other_source: Pair;
+    folded_other_source_own: Pair;
   };
   cost: Record<B, { seconds: number; peak_mb: number }>;
   first_fail: Record<B, { stops: number[]; gold: number; no_lines: number }>;
@@ -194,7 +195,7 @@ export function buildReal(d: RealData, ctx: RealContext, parts: RealParts, opts:
       `In ${count(C.misread_span_ties[0])} of Godot's ${count(C.misread_span_ties[1])} records where several places fit, one candidate is a Windows SDK declaration that the parser read as a function running across many files.`),
     groupHead("The build settings", "folding on or off"),
     crow("folded functions tied to another function's source", C.folded_other_source, "OpenTTD", "seen with a second build",
-      `A second build of OpenTTD 15.3 with folding switched off shows where each folded function was really written. Of ${count(C.folded_other_source[1])} folded matches that can be compared, ${count(C.folded_other_source[0])} point at the source of the function whose code was kept. ` +
+      `A second build of OpenTTD 15.3 with folding switched off shows where each folded function was really written. Of ${count(C.folded_other_source[1])} folded matches that can be compared, ${count(C.folded_other_source[0])} point at the source of the function whose code was kept. Among OpenTTD's own functions it is ${count(C.folded_other_source_own[0])} of ${count(C.folded_other_source_own[1])}, ${rate(C.folded_other_source_own[0], C.folded_other_source_own[1])}. ` +
       `Without folding, ${rate(C.nofold_own_match[0], C.nofold_own_match[1])} of OpenTTD's own functions are found at one place, against ${rate(at("openttd", last, 0), own.openttd)} with it.`),
   ])));
 

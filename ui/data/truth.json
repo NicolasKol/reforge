@@ -321,7 +321,7 @@
   ]
  },
  "real": {
-  "source": "CONSOLIDATED_RESULTS.md (version 13), family I and row E05; ALIGN_MSVC.md sections 3, 5 to 8, 12 and 13.3 to 13.9; analyze_all.json",
+  "source": "CONSOLIDATED_RESULTS.md (version 14), family I and row E05; ALIGN_MSVC.md sections 3, 5 to 8, 12 and 13.3 to 13.9; analyze_all.json",
   "steps": {
    "openttd": {
     "of": 13506,
@@ -491,6 +491,10 @@
    "folded_other_source": [
     878,
     3157
+   ],
+   "folded_other_source_own": [
+    409,
+    2379
    ]
   },
   "cost": {

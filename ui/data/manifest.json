@@ -9,14 +9,14 @@
   "lab_godot.json": "1a7225b5f60ac8c7cd429168ec1c3cf79eb9119187ca038ab46356fc7d45d161",
   "lab_openttd.json": "b33f87f31ab793c093ea90caa6135cac654d56a6123fe87d759b116b163a032d",
   "lab_published.json": "6595e57a3c993895ec3f0ac15d2a4f58edffd3d731b3a1c9e9cd09ce262d77f3",
-  "next.json": "24b85e53c591a7797fac82f7a7324e11deee4d30576bf32313da032882731e25",
+  "next.json": "a3ec755de0a60c397399e85525e4a8c5f4102dc55088b8ea9b7488340a1f9a76",
   "pairs.json": "ebc620194d387faae744275a0cc07506d87d9cb0f4c58580329bf707ae55a370",
   "proof.json": "91160ca1bf243c5c4e860ab0f0057c916541483f2bc948f4e529418282bdbdce",
   "seeded.json": "60eff02dccceb384a17a0462ab3db9053a8b7df967915f2dcd84452c2572e0b3",
   "story.json": "aad1e8274152ed7a96ec70d13e813ca3c3c9ab74565798ed938002b2ad72d0f1",
   "targets.json": "667613b3a864908e656571927316fdb5ac95befbe56620878b9f8255363d914d",
   "tools.json": "821c0ee3d1737265dd2d69975f051469952a64d007fde992a7b904452f522e1a",
-  "truth.json": "d3025c70e5d72726d0ee321c8bc7617bf02fee7a8422e1cfb09c0d044a99d2b2"
+  "truth.json": "207a56b2e3017d4f9895a9c97b86ee1e673e8ace1a1f57b9f39d523640df8221"
  },
  "inputs": [
   "lab-corpus/diff_tools/out/pairs/15.3P-16.0RC1na/bindiff-noaddrnames/grade_breakdown.json",
