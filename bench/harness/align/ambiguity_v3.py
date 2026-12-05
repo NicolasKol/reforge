@@ -197,7 +197,7 @@ def main(argv=None):
                       "tu_hash_reproduced": okb and okn, "kind": kind, "token_classes": dict(kinds), "changes": changed[:6]})
     out = {"targets": n_targets, "ambiguous": len(amb), "targets_by_origin": dict(origin_tot), "classes": dict(cls),
            "cross_tabs": {k: {"%s | %s" % kk: v for kk, v in sorted(c.items(), key=lambda x: -x[1])[:40]} for k, c in by.items()},
-           "sample_class_a": {"n": len(sample), "seed": a.seed, "record_kinds": {"%s | %s" % k: v for k, v in sorted(rec_kind.items())}, "macro_first_identifier_one_line": dict(macro.most_common(25)), "top_one_line_spans": [{"file": f.split("\p_editor\\")[-1], "line": l, "records": n, "text": line_text.get((f, l))} for (f, l), n in top_lines], "token_classes": dict(tokc),
+           "sample_class_a": {"n": len(sample), "seed": a.seed, "record_kinds": {"%s | %s" % k: v for k, v in sorted(rec_kind.items())}, "macro_first_identifier_one_line": dict(macro.most_common(25)), "top_one_line_spans": [{"file": f.split("\\p_editor\\")[-1], "line": l, "records": n, "text": line_text.get((f, l))} for (f, l), n in top_lines], "token_classes": dict(tokc),
                               "tu_hash_reproduced_all": all(d["tu_hash_reproduced"] for d in diffs)}}
     (a.out / "ambiguity_summary.json").write_text(json.dumps(out, indent=1, default=str), encoding="utf-8")
     (a.out / "ambiguity_examples.json").write_text(json.dumps({k: v[:40] for k, v in examples.items()}, indent=1, default=str), encoding="utf-8")

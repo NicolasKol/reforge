@@ -5,8 +5,7 @@ _Last verified: 2026-12-05_ against this tree. Sources: the code cited per secti
 An **oracle** reads one artefact that carries truth by construction (debug info or source) and writes per-function
 records with a verdict and reason codes. A **join** aligns two oracles' records. Oracles keep `oracle_<source>`
 names. `oracles/` is an import root, so packages import as `oracle_dwarf`, `oracle_pdb`, `join_dwarf_ts`, ...
-For command lines, run from the repo root with `.` and `oracles` on `PYTHONPATH` (or install with `pip install -e .`,
-which is untested).
+For command lines, run from the repo root with `.` and `oracles` on `PYTHONPATH` (or install with `pip install -e .`).
 
 | Package | Reads | Writes | Version strings |
 |---|---|---|---|

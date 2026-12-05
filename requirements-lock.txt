@@ -1,6 +1,6 @@
 # The environment the test suite and the reproduction checks of the release ran in (Python 3.14.3, Windows),
 # as `pip freeze` printed it on 2026-12-05, without the six packages only the removed HTTP layer needed.
-# Installing from this file was not tested.  Not covered here: the MSVC side (capstone, pefile, tree-sitter-cpp;
+# Checked 2026-12-05: a new environment installed from this file runs the test suite.  Not covered here: the MSVC side (capstone, pefile, tree-sitter-cpp;
 # pinned in toolbox/FuncMatch_msvc/MANIFEST.json), the proof checker (toolbox/FuncProve_x64/docker/requirements.lock)
 # and the notebooks.  The lock file of the published data release is at tag data-v1.0.
 annotated-types==0.8.0

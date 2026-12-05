@@ -57,7 +57,8 @@ python -m funcmatch_msvc.front.baseline <cell_dir>
 
 Options of `run_loop`: `--configs`, `--old` (default 15.2), `--new` (15.3), `--cross-config REL:CFG1:CFG2,...`,
 `--pairs OLD:NEW,...`, `--match-params '{json}'`, `--ident-params '{json}'`, `--cache` (default
-`$FUNCMATCH_CACHE` or `./funcmatch_cache`). Installed entry point: `funcmatch-msvc` (`pyproject.toml`).
+`$FUNCMATCH_CACHE` or `./funcmatch_cache`). Entry point `funcmatch-msvc` after `pip install -e toolbox/FuncMatch_msvc` (the tool's own package, with its
+pinned dependencies).
 Run from the repo root so the import roots in the root `pyproject.toml` apply (or install the package).
 
 **Limits and traps.**

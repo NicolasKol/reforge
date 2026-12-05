@@ -45,12 +45,13 @@ Python 3.11 or newer. From the repo root:
 ```powershell
 python -m venv .venv; .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python -m pytest                      # testpaths and import roots come from pyproject.toml
+python -m pytest                      # testpaths and import roots come from pyproject.toml; about two minutes
+python -m pytest --deselect tests/regression   # without the memory regression test: under half a minute
 ```
 
 Import roots (`.`, `oracles`, `toolbox/FuncMatch_msvc`, `toolbox/FuncProve_x64`, `adapters/ghidra_decompile`,
 `bench/FuncJudge_msvc`, `bench/FuncJudge_gcc`, `bench/NameJudge`, `bench/FuncTier_gcc`) are set for pytest only. For
-command lines, either `pip install -e .` (untested) or put the roots on `PYTHONPATH`, then use `python -m`:
+command lines, either `pip install -e .` or put the roots on `PYTHONPATH`, then use `python -m`:
 
 ```powershell
 $env:PYTHONPATH = ".;oracles;toolbox/FuncMatch_msvc;toolbox/FuncProve_x64;adapters/ghidra_decompile;bench/FuncJudge_msvc;bench/FuncJudge_gcc;bench/NameJudge;bench/FuncTier_gcc"
@@ -121,7 +122,7 @@ rebuild between `errata-2026-11-27` and that commit are not published.
   `ghidra-worker`; no API service and no port 8080. Plain `docker compose up -d` starts only the last two. The
   Ghidra image is `blacktop/ghidra:latest` (unpinned). `.env.example` lists `EXPERIMENT_PREFIX`, which no code reads.
 - **`requirements-lock.txt`** lists the environment the test suite and the reproduction checks ran in, without the
-  server, database and queue packages the tree no longer uses. Installing from it was not tested.
+  server, database and queue packages the tree no longer uses. It does not cover the MSVC side or the checker.
 - **`targets/lab.py:1`** says no file holds a machine path; `oracle_pdb` and `oracle_ts_cpp` hard-code Visual
   Studio and Windows Kits paths.
 - Many READMEs, LOCK files and docstrings still say `workers/...`, `data/...`, "the API" or `python X.py`; each page
@@ -131,7 +132,11 @@ rebuild between `errata-2026-11-27` and that commit are not published.
 
 The commands on these pages were read from the code; they were not run for the documentation.
 `tests/test_docs.py` checks that every repo path, module and environment variable the pages name exists.
-Whether `pip install -e .` works is untested.
+
+Checked on 2026-12-05 in a fresh clone with new Python 3.14 environments on Windows: `pip install -r requirements.txt`,
+`pip install -r requirements-lock.txt`, `pip install -e .` and `pip install -e toolbox/FuncMatch_msvc` all install, and
+the test suite passes. Tests that need gcc, the published data under `docker/local-files/` or angr skip without them.
+The Docker images were not rebuilt.
 
 ## Dependencies
 
