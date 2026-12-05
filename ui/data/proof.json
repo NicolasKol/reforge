@@ -1,0 +1,135 @@
+{
+ "source": "CONSOLIDATED_RESULTS.md family D; CHECKER_04.md section 6.3",
+ "samples": [
+  {
+   "key": "tune",
+   "label": "OpenTTD 15.2 → 15.3",
+   "pairs": 500,
+   "proved": 86,
+   "bounded": 77,
+   "refuted": 2,
+   "refuted_first": 6,
+   "full_length": 22,
+   "proved_wrong": 0,
+   "proved_graded": 86,
+   "refuted_wrong": null,
+   "refuted_graded": null
+  },
+  {
+   "key": "first",
+   "label": "15.3 → 16.0-RC1, assertions on",
+   "pairs": 500,
+   "proved": 77,
+   "bounded": 50,
+   "refuted": 29,
+   "refuted_first": 42,
+   "full_length": 18,
+   "proved_wrong": 4,
+   "proved_graded": 68,
+   "refuted_wrong": 2,
+   "refuted_graded": 30
+  },
+  {
+   "key": "source",
+   "label": "15.3 → 16.0-RC1, release build",
+   "pairs": 500,
+   "proved": 80,
+   "bounded": 58,
+   "refuted": 30,
+   "refuted_first": 35,
+   "full_length": 18,
+   "proved_wrong": 3,
+   "proved_graded": 78,
+   "refuted_wrong": 0,
+   "refuted_graded": 22
+  },
+  {
+   "key": "gamelike",
+   "label": "15.3 → 16.0-RC1, game-like",
+   "pairs": 500,
+   "proved": 92,
+   "bounded": 51,
+   "refuted": 32,
+   "refuted_first": 36,
+   "full_length": 27,
+   "proved_wrong": 1,
+   "proved_graded": 81,
+   "refuted_wrong": 0,
+   "refuted_graded": 21
+  },
+  {
+   "key": "nogs",
+   "label": "15.3 → 16.0-RC1, game-like, /GS-",
+   "pairs": 500,
+   "proved": 90,
+   "bounded": 53,
+   "refuted": 21,
+   "refuted_first": 22,
+   "full_length": 20,
+   "proved_wrong": 3,
+   "proved_graded": 79,
+   "refuted_wrong": null,
+   "refuted_graded": null
+  },
+  {
+   "key": "godot",
+   "label": "Godot 4.7.1 → 4.7.2",
+   "pairs": 500,
+   "proved": 93,
+   "bounded": 41,
+   "refuted": 0,
+   "refuted_first": 5,
+   "full_length": 50,
+   "proved_wrong": 0,
+   "proved_graded": 93,
+   "refuted_wrong": null,
+   "refuted_graded": null
+  }
+ ],
+ "refuted_first_openttd": 141,
+ "refuted_audited": [
+  114,
+  123
+ ],
+ "refuted_wrong_pooled": [
+  2,
+  52
+ ],
+ "changed_wrong_pooled": [
+  20,
+  423
+ ],
+ "faults": {
+  "planted": 229,
+  "not_on_a_path": 84,
+  "stopped": 3,
+  "executed": 142,
+  "refuted": 68,
+  "bounded": 56,
+  "proved": 18,
+  "proved_real": 8,
+  "proved_equivalent": 9,
+  "proved_unsettled": 1,
+  "controls": 79,
+  "controls_refuted": 0
+ },
+ "initial_image": [
+  {
+   "key": "openttd",
+   "label": "OpenTTD, five samples",
+   "n": 180,
+   "of": 425
+  },
+  {
+   "key": "godot",
+   "label": "Godot",
+   "n": 45,
+   "of": 93
+  }
+ ],
+ "machine": {
+  "proved_lost": 12,
+  "refuted_lost": 11,
+  "verdicts_flipped": 0
+ }
+}

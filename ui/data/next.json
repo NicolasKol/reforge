@@ -1,0 +1,61 @@
+{
+ "frozen": "2026-12-04",
+ "items": [
+  {
+   "group": "decided",
+   "title": "The journal paper",
+   "text": "The extended version of the REFORGE paper. It adds the Windows builds, the matcher and the proof checker to the original lab.",
+   "state": "results frozen on 4 December 2026; the text is being written",
+   "waits": "the writing, and a list of open decisions on which numbers to quote and what to include",
+   "source": "docs/paper/README.md; docs/paper/open_decisions.md sections A to E"
+  },
+  {
+   "group": "decided",
+   "title": "A public release",
+   "text": "The repository, the tools under their names (FuncMatch_msvc pairs functions, FuncProve_x64 checks behaviour, FuncJudge_msvc grades), and this page as a static site.",
+   "state": "decided, not scheduled",
+   "waits": "the paper, and five release checks that are still open",
+   "source": "docs/repo/README.md; docs/paper/open_decisions.md section F"
+  },
+  {
+   "group": "decided",
+   "title": "The other builds",
+   "text": "The other OpenTTD builds and the other Godot builds through the same chain. So far it is one build per project.",
+   "state": "not started; the one build per project is done, OpenTTD 15.3 and Godot 4.7.2",
+   "waits": "nothing is scheduled",
+   "source": "ALIGN_MSVC.md header and section 13; CONSOLIDATED_RESULTS.md rows I89, I91"
+  },
+  {
+   "group": "proposed",
+   "title": "Grade functions that were renamed",
+   "text": "Follow a function from binary to source in one release, from source to source through the version history, and back to the binary in the next. “Can't tell” would then split into deleted, inlined, renamed and truly ambiguous.",
+   "state": "proposed",
+   "waits": "after the paper",
+   "source": "FIELD_TEST_STORY.md, What we can do with it"
+  },
+  {
+   "group": "proposed",
+   "title": "The naming test on C++",
+   "text": "Ask language models to name OpenTTD's functions, with the tiers that now exist for one build, and with two controls against remembered answers: a build with every name changed, and programs written after the models were trained.",
+   "state": "proposed; the tiers it needs exist, for one build of OpenTTD and one of Godot",
+   "waits": "nothing is scheduled",
+   "source": "FIELD_TEST_STORY.md, What we can do with it"
+  },
+  {
+   "group": "proposed",
+   "title": "Close the gaps in the tool comparison",
+   "text": "Run the established tools on the pair where only the compiler changes, and on a Godot pair with real changes.",
+   "state": "proposed",
+   "waits": "nothing is scheduled",
+   "source": "FIELD_TEST_STORY.md, What we can do with it (its third gap, a complete function list, is already done: the seeded Ghidra runs in DIFF_TOOLS.md)"
+  },
+  {
+   "group": "proposed",
+   "title": "Proof as a third kind of truth",
+   "text": "Next to truth from debug information: claims about behaviour, checked by the proof checker. One idea is to compile the source a model proposes for a function and compare it with the original binary.",
+   "state": "direction set on 30 November 2026; nothing is scheduled",
+   "waits": "a measured rate of wrong acceptances on such candidates first",
+   "source": "docs/paper/future_work.md section 2; docs/paper/README.md, Paper direction"
+  }
+ ]
+}

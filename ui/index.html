@@ -1,16 +1,25 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ws://127.0.0.1:* ws://localhost:*"
-    />
-    <title>REFORGE lab</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>REFORGE lab · Tools</title>
+    <link rel="icon" href="data:," />
+    <script>
+      // Set the theme before first paint so there is no flash.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("reforge-theme"); } catch (e) {}
+        if (t !== "noon" && t !== "midnight") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "midnight" : "noon";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

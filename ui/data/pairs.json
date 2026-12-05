@@ -1,0 +1,41 @@
+[
+ {
+  "pair": "gamelike",
+  "name": "game-like",
+  "label": "15.3 → 16.0-RC1, game-like build",
+  "older": "15.3_Piltcg",
+  "newer": "16.0-RC1_Piltcgnoassert",
+  "settings": "MSVC 14.51, full optimisation, incremental link-time code generation (the link mode of the field-test game), identical-code folding",
+  "note": "LTCG, assertions off in the newer build; the pair where all three tools are graded on the same builds.",
+  "functions": 27691,
+  "starts_newer": 33241,
+  "sha_old": "c9c159c07fed2323b5b7584ef5af5ab116f238078bdb03e931d050df9015f047",
+  "sha_new": "ebd033104db32d80a5273e04b33d470081cc0d66de2b2fa1f6ef4b7547e40ff5"
+ },
+ {
+  "pair": "nogs",
+  "name": "game-like, /GS-",
+  "label": "15.3 → 16.0-RC1, game-like build, /GS-",
+  "older": "15.3_Piltcgnoassertnogs",
+  "newer": "16.0-RC1_Piltcgnoassertnogs",
+  "settings": "as game-like, with buffer security checks (/GS) off in OpenTTD's own code",
+  "note": "As the game-like pair, with buffer security checks off in both builds.",
+  "functions": 28012,
+  "starts_newer": 33665,
+  "sha_old": "e2c68dbf948334450416d480878ee41c634b0c9301e054c952d7a90734f2f259",
+  "sha_new": "2f6f2b45d8881ac03f20ce4c652894d93ce0bed9a195d1e80a615efe57197928"
+ },
+ {
+  "pair": "source",
+  "name": "release build",
+  "label": "15.3 → 16.0-RC1, release build",
+  "older": "15.3_P",
+  "newer": "16.0-RC1_Pnoassert",
+  "settings": "MSVC 14.51, full optimisation, link-time code generation, identical-code folding",
+  "note": "Source change between releases, assertions off in the newer build.",
+  "functions": 20471,
+  "starts_newer": 24541,
+  "sha_old": "cd47a7a64211bca4a7cdbbbea125e870084b923b6e307fe0b10c29d8983c2240",
+  "sha_new": "80ea2bc35175a1a8a6c207788e0b96d335de1a4b37fc1ab4fb4a862c3c1b1edf"
+ }
+]

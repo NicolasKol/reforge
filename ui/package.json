@@ -1,34 +1,21 @@
 {
-  "name": "reforge-lab",
-  "version": "0.1.0",
+  "name": "reforge-lab-ui-prototype",
   "private": true,
-  "description": "Read-only lab interface over REFORGE pipeline artifacts (local only).",
+  "version": "0.1.0",
   "type": "module",
-  "engines": {
-    "node": ">=24"
-  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:artifact": "tsc --noEmit && vite build --mode artifact --outDir dist-artifact",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "export": "node tools/export-bundle.ts",
-    "rescore": "node -e \"const r=process.getBuiltinModule('node:child_process').spawnSync(process.env.REFORGE_LAB_PYTHON||'python',['-B','tools/rescore.py',...process.argv.slice(1)],{stdio:'inherit'});if(r.error)console.error(String(r.error));process.exit(r.status??1)\" --"
+    "check": "node scripts/check_lab_parity.ts"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/ibm-plex-sans": "5.3.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "@duckdb/duckdb-wasm": "1.32.0",
+    "apache-arrow": "17.0.0"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
-    "typescript": "7.0.2",
-    "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "typescript": "5.9.3",
+    "vite": "8.4.1"
   }
 }

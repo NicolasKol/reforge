@@ -25,7 +25,7 @@ There are two arms:
 | `toolbox/` | our own tools: `FuncMatch_msvc` (matcher, with a Rust port) and `FuncProve_x64` (equivalence checker) |
 | `adapters/` | glue to other tools: Ghidra, BinDiff, Version Tracking, ghidriff, an LLM gateway |
 | `bench/` | everything that uses truth: the pipeline command line, tiers, graders, experiment drivers, reports |
-| `ui/` | a static web page for browsing pipeline results |
+| `ui/` | the lab's web page: what was built, how truth is derived, what the tools did and how they were graded |
 | `docs/` | one page per folder, a glossary and an index |
 
 One rule holds the tree together: nothing in `toolbox/` may read truth or import from the folders that do. A tool

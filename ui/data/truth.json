@@ -1,0 +1,673 @@
+{
+ "c": {
+  "source": "reforge-lab/public/data",
+  "levels": [
+   {
+    "level": "O0",
+    "records": 407,
+    "code": 226,
+    "declared": 181,
+    "no_code": 0,
+    "match": 197,
+    "ambiguous": 29,
+    "no_match": 0
+   },
+   {
+    "level": "O1",
+    "records": 448,
+    "code": 168,
+    "declared": 222,
+    "no_code": 58,
+    "match": 154,
+    "ambiguous": 0,
+    "no_match": 14
+   },
+   {
+    "level": "O2",
+    "records": 466,
+    "code": 155,
+    "declared": 224,
+    "no_code": 87,
+    "match": 133,
+    "ambiguous": 1,
+    "no_match": 21
+   },
+   {
+    "level": "O3",
+    "records": 471,
+    "code": 153,
+    "declared": 225,
+    "no_code": 93,
+    "match": 128,
+    "ambiguous": 2,
+    "no_match": 23
+   }
+  ],
+  "ambiguous": 32,
+  "ambiguous_functions": 20,
+  "ambiguous_in_header": 29,
+  "ambiguous_low_overlap": 3,
+  "no_match": 58,
+  "no_address": 238,
+  "no_address_found_corrected": 42,
+  "unrecovered_functions": 8,
+  "lost_by_o3_published": 83,
+  "lost_by_o3_with_code": 29,
+  "key": {
+   "published": {
+    "with_code": 702,
+    "named": 663,
+    "strong": 659,
+    "weak": 34,
+    "none": 9
+   },
+   "corrected": {
+    "with_code": 702,
+    "named": 702,
+    "strong": 700,
+    "weak": 2,
+    "none": 0
+   }
+  }
+ },
+ "pdb": {
+  "source": "tables.md, rows for 15.3 / P; PILOT_BUILD.md section 4",
+  "build": "OpenTTD 15.3, release build",
+  "records": 46243,
+  "starts": 24912,
+  "origins": [
+   {
+    "key": "own",
+    "label": "OpenTTD's own",
+    "n": 13506
+   },
+   {
+    "key": "compiler",
+    "label": "compiler-generated",
+    "n": 26769
+   },
+   {
+    "key": "stdlib",
+    "label": "standard library",
+    "n": 4084
+   },
+   {
+    "key": "vendored",
+    "label": "libraries in OpenTTD's tree",
+    "n": 926
+   },
+   {
+    "key": "vcpkg",
+    "label": "packaged libraries",
+    "n": 805
+   },
+   {
+    "key": "crt",
+    "label": "C runtime",
+    "n": 153
+   }
+  ],
+  "funclets": 21114,
+  "fold_records": 23916,
+  "fold_groups": 2585,
+  "builds": 8,
+  "builds_what": "OpenTTD 15.2 and 15.3, four build settings each",
+  "open_disagreements": 0,
+  "checks": [
+   {
+    "key": "reader",
+    "label": "second PDB reader (LLVM)",
+    "agree": 46243,
+    "of": 46243,
+    "what": "function records equal on address, length and name between the two readers"
+   },
+   {
+    "key": "exception",
+    "label": "exception table of the executable",
+    "agree": 15059,
+    "of": 15059,
+    "what": "exception-table entry groups whose begin and end equal a key record"
+   },
+   {
+    "key": "map",
+    "label": "linker's map file",
+    "agree": 24912,
+    "of": 24912,
+    "what": "function starts of the key that have a function symbol in the linker's map"
+   }
+  ],
+  "faults": [
+   {
+    "key": "none",
+    "label": "none (control)",
+    "open": 0
+   },
+   {
+    "key": "end_short",
+    "label": "end one byte short",
+    "open": 53479
+   },
+   {
+    "key": "end_long",
+    "label": "end one byte long",
+    "open": 19222
+   },
+   {
+    "key": "start_late",
+    "label": "start one byte late",
+    "open": 137443
+   },
+   {
+    "key": "shifted",
+    "label": "range shifted by 16 bytes",
+    "open": 118971
+   }
+  ],
+  "absorbed_end_short": 67,
+  "absorbed_end_long": 25
+ },
+ "align": {
+  "source": "CONSOLIDATED_RESULTS.md rows I01, I04, I05, I14, I26, I28, I29",
+  "targets": 20118,
+  "own": 13506,
+  "as_written": {
+   "match": 4737,
+   "ambiguous": 266,
+   "no_match": 15115,
+   "own_match": 4708
+  },
+  "changed": {
+   "match": 14806,
+   "ambiguous": 21,
+   "no_match": 5291,
+   "own_match": 13240,
+   "own_ambiguous": 12
+  },
+  "definitions": 18708,
+  "not_top_level": 10927,
+  "folded_known": 3157,
+  "folded_other_source": 878,
+  "own_folded_same": 1970,
+  "own_folded_other": 409
+ },
+ "chain": {
+  "source": "ALIGN_MSVC.md sections 13.2, 13.3 and 13.5",
+  "records": 46243,
+  "ghidra_functions": 20385,
+  "ghidra_promoted": 2782,
+  "join": {
+   "strong": 27094,
+   "weak": 142,
+   "multi": 47,
+   "none": 18960
+  },
+  "own": 13506,
+  "own_tiers": {
+   "as_written": {
+    "gold": 4503,
+    "silver": 8866,
+    "bronze": 106,
+    "none": 31
+   },
+   "main": {
+    "gold": 8519,
+    "silver": 4850,
+    "bronze": 106,
+    "none": 31
+   },
+   "selection": {
+    "gold": 12121,
+    "silver": 1248,
+    "bronze": 106,
+    "none": 31
+   }
+  },
+  "not_unique_first": {
+   "main": 5657,
+   "selection": 602
+  },
+  "gold_all": 8850,
+  "name_check": [
+   {
+    "key": "plain",
+    "label": "neither folded nor exception piece",
+    "agree": 7995,
+    "disagree": 3
+   },
+   {
+    "key": "folded",
+    "label": "folded with other functions",
+    "agree": 703,
+    "disagree": 125
+   },
+   {
+    "key": "funclet",
+    "label": "exception pieces",
+    "agree": 0,
+    "disagree": 24
+   }
+  ],
+  "selection_folded_disagree": 360,
+  "selection_funclets": 615
+ },
+ "godot": {
+  "source": "CONSOLIDATED_RESULTS.md rows I60, I62, I71, I83, I92, I94, I95, I96; ALIGN_MSVC.md sections 13.6 and 13.8",
+  "build": "Godot 4.7.2, editor build",
+  "records": 876677,
+  "own": 192143,
+  "align": {
+   "as_written": {
+    "match": 63999,
+    "ambiguous": 463,
+    "no_match": 127681
+   },
+   "changed": {
+    "match": 164369,
+    "ambiguous": 26922,
+    "no_match": 852
+   }
+  },
+  "ghidra_functions": 183228,
+  "join": {
+   "strong": 323053,
+   "weak": 352,
+   "multi": 3,
+   "none": 553269
+  },
+  "own_tiers": {
+   "as_written": {
+    "gold": 57567,
+    "silver": 126562,
+    "bronze": 373,
+    "none": 7641
+   },
+   "main": {
+    "gold": 37575,
+    "silver": 146554,
+    "bronze": 373,
+    "none": 7641
+   },
+   "selection": {
+    "gold": 154361,
+    "silver": 29768,
+    "bronze": 373,
+    "none": 7641
+   }
+  },
+  "own_not_unique_first": {
+   "main": 120362,
+   "selection": 1828
+  },
+  "gold_all": 47587,
+  "name_check": [
+   {
+    "key": "plain",
+    "label": "neither folded nor exception piece",
+    "agree": 43304,
+    "disagree": 1781
+   },
+   {
+    "key": "folded",
+    "label": "folded with other functions",
+    "agree": 1402,
+    "disagree": 1057
+   },
+   {
+    "key": "funclet",
+    "label": "exception pieces",
+    "agree": 0,
+    "disagree": 43
+   }
+  ]
+ },
+ "real": {
+  "source": "CONSOLIDATED_RESULTS.md (version 13), family I and row E05; ALIGN_MSVC.md sections 3, 5 to 8, 12 and 13.3 to 13.9; analyze_all.json",
+  "steps": {
+   "openttd": {
+    "of": 13506,
+    "rows": [
+     [
+      4708,
+      261,
+      8537
+     ],
+     [
+      4708,
+      261,
+      8537
+     ],
+     [
+      9347,
+      3922,
+      237
+     ],
+     [
+      9335,
+      3934,
+      237
+     ],
+     [
+      13084,
+      168,
+      254
+     ],
+     [
+      13105,
+      147,
+      254
+     ],
+     [
+      13240,
+      12,
+      254
+     ]
+    ]
+   },
+   "godot": {
+    "of": 192143,
+    "rows": [
+     [
+      63999,
+      463,
+      127681
+     ],
+     [
+      63999,
+      463,
+      127681
+     ],
+     [
+      46395,
+      144993,
+      755
+     ],
+     [
+      45853,
+      145535,
+      755
+     ],
+     [
+      145056,
+      46235,
+      852
+     ],
+     [
+      145495,
+      45796,
+      852
+     ],
+     [
+      164369,
+      26922,
+      852
+     ]
+    ]
+   }
+  },
+  "c": {
+   "records": 1792,
+   "code": 702,
+   "eligible": 652,
+   "match": 612,
+   "gate3_first": 40,
+   "ambiguous": 32,
+   "shared_start": 0,
+   "files": 47,
+   "files_parse_error": 8
+  },
+  "targets": {
+   "openttd": 20118,
+   "godot": 215569
+  },
+  "records": {
+   "openttd": 46243,
+   "godot": 876677
+  },
+  "causes": {
+   "defs_not_top": [
+    10927,
+    18708
+   ],
+   "names_rejected": [
+    27355,
+    155118
+   ],
+   "header_copies": [
+    5122,
+    20118
+   ],
+   "lambdas_enclosing": [
+    12,
+    27
+   ],
+   "macro_line": [
+    20505,
+    27698
+   ],
+   "macro_line_largest": 1525,
+   "path_spelling": [
+    3114,
+    27698
+   ],
+   "misread_span_ties": [
+    4077,
+    27698
+   ],
+   "folded": {
+    "openttd": [
+     23916,
+     46243
+    ],
+    "godot_share": 0.762
+   },
+   "cleanup": {
+    "openttd": [
+     21114,
+     46243
+    ],
+    "godot": [
+     633648,
+     876677
+    ]
+   },
+   "inline_lines": [
+    92708,
+    92797
+   ],
+   "parse_files": {
+    "openttd": [
+     511,
+     511
+    ],
+    "godot": [
+     2523,
+     2536
+    ]
+   },
+   "nofold_own_match": [
+    13300,
+    13400
+   ],
+   "folded_other_source": [
+    878,
+    3157
+   ]
+  },
+  "cost": {
+   "openttd": {
+    "seconds": 73,
+    "peak_mb": 733
+   },
+   "godot": {
+    "seconds": 10226,
+    "peak_mb": 11490
+   }
+  },
+  "first_fail": {
+   "openttd": {
+    "stops": [
+     31171,
+     266,
+     5657,
+     42,
+     109,
+     103,
+     45,
+     0
+    ],
+    "gold": 8850,
+    "no_lines": 26125
+   },
+   "godot": {
+    "stops": [
+     668085,
+     28558,
+     124895,
+     438,
+     6638,
+     87,
+     389,
+     0
+    ],
+    "gold": 47587,
+    "no_lines": 661108
+   }
+  },
+  "tiers": {
+   "openttd": {
+    "gold": 8850,
+    "silver": 6054,
+    "bronze": 12332,
+    "none": 19007,
+    "bronze_no_lines": 7420
+   },
+   "godot": {
+    "gold": 47587,
+    "silver": 151835,
+    "bronze": 123983,
+    "none": 553272,
+    "bronze_no_lines": 116870
+   }
+  },
+  "gold_groups": {
+   "openttd": [
+    {
+     "key": "own",
+     "gold": 8519,
+     "of": 13506
+    },
+    {
+     "key": "libraries",
+     "gold": 304,
+     "of": 1731
+    },
+    {
+     "key": "standard",
+     "gold": 3,
+     "of": 4237
+    },
+    {
+     "key": "compiler",
+     "gold": 24,
+     "of": 644
+    }
+   ],
+   "godot": [
+    {
+     "key": "own",
+     "gold": 37575,
+     "of": 192143
+    },
+    {
+     "key": "libraries",
+     "gold": 9969,
+     "of": 16638
+    },
+    {
+     "key": "standard",
+     "gold": 0,
+     "of": 6709
+    },
+    {
+     "key": "compiler",
+     "gold": 43,
+     "of": 79
+    }
+   ]
+  },
+  "doubt": {
+   "openttd": {
+    "gold": 8850,
+    "misread_span": 0,
+    "folded": 125,
+    "cleanup": 24,
+    "macro_sibling": 0,
+    "cant_tell": 0,
+    "spelling": 3,
+    "examined": false
+   },
+   "godot": {
+    "gold": 47587,
+    "misread_span": 1668,
+    "folded": 1054,
+    "cleanup": 43,
+    "macro_sibling": 6,
+    "cant_tell": 7,
+    "spelling": 103,
+    "examined": true
+   },
+   "span": {
+    "lines": 26533,
+    "files": 71,
+    "parse_errors": 845,
+    "functions": 1666
+   }
+  },
+  "examples": [
+   {
+    "key": "create_custom_callable_function_pointer<DisplayServer,int>",
+    "source": "IUnknown",
+    "at": "Windows SDK, dwrite_2.h:525",
+    "verdict": "wrong",
+    "like": 1668,
+    "what": "wrong source record: the parser read 26,533 lines as one function"
+   },
+   {
+    "key": "Variant::operator RID",
+    "source": "Variant::operator ::RID() const",
+    "at": "variant.cpp:2002",
+    "verdict": "right",
+    "like": 99,
+    "what": "the same function, spelled differently"
+   },
+   {
+    "key": "UpsampleRgbLinePair_SSE41",
+    "source": "UpsampleBgrLinePair_SSE41",
+    "at": "upsampling_sse41.c:179",
+    "verdict": "wrong",
+    "like": 6,
+    "what": "a different function: its neighbour, written by the same macro"
+   }
+  ],
+  "plain_disagree": {
+   "openttd": [
+    3,
+    7998
+   ],
+   "godot": [
+    1781,
+    45085
+   ]
+  },
+  "ambiguous_final": {
+   "openttd": [
+    21,
+    20118
+   ],
+   "godot": [
+    27698,
+    215569
+   ]
+  }
+ }
+}

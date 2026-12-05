@@ -33,7 +33,7 @@ for what they do, with a binary-type suffix (`_msvc`, `_gcc`, `_x64`); oracles k
 | `adapters/` | [adapters.md](adapters.md) | glue to Ghidra, BinExport, BinDiff, VT, ghidriff, the LLM gateway, an outside RE agent; Docker images |
 | `toolbox/` | [toolbox.md](toolbox.md) | FuncMatch_msvc, its Rust port, FuncProve_x64 |
 | `bench/` | [bench.md](bench.md) | pipeline CLI, tiers, graders, name scoring, harnesses, lab pipelines, controls, outcome side, reports |
-| `ui/` | [ui.md](ui.md) | static read-only lab interface (C lab) |
+| `ui/` | [ui.md](ui.md) | the lab's web page (static; published with GitHub Pages) |
 | `tests/` | below | repo-wide guards |
 | `docker/` | below | compose file for the C pipeline |
 | `docs/` | [INDEX.md](INDEX.md) | these pages, the glossary and two inspection cheat sheets |

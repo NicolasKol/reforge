@@ -1,46 +1,55 @@
 # ui/
 
-_Last verified: 2026-12-05_ against this tree. Sources: `ui/package.json`, `ui/datasets.config.json`, `ui/src/state/data.ts`, `ui/tools/*.py`, `ui/src/views/`.
+_Last verified: 2026-12-06_ against this tree. Sources: `ui/package.json`, `ui/vite.config.ts`, `ui/src/`, `ui/data/`.
 
-**What.** A static, read-only web interface over the REFORGE pipeline artefacts of the C lab (package name
-`reforge-lab`): views **Corpus**, **FunctionView**, **Gates**, **Metrics**, **Provenance**. It has no backend: it
-fetches `data/index.json`, per-dataset bundles and `scores-index.json` from its own `public/data/` folder.
+**What.** The lab's web page: a static site with seven stations (Targets, Truth, Lab, Tools, Judgement, Proof,
+Next) that walks through what was built, how truth is derived, what the tools did and how they were graded. It has
+no backend. The page reads the JSON files in `ui/data/` and makes no request to any other host. The Lab station
+runs its queries in the browser with DuckDB-WASM.
 
-**Not this UI.** A newer lab UI prototype (stations Targets, Truth, Lab, Tools; DuckDB-WASM; shows the MSVC
-results) is not in the repo yet. This page documents only what is in `ui/`.
+The published page is built from this folder and served by GitHub Pages from the `gh-pages` branch.
 
-## Run
+## Build and run
 
-Node 24 or newer.
+Node 24 (built with 24.14; other versions were not tried).
 
-```powershell
-cd ui; npm install
-npm run export -- [--config datasets.config.json] [--only <dataset>] [--out-dir <dir>] [--artifact-root <dir>]
-npm run dev          # http://127.0.0.1:5173
-npm run build        # type check, then a static dist/ (git-ignored)
-npm run preview      # http://127.0.0.1:4173
-npm test             # vitest
-npm run rescore -- --dataset <name> [--data-dir ui/public/data] [--out-dir] [--repo] [--artifact-root] [--kind]
+```bash
+cd ui
+npm ci
+npm run dev        # local development server
+npm run build      # type check, then a static dist/ (git-ignored)
+npm run preview    # serve dist/ locally
+npm run check      # the Lab's counts agree with the data files
 ```
 
-## Inputs and outputs
+The build uses a relative base path, so `dist/` works from any sub-path, for example under `/reforge/` on GitHub
+Pages. The output is about 38 MB, of which 34 MB is the DuckDB engine.
 
-- **Datasets** (`datasets.config.json`): `published` reads `../docker/local-files/artifacts`; `fix-replay` reads the
-  same root plus a replay overlay `data/replay/fix-branch-replay.json` (not tracked; the export stops with exit 2 if
-  it is missing).
-- `npm run export` writes the bundles the app reads; `public/data/` is not tracked.
-- `tools/pickle_to_replay.py --pickle <file> --out <file>` turns a replay pickle into an overlay. Unpickling runs
-  code: use only pickles you made.
-- `tools/rescore.py` rescores stored predictions for the Metrics view (needs numpy, pandas, scipy;
-  `REFORGE_LAB_PYTHON` picks the interpreter).
+## Data
 
-## Limits and traps
+`ui/data/` is a snapshot of 18 JSON files (2.6 MB). Vite copies them unchanged into the root of `dist/`.
 
-- **`npm run rescore` is broken on this branch.** `tools/rescore.py` imports `<repo>/data/scoring.py`, which moved
-  to `bench/NameJudge/namejudge/scoring.py`; it stops with "does not exist".
-- **The default export folder is probably refused.** The exporter refuses an output folder inside the git
-  repository that holds the artefact root, and its default (`ui/public/data`) is inside this repository. The UI was
-  written as a separate repository; give `--out-dir` a folder outside the repo, then copy or point the app to it.
-  (Read from the code, not run.)
-- `pickle_to_replay.py` cites a source script in the workspace that is not in the repo.
-- The UI covers the C lab only; MSVC results are not wired in.
+| Files | Content |
+|---|---|
+| `lab_published.json`, `lab_corrected.json` | the function records of the 15 C test programs, as published and as corrected; the Lab's gate game works on these rows |
+| `lab_openttd.json`, `lab_godot.json` | count tables of the same gates on the two C++ stand-ins |
+| `targets.json`, `truth.json`, `pairs.json`, `tools.json`, `grades.json`, `coverage.json`, `seeded.json`, `godot.json`, `godot_run.json`, `judgement.json`, `proof.json`, `story.json`, `next.json` | the figures and texts of the other stations |
+| `manifest.json` | hashes of the other files; the page does not load it |
+
+The snapshot is exported from stored lab results that are not in this repository, so it cannot be rebuilt from the
+tree. To change a number on the page, the export has to be run where the results live and the files replaced here.
+
+## Publishing
+
+```bash
+cd ui && npm ci && npm run build
+```
+
+Then the content of `ui/dist/`, plus an empty `.nojekyll` file, is committed as the only content of the `gh-pages`
+branch. GitHub Pages serves that branch.
+
+## Limits
+
+- Tested in a Chromium browser only. Safari, Firefox, touch input and reduced-motion settings were not tested.
+- The field-test figures compare the matcher with a community address list for a commercial game. That is
+  agreement, not accuracy; the page says so where the figures appear.

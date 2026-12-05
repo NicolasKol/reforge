@@ -1,0 +1,17 @@
+[
+ {
+  "bindiff_s": 19591.4,
+  "bindiff_shipped_s": 29412.1,
+  "vt_stopped_s": 58903.4,
+  "analysis_old_s": 35457.0,
+  "analysis_new_s": 32222.2,
+  "matcher_rust_s": 27.0,
+  "matcher_py_lo_s": 2472,
+  "matcher_py_hi_s": 2643,
+  "extract_old_s": 458.4,
+  "extract_new_s": 432.8,
+  "top_wrong_step": "address sequence",
+  "top_wrong": 20042,
+  "breakdown_wrong": 20116
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "files": {
+  "coverage.json": "4112d9372b406c579ce2f13384c03463005c6c4bc398a1e2ae538e34631e7739",
+  "godot.json": "734c991b9e66f32c480e91b939e94e87eaed150e27205e20f12e8c9bdcf7f74c",
+  "godot_run.json": "bc905e604bf78b3b5469bc6bac461f281614a257fcc8aac7a6e8797b9804d3c7",
+  "grades.json": "984039e6f012c8e27811c31cfb1297b61b91742e65111e708d13735ff8e58db2",
+  "judgement.json": "ec134fb5c7a6e973736099365987015927bd34d0b35e32d70fe9f35f447e367f",
+  "lab_corrected.json": "b76609b6b0fcc2a0c24efe0d171a6969455b9d3c83aa534b0e492006c753756a",
+  "lab_godot.json": "1a7225b5f60ac8c7cd429168ec1c3cf79eb9119187ca038ab46356fc7d45d161",
+  "lab_openttd.json": "b33f87f31ab793c093ea90caa6135cac654d56a6123fe87d759b116b163a032d",
+  "lab_published.json": "6595e57a3c993895ec3f0ac15d2a4f58edffd3d731b3a1c9e9cd09ce262d77f3",
+  "next.json": "24b85e53c591a7797fac82f7a7324e11deee4d30576bf32313da032882731e25",
+  "pairs.json": "ebc620194d387faae744275a0cc07506d87d9cb0f4c58580329bf707ae55a370",
+  "proof.json": "91160ca1bf243c5c4e860ab0f0057c916541483f2bc948f4e529418282bdbdce",
+  "seeded.json": "60eff02dccceb384a17a0462ab3db9053a8b7df967915f2dcd84452c2572e0b3",
+  "story.json": "aad1e8274152ed7a96ec70d13e813ca3c3c9ab74565798ed938002b2ad72d0f1",
+  "targets.json": "667613b3a864908e656571927316fdb5ac95befbe56620878b9f8255363d914d",
+  "tools.json": "821c0ee3d1737265dd2d69975f051469952a64d007fde992a7b904452f522e1a",
+  "truth.json": "d3025c70e5d72726d0ee321c8bc7617bf02fee7a8422e1cfb09c0d044a99d2b2"
+ },
+ "inputs": [
+  "lab-corpus/diff_tools/out/pairs/15.3P-16.0RC1na/bindiff-noaddrnames/grade_breakdown.json",
+  "lab-corpus/diff_tools/out/pairs/15.3P-16.0RC1na/vt-default/grade_breakdown.json",
+  "lab-corpus/diff_tools/out/pairs/15.3Pi-16.0RC1Pina/bindiff-noaddrnames/grade_breakdown.json",
+  "lab-corpus/diff_tools/out/pairs/15.3Pi-16.0RC1Pina/vt-heap8g/grade_breakdown.json",
+  "lab-corpus/diff_tools/out/pairs/15.3Pinogs-16.0RC1Pinogs/bindiff-noaddrnames/grade_breakdown.json",
+  "lab-corpus/diff_tools/out/pairs/15.3Pinogs-16.0RC1Pinogs/vt-heap8g/grade_breakdown.json",
+  "lab-corpus/tool_loop/runs/NOASSERT/pair_15.3_P__16.0-RC1_Pnoassert-msvc14.51/grades.json",
+  "lab-corpus/tool_loop/runs/NOGS/pair_15.3_Piltcgnoassertnogs-msvc14.51__16.0-RC1_Piltcgnoassertnogs-msvc14.51/grades.json",
+  "lab-corpus/tool_loop/runs/PILTCG/pair_15.3_Piltcg-msvc14.51__16.0-RC1_Piltcgnoassert-msvc14.51/grades.json"
+ ]
+}

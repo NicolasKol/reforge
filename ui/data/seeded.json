@@ -1,0 +1,71 @@
+{
+ "source": "DIFF_TOOLS.md section 19; CONSOLIDATED_RESULTS.md rows C41 to C52",
+ "pair": "15.3_Piltcg → 16.0-RC1_Piltcgnoassert",
+ "starts": 33085,
+ "plain": {
+  "ghidra_right": 20769,
+  "bindiff": {
+   "right": 11630,
+   "wrong": 6095,
+   "nocp": 2507,
+   "other": 883,
+   "right_cov": 11536,
+   "functions": 27691,
+   "paired_right": 11536,
+   "own_functions": 9859,
+   "own_right": 7230,
+   "cg_functions": 14477,
+   "cg_right": 1370
+  },
+  "top_wrong": 4567
+ },
+ "seeded": {
+  "ghidra_right": 33085,
+  "seeds": 33241,
+  "seeds_not_starts": 16,
+  "missed_by_plain": {
+   "gap:import-thunk": 8,
+   "gap:lea-jmp": 10542,
+   "gap:leaf": 1749,
+   "gap:thunk": 40,
+   "gap:undecoded": 14
+  },
+  "bindiff": {
+   "right": 12590,
+   "wrong": 14963,
+   "nocp": 4947,
+   "other": 877,
+   "right_cov": 12495,
+   "functions": 27691,
+   "paired_right": 12495,
+   "own_functions": 9859,
+   "own_right": 7206,
+   "cg_functions": 14477,
+   "cg_right": 2281
+  },
+  "top": {
+   "right": 10173,
+   "wrong": 12295,
+   "nocp": 3350,
+   "other": 829,
+   "right_cov": 10078
+  }
+ },
+ "vt": {
+  "out_of_memory": true,
+  "heap_gb": 8,
+  "wall_s": 2020.8
+ },
+ "second_pair": {
+  "label": "15.2 → 15.3, no link-time code generation",
+  "bindiff": "no result",
+  "vt": "not run"
+ },
+ "matcher": {
+  "right": 18797,
+  "wrong": 1289,
+  "nocp": 2136,
+  "other": 15,
+  "right_cov": 18679
+ }
+}

@@ -1,17 +1,13 @@
-import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vite";
 
-// Local only: the dev server binds to loopback, and the app loads nothing
-// from outside its own origin (fonts come from node_modules, data from
-// public/data).
+// Static build: relative base so the bundle works from any GitHub Pages sub-path.
+// The data snapshot in ./data is served and copied as-is.
 export default defineConfig({
-  plugins: [react()],
-  server: { host: '127.0.0.1', port: 5173, strictPort: true },
-  preview: { host: '127.0.0.1', port: 4173, strictPort: true },
-  build: { chunkSizeWarningLimit: 900 },
-  test: {
-    environment: 'node',
-    include: ['tests/**/*.test.ts'],
-    testTimeout: 30000,
+  base: "./",
+  publicDir: "data",
+  build: {
+    target: "es2022",
+    chunkSizeWarningLimit: 2000,
   },
+  worker: { format: "es" },
 });

@@ -13,7 +13,7 @@ _Last verified: 2026-12-05_ against this tree.
 | [oracles.md](oracles.md) | DWARF, tree-sitter (C and C++) and PDB oracles; the source-to-binary joins |
 | [targets.md](targets.md) | source programs; GCC and MSVC builders and their configurations |
 | [bench.md](bench.md) | pipeline command line, FuncTier_gcc, FuncJudge_msvc and FuncJudge_gcc, NameJudge, naming, harnesses, lab, controls, outcome side, reports |
-| [ui.md](ui.md) | the static lab interface in `ui/` |
+| [ui.md](ui.md) | the lab web page in `ui/`: build, data snapshot, publishing |
 | [GLOSSARY.md](GLOSSARY.md) | every term the pages use, defined once |
 | [INSPECTOR_BOX_CHEATSHEET.md](INSPECTOR_BOX_CHEATSHEET.md) | commands for inspecting a binary by hand in the inspector container (one stale line about MinIO; the example binary is not in the repo) |
 | [MANUAL_ANALYSIS.md](MANUAL_ANALYSIS.md) | a generic guide to checking a DWARF alignment by hand |
