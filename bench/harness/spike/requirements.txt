@@ -1,0 +1,10 @@
+# Windows-arm spike.  Versions are the ones the reported numbers were produced with (Python 3.14.3).
+# oracle side (pe_min.py needs nothing; crosscheck.py disassembles with capstone)
+capstone==5.0.9
+# method under test: cd-toolbox/addrlib imports these
+pefile==2024.8.26
+numpy==2.5.5
+# only for ghidra_pe_trial.py, which imports the existing analyzer and join workers (repo pins)
+pydantic==2.12.5
+pyelftools==0.32
+pandas

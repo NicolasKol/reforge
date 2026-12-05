@@ -1,0 +1,139 @@
+{
+ "binary_type": "pe_x64_msvc",
+ "cells": [
+  {
+   "builder": {
+    "name": "build_godot",
+    "version": "0.1.0"
+   },
+   "config_dir": "P_editor",
+   "dependencies": {},
+   "job": {
+    "config": "P",
+    "config_dir": "P_editor",
+    "desc": "game-like: optimize=speed (/O2), lto=full (/GL + /LTCG), /OPT:REF /OPT:ICF",
+    "deviation": {
+     "extra_linkflags": "",
+     "no_gl_units": [],
+     "toolset_is_the_games": true,
+     "tree_moved_from": null,
+     "variant": ""
+    },
+    "lto": "full",
+    "optimize": "speed",
+    "release": "4.7.1",
+    "target": "editor",
+    "toolset_requested": "14.44.35207"
+   },
+   "release": "4.7.1",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35227 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.44.35227.0",
+    "msvc_toolset_version": "14.44.35207",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_godot",
+    "version": "0.1.0"
+   },
+   "config_dir": "noltcg_editor",
+   "dependencies": {},
+   "job": {
+    "config": "noltcg",
+    "config_dir": "noltcg_editor",
+    "desc": "as P, link-time code generation off (lto=none)",
+    "deviation": {
+     "extra_linkflags": "",
+     "no_gl_units": [],
+     "toolset_is_the_games": true,
+     "tree_moved_from": null,
+     "variant": ""
+    },
+    "lto": "none",
+    "optimize": "speed",
+    "release": "4.7.2",
+    "target": "editor",
+    "toolset_requested": "14.44.35207"
+   },
+   "release": "4.7.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35227 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.44.35227.0",
+    "msvc_toolset_version": "14.44.35207",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_godot",
+    "version": "0.1.0"
+   },
+   "config_dir": "noltcg_tmpl",
+   "dependencies": {},
+   "job": {
+    "config": "noltcg",
+    "config_dir": "noltcg_tmpl",
+    "desc": "as P, link-time code generation off (lto=none)",
+    "deviation": {
+     "extra_linkflags": "",
+     "no_gl_units": [],
+     "toolset_is_the_games": true,
+     "tree_moved_from": null,
+     "variant": ""
+    },
+    "lto": "none",
+    "optimize": "speed",
+    "release": "4.7.2",
+    "target": "template_release",
+    "toolset_requested": "14.44.35207"
+   },
+   "release": "4.7.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35227 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.44.35227.0",
+    "msvc_toolset_version": "14.44.35207",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_godot",
+    "version": "0.1.0"
+   },
+   "config_dir": "P_editor",
+   "dependencies": {},
+   "job": {
+    "config": "P",
+    "config_dir": "P_editor",
+    "desc": "game-like: optimize=speed (/O2), lto=full (/GL + /LTCG), /OPT:REF /OPT:ICF",
+    "deviation": {
+     "extra_linkflags": "",
+     "no_gl_units": [],
+     "toolset_is_the_games": true,
+     "tree_moved_from": null,
+     "variant": ""
+    },
+    "lto": "full",
+    "optimize": "speed",
+    "release": "4.7.2",
+    "target": "editor",
+    "toolset_requested": "14.44.35207"
+   },
+   "release": "4.7.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35227 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.44.35227.0",
+    "msvc_toolset_version": "14.44.35207",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  }
+ ],
+ "note": "one row per build receipt of the lab corpus; executables rebuild bit-identically, PDBs do not",
+ "target": "godot"
+}

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reforge"
+version = "2026.12"
+requires-python = ">=3.11"
+
+# Import roots. Released components and the pipeline stage packages keep one top-level name each
+# (oracle_dwarf, funcmatch_msvc, ...); everything else is addressed by its path (bench.naming, adapters.llm, ...).
+[tool.setuptools.packages.find]
+where = [
+    ".",
+    "oracles",
+    "toolbox/FuncMatch_msvc",
+    "toolbox/FuncProve_x64",
+    "adapters/ghidra_decompile",
+    "bench/FuncJudge_msvc",
+    "bench/FuncJudge_gcc",
+    "bench/NameJudge",
+    "bench/FuncTier_gcc",
+]
+include = [
+    "targets*", "adapters*", "bench*",
+    "oracle_*", "join_*",
+    "funcmatch_msvc*", "funcprove_x64*",
+    "analyzer_ghidra_decompile*",
+    "funcjudge_msvc*", "funcjudge_gcc*", "namejudge*",
+    "tier_complexity*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["oracles", "adapters", "bench", "toolbox", "targets", "tests"]
+pythonpath = [
+    ".",
+    "oracles",
+    "toolbox/FuncMatch_msvc",
+    "toolbox/FuncProve_x64",
+    "adapters/ghidra_decompile",
+    "bench/FuncJudge_msvc",
+    "bench/FuncJudge_gcc",
+    "bench/NameJudge",
+    "bench/FuncTier_gcc",
+]

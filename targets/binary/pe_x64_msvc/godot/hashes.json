@@ -1,0 +1,18 @@
+{
+ "4.7.1/P_editor": {
+  "exe_sha256": "d59764a1c714a072d09e69040c17c5cc65c9d082a566f4159075df672e77acf0",
+  "exe_size_bytes": 193955840
+ },
+ "4.7.2/P_editor": {
+  "exe_sha256": "e9570b94a3987d98a341567d6703d4821eed367ac8f05001a2fea895892ac02a",
+  "exe_size_bytes": 195513856
+ },
+ "4.7.2/noltcg_editor": {
+  "exe_sha256": "de92168868a26b5758f1b5db58b5dbea313e24bda3aaefd1092d9b1acd607063",
+  "exe_size_bytes": 163624960
+ },
+ "4.7.2/noltcg_tmpl": {
+  "exe_sha256": "ac60ea6239bd6b23fd09aca17a2e7b171fc5fc3f456ee766479fd4a3606d9699",
+  "exe_size_bytes": 71362560
+ }
+}

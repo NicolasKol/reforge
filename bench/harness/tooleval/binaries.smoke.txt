@@ -1,0 +1,5 @@
+# Smoke list: one small and one larger program at two levels.
+t01_crossfile_calls/O0/stripped/bin/t01_crossfile_calls
+t01_crossfile_calls/O2/stripped/bin/t01_crossfile_calls
+t12_state_machine/O1/stripped/bin/t12_state_machine
+t09_string_format/O3/stripped/bin/t09_string_format

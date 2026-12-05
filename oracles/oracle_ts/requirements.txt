@@ -1,0 +1,7 @@
+# Pinned: these are the versions the published artifacts were produced
+# with (see workers/oracle_dwarf/LOCK.md v0.1.2).  Change them only together
+# with a full re-run of the stages that import them.
+tree-sitter==0.25.2
+tree-sitter-c==0.24.1
+pydantic==2.12.5
+pytest>=7.0

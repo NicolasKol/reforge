@@ -1,0 +1,309 @@
+{
+ "binary_type": "pe_x64_msvc",
+ "cells": [
+  {
+   "cell": "O2_gl0_ref0_icf0_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref0_icf0_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref0_icf1_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref0_icf1_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref1_icf0_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref1_icf0_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref1_icf1_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl0_ref1_icf1_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref0_icf0_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref0_icf0_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref0_icf1_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref0_icf1_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref1_icf0_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref1_icf0_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "O2_gl1_ref1_icf1_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": true
+  },
+  {
+   "cell": "O2_gl1_ref1_icf1_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "O2",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref0_icf0_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref0_icf0_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref0_icf1_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref0_icf1_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref1_icf0_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref1_icf0_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref1_icf1_md",
+   "crt": "md",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl0_ref1_icf1_mt",
+   "crt": "mt",
+   "ltcg": false,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref0_icf0_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref0_icf0_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref0_icf1_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref0_icf1_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": false,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref1_icf0_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref1_icf0_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": false,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref1_icf1_md",
+   "crt": "md",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  },
+  {
+   "cell": "Od_gl1_ref1_icf1_mt",
+   "crt": "mt",
+   "ltcg": true,
+   "opt": "Od",
+   "opt_icf": true,
+   "opt_ref": true,
+   "primary": false
+  }
+ ],
+ "programs": [
+  "t01_virtual",
+  "t02_reflect",
+  "t03_msgtable",
+  "t04_gvars",
+  "t05_strings",
+  "t06_fold",
+  "t07_vfold"
+ ],
+ "target": "programs (targets/source/cpp)",
+ "toolchain": {
+  "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+  "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+  "msvc_toolset_version": "14.51.36231",
+  "windows_sdk_version": "10.0.26100.0"
+ }
+}

@@ -1,0 +1,91 @@
+# Tool-evaluation environments for REFORGE: Ghidra (two versions) and REA.
+#
+#   build everything:   docker compose -f adapters/images/compose.yaml build
+#   analyse the list:   docker compose -f adapters/images/compose.yaml up
+#
+# This file is independent of docker/docker-compose.yml and shares no volume,
+# network or container name with it.
+#
+# Every version below can be overridden from the environment, e.g.
+#   G122_VERSION=12.2.1 G122_BUILD_DATE=... G122_SHA256=... docker compose ... build ghidra-12.2
+# The values that were in force are written into each run's meta.json.
+
+name: reforge-tooleval
+
+x-pins:
+  # apt packages (unzip, python3, python3-venv, procps, strace) come from this
+  # snapshot.ubuntu.com timestamp.
+  apt_snapshot: &apt_snapshot ${APT_SNAPSHOT:-20261120T000000Z}
+
+x-ghidra-build: &ghidra-build
+  context: ../..
+  dockerfile: adapters/images/ghidra.Dockerfile
+
+x-run: &run
+  network_mode: none          # analysis never has network access
+  working_dir: /reforge
+  environment:
+    PYTHONPATH: /reforge:/reforge/bench/FuncJudge_gcc:/reforge/adapters/ghidra_decompile
+  volumes:
+    # Lab binaries and truth, read-only. Same container path as the pipeline's
+    # ghidra-worker uses, so recorded binary paths are comparable.
+    - ${LAB_SYNTHETIC:?set LAB_SYNTHETIC to the artifacts/synthetic folder}:/files/artifacts/synthetic:ro
+    # The repository (drivers, extra Ghidra scripts, grader, binary lists): read-only.
+    - ../..:/reforge:ro
+    # The only writable host folder.
+    - ${RESULTS_DIR:?set RESULTS_DIR to the folder that receives the results}:/results
+
+services:
+  # The environment behind the published and re-run artifacts.
+  ghidra-12.0.3:
+    <<: *run
+    image: reforge-tooleval/ghidra:${G1203_VERSION:-12.0.3}
+    build:
+      <<: *ghidra-build
+      args:
+        APT_SNAPSHOT: *apt_snapshot
+        JDK_IMAGE: ${G1203_JDK_IMAGE:-eclipse-temurin:21.0.10_7-jdk-noble@sha256:cfa5cae8f739b7b0113cd9410874718456b79a4f459e203aa0c5b6e7dcd1d7b2}
+        GHIDRA_VERSION: ${G1203_VERSION:-12.0.3}
+        GHIDRA_BUILD_DATE: ${G1203_BUILD_DATE:-20260210}
+        GHIDRA_SHA256: ${G1203_SHA256:-90d3fffb20b00030dcef8d2a24dd0f422d3a61e432b3ad43f77233ac6d667981}
+    command: ["python3", "-m", "adapters.ghidra_inventory.run_ghidra", "--list", "/reforge/bench/harness/tooleval/${BINLIST:-binaries.txt}", "--out", "/results/ghidra-${G1203_VERSION:-12.0.3}"]
+
+  # The release REA 6.10.1 requires; the stock-Ghidra control arm.
+  ghidra-12.2:
+    <<: *run
+    image: reforge-tooleval/ghidra:${G122_VERSION:-12.2}
+    build:
+      <<: *ghidra-build
+      args:
+        APT_SNAPSHOT: *apt_snapshot
+        JDK_IMAGE: ${G122_JDK_IMAGE:-eclipse-temurin:25.0.5.1_2-jdk-noble@sha256:c7eef3dfeb81468533ea48c67bddaa8c7ca916454259e4d0d734d12bcff8e125}
+        GHIDRA_VERSION: ${G122_VERSION:-12.2}
+        GHIDRA_BUILD_DATE: ${G122_BUILD_DATE:-20261016}
+        GHIDRA_SHA256: ${G122_SHA256:-2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67}
+    command: ["python3", "-m", "adapters.ghidra_inventory.run_ghidra", "--list", "/reforge/bench/harness/tooleval/${BINLIST:-binaries.txt}", "--out", "/results/ghidra-${G122_VERSION:-12.2}"]
+
+  # REA on top of the newer Ghidra.
+  rea:
+    <<: *run
+    image: reforge-tooleval/rea:${REA_VERSION:-6.10.1}-ghidra${G122_VERSION:-12.2}
+    build:
+      context: ../..
+      dockerfile: adapters/images/rea.Dockerfile
+      additional_contexts:
+        ghidra: service:ghidra-12.2
+      args:
+        NODE_VERSION: ${NODE_VERSION:-24.22.3}
+        NODE_SHA256: ${NODE_SHA256:-4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb}
+        REA_VERSION: ${REA_VERSION:-6.10.1}
+        REA_INTEGRITY: ${REA_INTEGRITY:-sha512-3AWrfFEXppvC98FWhZR2Tzulnqs5xJQrSKmAub6+QME/I58Pr3h8pHqqwM30z2DvlnIx/8Hsu8woMngfi4SNyg==}
+    command: ["python3", "-m", "adapters.rea.run_rea", "--list", "/reforge/bench/harness/tooleval/${BINLIST:-binaries.txt}", "--out", "/results/rea-${REA_VERSION:-6.10.1}"]
+
+  # Grades whatever the three arms left in the results folder.
+  grade:
+    <<: *run
+    image: reforge-tooleval/ghidra:${G122_VERSION:-12.2}
+    depends_on:
+      ghidra-12.0.3: {condition: service_completed_successfully}
+      ghidra-12.2: {condition: service_completed_successfully}
+      rea: {condition: service_completed_successfully}
+    command: ["python3", "-m", "funcjudge_gcc.grade", "--list", "/reforge/bench/harness/tooleval/${BINLIST:-binaries.txt}", "--results", "/results"]

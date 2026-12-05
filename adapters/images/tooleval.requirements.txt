@@ -1,0 +1,9 @@
+# Versions behind the published REFORGE artifacts (workers/*/requirements.txt):
+pydantic==2.12.5
+pyelftools==0.32
+# What pydantic 2.12.5 pulled in when the images were first built (2026-11-28),
+# pinned so that a rebuild resolves the same set:
+pydantic_core==2.41.5
+annotated-types==0.8.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0

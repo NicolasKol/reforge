@@ -1,0 +1,669 @@
+{
+ "binary_type": "pe_x64_msvc",
+ "cells": [
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "noicf",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "noicf",
+    "desc": "as P, identical-code folding off",
+    "ipo": true,
+    "release": "15.2",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "noicf-msvc14.44",
+   "job": {
+    "config": "noicf",
+    "config_dir": "noicf-msvc14.44",
+    "desc": "as P, identical-code folding off",
+    "ipo": true,
+    "release": "15.2",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "noltcg",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "noltcg",
+    "desc": "as P, link-time code generation off",
+    "ipo": false,
+    "release": "15.2",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "noltcg-msvc14.44",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "noltcg",
+    "config_dir": "noltcg-msvc14.44",
+    "desc": "as P, link-time code generation off",
+    "ipo": false,
+    "release": "15.2",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35227 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.44.35227.0",
+    "msvc_toolset_version": "14.44.35207",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "Od",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "Od",
+    "desc": "as P, unoptimised (/Od /Ob0)",
+    "ipo": true,
+    "release": "15.2",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Od-msvc14.44",
+   "job": {
+    "config": "Od",
+    "config_dir": "Od-msvc14.44",
+    "desc": "as P, unoptimised (/Od /Ob0)",
+    "ipo": true,
+    "release": "15.2",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "P",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "P",
+    "desc": "primary: /O2 /Ob2, LTCG on all project objects, /OPT:REF,ICF",
+    "ipo": true,
+    "release": "15.2",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "P-msvc14.44",
+   "job": {
+    "config": "P",
+    "config_dir": "P-msvc14.44",
+    "desc": "primary: /O2 /Ob2, LTCG on all project objects, /OPT:REF,ICF",
+    "ipo": true,
+    "release": "15.2",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.2",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "noicf",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "noicf",
+    "desc": "as P, identical-code folding off",
+    "ipo": true,
+    "release": "15.3",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "noicf-msvc14.44",
+   "job": {
+    "config": "noicf",
+    "config_dir": "noicf-msvc14.44",
+    "desc": "as P, identical-code folding off",
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "noltcg",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "noltcg",
+    "desc": "as P, link-time code generation off",
+    "ipo": false,
+    "release": "15.3",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "noltcg-msvc14.44",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "noltcg",
+    "config_dir": "noltcg-msvc14.44",
+    "desc": "as P, link-time code generation off",
+    "ipo": false,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35227 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.44.35227.0",
+    "msvc_toolset_version": "14.44.35207",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "Od",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "Od",
+    "desc": "as P, unoptimised (/Od /Ob0)",
+    "ipo": true,
+    "release": "15.3",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Od-msvc14.44",
+   "job": {
+    "config": "Od",
+    "config_dir": "Od-msvc14.44",
+    "desc": "as P, unoptimised (/Od /Ob0)",
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.1.0"
+   },
+   "config_dir": "P",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "P",
+    "desc": "primary: /O2 /Ob2, LTCG on all project objects, /OPT:REF,ICF",
+    "ipo": true,
+    "release": "15.3",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "P-msvc14.44",
+   "job": {
+    "config": "P",
+    "config_dir": "P-msvc14.44",
+    "desc": "primary: /O2 /Ob2, LTCG on all project objects, /OPT:REF,ICF",
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Pcg1-msvc14.44",
+   "job": {
+    "config": "Pcg1",
+    "config_dir": "Pcg1-msvc14.44",
+    "desc": "as P, link-time code generation single-threaded (/CGTHREADS:1)",
+    "deviation": "link-time code generation on one thread (/CGTHREADS:1) instead of the default",
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Piltcg",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "Piltcg",
+    "config_dir": "Piltcg",
+    "desc": "as P, linked with /LTCG:INCREMENTAL",
+    "iltcg": true,
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "default (highest installed)",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Piltcg-msvc14.44",
+   "job": {
+    "config": "Piltcg",
+    "config_dir": "Piltcg-msvc14.44",
+    "desc": "as P, linked with /LTCG:INCREMENTAL",
+    "iltcg": true,
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Piltcgnoassertnogs",
+   "dependencies": {
+    "baseline": "b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c",
+    "manifest_used_sha256": "4177cf85e89399822c52861f0cfc8d037d0621561027f8afa4edb3f2eb0a5c28",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "cmake_defs": [
+     "-DOPTION_USE_ASSERTS=OFF"
+    ],
+    "config": "Piltcgnoassertnogs",
+    "config_dir": "Piltcgnoassertnogs",
+    "desc": "as Piltcgnoassert, with stack-cookie checks off (/GS-) on OpenTTD's units",
+    "deviation": "Piltcg with OPTION_USE_ASSERTS=OFF given explicitly and /GS- on the project's C and C++ units",
+    "iltcg": true,
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "default (highest installed)",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Pnogl1-msvc14.44",
+   "job": {
+    "config": "Pnogl1",
+    "config_dir": "Pnogl1-msvc14.44",
+    "desc": "as P, but src/os/windows/win32_main.cpp compiled without /GL",
+    "deviation": "one translation unit (win32_main.cpp, the unit the 14.44 C1001 names) compiled with /GL-; all others /GL",
+    "hook": "nogl_win32_main.cmake",
+    "ipo": true,
+    "release": "15.3",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "15.3",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "P",
+   "dependencies": {
+    "baseline": "f3e10653cc27d62a37a3763cd84b38bca07c6075",
+    "manifest_used_sha256": "ba5fd871019d474346431f3afe51da17f4f6e9218a9a09dc9bbf21e899578804",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "config": "P",
+    "config_dir": "P",
+    "desc": "primary: /O2 /Ob2, LTCG on all project objects, /OPT:REF,ICF",
+    "ipo": true,
+    "release": "16.0-RC1",
+    "toolset_requested": "default (highest installed)",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "16.0-RC1",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "P-msvc14.44",
+   "job": {
+    "config": "P",
+    "config_dir": "P-msvc14.44",
+    "desc": "primary: /O2 /Ob2, LTCG on all project objects, /OPT:REF,ICF",
+    "ipo": true,
+    "release": "16.0-RC1",
+    "toolset_requested": "14.44",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "16.0-RC1",
+   "status": "BUILD_FAILED",
+   "toolchain": {}
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Piltcgnoassert",
+   "dependencies": {
+    "baseline": "f3e10653cc27d62a37a3763cd84b38bca07c6075",
+    "manifest_used_sha256": "ba5fd871019d474346431f3afe51da17f4f6e9218a9a09dc9bbf21e899578804",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "cmake_defs": [
+     "-DOPTION_USE_ASSERTS=OFF"
+    ],
+    "config": "Piltcgnoassert",
+    "config_dir": "Piltcgnoassert",
+    "desc": "as Piltcg (/LTCG:INCREMENTAL), with OPTION_USE_ASSERTS=OFF pinned",
+    "deviation": "Piltcg with OPTION_USE_ASSERTS=OFF given explicitly",
+    "iltcg": true,
+    "ipo": true,
+    "release": "16.0-RC1",
+    "toolset_requested": "default (highest installed)",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "16.0-RC1",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Piltcgnoassertnogs",
+   "dependencies": {
+    "baseline": "f3e10653cc27d62a37a3763cd84b38bca07c6075",
+    "manifest_used_sha256": "ba5fd871019d474346431f3afe51da17f4f6e9218a9a09dc9bbf21e899578804",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "cmake_defs": [
+     "-DOPTION_USE_ASSERTS=OFF"
+    ],
+    "config": "Piltcgnoassertnogs",
+    "config_dir": "Piltcgnoassertnogs",
+    "desc": "as Piltcgnoassert, with stack-cookie checks off (/GS-) on OpenTTD's units",
+    "deviation": "Piltcg with OPTION_USE_ASSERTS=OFF given explicitly and /GS- on the project's C and C++ units",
+    "iltcg": true,
+    "ipo": true,
+    "release": "16.0-RC1",
+    "toolset_requested": "default (highest installed)",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "16.0-RC1",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  },
+  {
+   "builder": {
+    "name": "build_openttd",
+    "version": "0.2.0"
+   },
+   "config_dir": "Pnoassert",
+   "dependencies": {
+    "baseline": "f3e10653cc27d62a37a3763cd84b38bca07c6075",
+    "manifest_used_sha256": "ba5fd871019d474346431f3afe51da17f4f6e9218a9a09dc9bbf21e899578804",
+    "triplet": "x64-windows-static-md"
+   },
+   "job": {
+    "cmake_defs": [
+     "-DOPTION_USE_ASSERTS=OFF"
+    ],
+    "config": "Pnoassert",
+    "config_dir": "Pnoassert",
+    "desc": "as P, with OPTION_USE_ASSERTS=OFF pinned (the 15.2/15.3 default)",
+    "deviation": "OPTION_USE_ASSERTS=OFF given explicitly (16.0-RC1 defaults to ON, 15.2/15.3 to OFF)",
+    "ipo": true,
+    "release": "16.0-RC1",
+    "toolset_requested": "default (highest installed)",
+    "triplet": "x64-windows-static-md"
+   },
+   "release": "16.0-RC1",
+   "status": "SUCCESS",
+   "toolchain": {
+    "cl_banner": "Microsoft (R) C/C++ Optimizing Compiler Version 19.51.36244 for x64",
+    "link_banner": "Microsoft (R) Incremental Linker Version 14.51.36244.0",
+    "msvc_toolset_version": "14.51.36231",
+    "windows_sdk_version": "10.0.26100.0"
+   }
+  }
+ ],
+ "note": "one row per build receipt of the lab corpus; executables rebuild bit-identically, PDBs do not",
+ "target": "openttd"
+}

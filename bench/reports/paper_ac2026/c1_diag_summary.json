@@ -1,0 +1,14 @@
+{
+  "codebert_norm": {
+    "auc": 0.6435,
+    "f1zero_above_p95": 0.0756
+  },
+  "codebert_whitened": {
+    "auc": 0.6548,
+    "f1zero_above_p95": 0.0695
+  },
+  "bge": {
+    "auc": 0.7784,
+    "f1zero_above_p95": 0.1926
+  }
+}

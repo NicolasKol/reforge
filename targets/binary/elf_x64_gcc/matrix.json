@@ -1,0 +1,243 @@
+{
+ "binary_type": "elf_x64_gcc",
+ "note": "the corpus behind the thesis and the AC 2026 paper (data release data-v1.0)",
+ "profile_ids": [
+  "linux-x86_64-elf-gcc-c"
+ ],
+ "programs": {
+  "t01_crossfile_calls": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "9ee1c16feab2b208369c3672c73ae6d890f49db7cd963ac072ed66e19ecf174b",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t02_shared_header_macros": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "ef1d23d413a3ef39b9dd84fa0f6d939a5875abf71f61a26c919a8d39778e15c8",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t03_header_dominant": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "4067a34a60727c88585b0e64227b0248394af20ee018d4d70807c40b991381ce",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t04_static_dup_names": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "a2c19670c2b208c271bbe750647e0760425ae214174bf429d40768651158cc1a",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t05_fptr_callbacks": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "47d4b489442881ce8eff32da7e252c1294a6387288220bed734fb3994354363c",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t06_recursion_inline": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "edf6abbe995f78aaefedaa5bd4d296759d71b045dd241ee64d0e9d50d4efc6ed",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t07_switch_parser": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "0e8aa65fad53369c2bf01ac54d5a85cc2b06a25d4a0756d7c6989a0f5d8811bf",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t08_loop_heavy": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "7b1eb46f868e40cf67e99289691c248a9f2dbe519533455d8223c06ce843eaed",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t09_string_format": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "b79824234dce4ef457f165b8b21f272fc8eecc850230aa51a490b630dba66c17",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t10_math_libm": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "78a3bdf0118b72e68c0f6aa981f05bc55ccfaab7ec17fa7f7a92bb45cc86edbc",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t11_mixed_stress": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "caef216f701401b67c9d1c23966cc6443c759753a5dd6f4ad580a6b1bd893212",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t12_state_machine": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "b9d81af0546d741bca1947ec549a97cef3cc756631930b6abff058e8cac9c61b",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t13_goto_labels": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "30059ce0c393c9d13f9558527b14583ec8450a9370b2c365cf4c940bdc96e032",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t14_anon_aggregates": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "99a2cfa1bf30fa94521b58b3081ac8a2a8c15fc5e4643c17724c4eea9e8d83bd",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  },
+  "t15_deep_nesting": {
+   "optimizations": [
+    "O0",
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "snapshot_sha256": "a7d4a04fd685ea9c4388edc7cd33490b8c44f13384125d31e452d34a312a581f",
+   "status": "SUCCESS",
+   "variants": [
+    "debug",
+    "release",
+    "stripped"
+   ]
+  }
+ },
+ "target": "test programs (targets/source/c/test)",
+ "toolchain": {
+  "arch": "x86_64",
+  "binutils_version": "GNU ld (GNU Binutils for Debian) 2.44",
+  "gcc_version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "kernel": "5.15.146.1-microsoft-standard-WSL2",
+  "os_release": "Debian GNU/Linux 13 (trixie)",
+  "strip_version": "GNU strip (GNU Binutils for Debian) 2.44"
+ }
+}

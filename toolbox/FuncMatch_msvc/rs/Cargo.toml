@@ -1,0 +1,15 @@
+[package]
+name = "funcmatch_msvc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+blake2 = "=0.10.6"
+rustc-hash = "=2.1.1"
+siphasher = "=1.0.4"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = 1

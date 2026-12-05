@@ -1,0 +1,83 @@
+services:
+  # =============================================================================
+  # Pipeline - stages 2-5, rescoring and the LLM runner, one-shot:
+  #   docker compose run --rm pipeline oracle-dwarf --optimization-level O0
+  #   docker compose run --rm --entrypoint python pipeline -m bench.naming.results_store score --all
+  # =============================================================================
+  pipeline:
+    build:
+      context: ..
+      dockerfile: bench/pipeline/Dockerfile
+    profiles: ["run"]
+    environment:
+      - REFORGE_ARTIFACTS=/files/artifacts
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+    volumes:
+      - ./local-files:/files
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - reforge-network
+
+  # =============================================================================
+  # Builder - C builds, one-shot: docker compose run --rm builder [job.json ...]
+  # (with no argument it builds every job waiting in local-files/artifacts/build_jobs)
+  # =============================================================================
+  builder:
+    build:
+      context: ../targets/binary/elf_x64_gcc/builder
+      dockerfile: Dockerfile
+    profiles: ["build"]
+    environment:
+      - BUILDER_WORKSPACE=/tmp/reforge_builds
+      - ARTIFACTS_PATH=/files/artifacts
+    volumes:
+      - ./local-files:/files
+      - builder_workspace:/tmp/reforge_builds
+    networks:
+      - reforge-network
+
+  # =============================================================================
+  # Inspector Box
+  # =============================================================================
+  inspector-box:
+    image: ubuntu:22.04
+    container_name: reforge-inspector-box
+    command: sleep infinity
+    networks:
+      - reforge-network
+    volumes:
+      - ./local-files:/files
+
+  # =============================================================================
+  # Ghidra Headless Worker - Decompilation 
+  # =============================================================================
+  ghidra-worker:
+    image: blacktop/ghidra:latest
+    container_name: reforge-ghidra-worker
+    restart: unless-stopped
+    networks:
+      - reforge-network
+    volumes:
+      - ./local-files:/files
+      - ghidra_projects:/ghidra/projects
+      - ghidra_tmp:/tmp
+    environment:
+      - TZ=${TIMEZONE:-Europe/Berlin}
+    command: sleep infinity
+
+
+# =============================================================================
+# Volumes & Networks
+# =============================================================================
+volumes:
+  builder_workspace:
+    name: reforge_builder_workspace
+  ghidra_projects:
+    name: reforge_ghidra_projects
+  ghidra_tmp:
+    name: reforge_ghidra_tmp
+
+networks:
+  reforge-network:
+    name: reforge-network
+    driver: bridge

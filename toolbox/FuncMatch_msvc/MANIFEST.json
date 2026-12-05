@@ -1,0 +1,75 @@
+{
+ "extract_version": 5,
+ "front_end_ported_from": {
+  "cdaddr_sha256": "4ba001016b4f031327e69dbd8ca5925d0831b9c0cc2ada213b8135b0d3acf016",
+  "cdfunc_sha256": "bf297b24286b1dee49e3123adcf792b75395aab34ba57112bc2ffb1840ada877",
+  "git_head": "701b6be121ff568b8eebb3e696c2e849be628bfe",
+  "repository": "cd-toolbox addrlib (ported into funcmatch_msvc.front)"
+ },
+ "ident_defaults": {
+  "hash_min_n": 6,
+  "max_depth": 6,
+  "routes": [
+   "vslot",
+   "str",
+   "strtab",
+   "vtst",
+   "imp",
+   "callee",
+   "only",
+   "cref",
+   "tab"
+  ],
+  "tab_max": 512
+ },
+ "match_defaults": {
+  "compat_ratio": 0.5,
+  "fuzzy_max_df": 64,
+  "fuzzy_min_n": 8,
+  "fuzzy_t": 0.6,
+  "fuzzy_topk": 16,
+  "fuzzy_window": 0.3,
+  "min_n": 6,
+  "order_max_run": 64,
+  "prop_rounds": 20,
+  "steps": [
+   "V",
+   "H",
+   "S",
+   "T",
+   "G",
+   "I",
+   "C",
+   "D",
+   "F",
+   "O"
+  ]
+ },
+ "name": "FuncMatch_msvc",
+ "output_identical_to": "tool_loop-v2 (2026-12-02), byte for byte at PYTHONHASHSEED=0",
+ "packages": {
+  "capstone": "5.0.7",
+  "numpy": "2.5.5",
+  "pefile": "2024.8.26"
+ },
+ "rust_files": {
+  "rs/Cargo.lock": "e626651f109f303436d5fec483308f30c968a5f16a88977368be9fc2a367ac2f",
+  "rs/Cargo.toml": "0c9bd80e994d002e6db5972ceeb151d83942b9e11f07bd2f58b58d55256d6f14",
+  "rs/src/main.rs": "58bec3ce76b66f1a000cca20e0b5b37f0a169205f7f1fb2fbf95e7fbdb4db76e",
+  "rs/src/matcher.rs": "f357575e5b54b12f2442fcfc1ba0b3586fbac6bf5bf0b382c94366f6215f00f8",
+  "rs/src/pkl.rs": "b6e8f9db30362336380cc031451923a2a7394513ee91c53fafffd4bedb6a7b68",
+  "rs/src/pyset.rs": "1330f171593f44651ce9f1aadf281b7cb74778ea527a595d821e892cfd505ad9",
+  "rs/src/side.rs": "b7e42f37238cbee248e87f36134133f35552025c9f2acd43e24670962b5f5737"
+ },
+ "tool_files": {
+  "funcmatch_msvc/extract.py": "75c30599fb3db062f34905fa021003c80e961f092c8550e3013b3b421b65ad02",
+  "funcmatch_msvc/front/baseline.py": "876f9a72078fd72ad1ba25b47d272ad54514ff2c682d12e40245edcbc801084e",
+  "funcmatch_msvc/front/pe_funcs.py": "a0a5f53752659df07732d8b899b4adeb4f15c7bb39adc5caa9640a170edcf98c",
+  "funcmatch_msvc/front/pe_image.py": "e3e7f1b3d09eca64dd8caae19f1a5c3bc6b8b2fe6b9237fba5f58498bfec1be7",
+  "funcmatch_msvc/ident.py": "f8a991b81bbb69c88361d2afc9e9589f38d9f7e8ce3d05f0a319c14e120f00a3",
+  "funcmatch_msvc/match.py": "322fe5c7144ebc5ec29024ca1a3a5de1f5caf5b9f427ab25a43f8c1b19ac8a35",
+  "funcmatch_msvc/msvc_demangle.py": "21e8f81c395138f9ffa5b5f3312cf1e052288abef1cf07d3623a7a5fb33cfeea",
+  "funcmatch_msvc/run_loop.py": "c66d202b2343ee268ddf7c4c3ee4ac3fb638d83671c5337395545e932eb2c669"
+ },
+ "version": "3.0.0"
+}

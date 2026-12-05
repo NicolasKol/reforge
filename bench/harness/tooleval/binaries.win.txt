@@ -1,0 +1,7 @@
+# Windows PE lab binaries for Part 4 (copies of the Windows-arm session's PDB-less 'analyst' executables).
+# <program>/<build cell>/analyst/<program>.exe
+t01_virtual/Od_gl0_ref0_icf0_md/analyst/t01_virtual.exe
+t01_virtual/O2_gl1_ref1_icf1_md/analyst/t01_virtual.exe
+t06_fold/Od_gl0_ref0_icf0_md/analyst/t06_fold.exe
+t06_fold/O2_gl1_ref1_icf1_md/analyst/t06_fold.exe
+t01_virtual/O2_gl1_ref1_icf1_mt/analyst/t01_virtual.exe

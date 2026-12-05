@@ -1,0 +1,66 @@
+{
+ "15.2/Od": {
+  "exe_sha256": "0f6746081daa3096916b7a9e4274fe0bbb0427cd7ad63b50a12456e20650c662",
+  "exe_size_bytes": 16731136
+ },
+ "15.2/P": {
+  "exe_sha256": "bad77740b2bd31d71a139ff2aae08f5a90b1f99c2d032d73047eddda69b76af0",
+  "exe_size_bytes": 10534400
+ },
+ "15.2/noicf": {
+  "exe_sha256": "302171c303c87122148ac3da9dbea144685c5175996de2657c4869bd40e62443",
+  "exe_size_bytes": 11761664
+ },
+ "15.2/noltcg": {
+  "exe_sha256": "bdea34341b1192b1a824628f43f67fdc4620d751e10bfd9ff84dd1d63c8ddab8",
+  "exe_size_bytes": 10250752
+ },
+ "15.2/noltcg-msvc14.44": {
+  "exe_sha256": "ee69fa2186991a26d879639afe27d476e95ed92dde6ebda09ca3f1b28e2dbaf1",
+  "exe_size_bytes": 10341888
+ },
+ "15.3/Od": {
+  "exe_sha256": "24389083ef22e09911307bde946e81448399ea5dd0e12db3f07dfea6a0c6bebb",
+  "exe_size_bytes": 16732672
+ },
+ "15.3/P": {
+  "exe_sha256": "cd47a7a64211bca4a7cdbbbea125e870084b923b6e307fe0b10c29d8983c2240",
+  "exe_size_bytes": 10531840
+ },
+ "15.3/Piltcg": {
+  "exe_sha256": "c9c159c07fed2323b5b7584ef5af5ab116f238078bdb03e931d050df9015f047",
+  "exe_size_bytes": 10416640
+ },
+ "15.3/Piltcgnoassertnogs": {
+  "exe_sha256": "e2c68dbf948334450416d480878ee41c634b0c9301e054c952d7a90734f2f259",
+  "exe_size_bytes": 10364928
+ },
+ "15.3/noicf": {
+  "exe_sha256": "94484ff96f1dd82f107ae2fb3bd300f62aae1b0f7ea4f3057b736374d1f7d1aa",
+  "exe_size_bytes": 11759104
+ },
+ "15.3/noltcg": {
+  "exe_sha256": "2005abeb1647e9ffb73a864b93ee41e68e5db493e299591fc61224bc8509a09e",
+  "exe_size_bytes": 10250752
+ },
+ "15.3/noltcg-msvc14.44": {
+  "exe_sha256": "79b6c436dd5c28809d4ef806a7cbcd5d59f043d688353a8fff9b0f90546a098d",
+  "exe_size_bytes": 10341376
+ },
+ "16.0-RC1/P": {
+  "exe_sha256": "2c6ed4ceccf01223d6148521aa8835e04f7048d4a25250cce7816cf91ea490cf",
+  "exe_size_bytes": 11575296
+ },
+ "16.0-RC1/Piltcgnoassert": {
+  "exe_sha256": "ebd033104db32d80a5273e04b33d470081cc0d66de2b2fa1f6ef4b7547e40ff5",
+  "exe_size_bytes": 10646016
+ },
+ "16.0-RC1/Piltcgnoassertnogs": {
+  "exe_sha256": "2f6f2b45d8881ac03f20ce4c652894d93ce0bed9a195d1e80a615efe57197928",
+  "exe_size_bytes": 10637824
+ },
+ "16.0-RC1/Pnoassert": {
+  "exe_sha256": "80ea2bc35175a1a8a6c207788e0b96d335de1a4b37fc1ab4fb4a862c3c1b1edf",
+  "exe_size_bytes": 10727424
+ }
+}
