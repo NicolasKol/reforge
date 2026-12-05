@@ -5,17 +5,25 @@
    "group": "decided",
    "title": "The journal paper",
    "text": "The extended version of the REFORGE paper. It adds the Windows builds, the matcher and the proof checker to the original lab.",
-   "state": "results frozen on 4 December 2026; the text is being written",
-   "waits": "the writing, and a list of open decisions on which numbers to quote and what to include",
-   "source": "docs/paper/README.md; docs/paper/open_decisions.md sections A to E"
+   "state": "results frozen on 4 December 2026; a full draft exists since 5 December 2026",
+   "waits": "review of the draft, and the move to the journal's layout",
+   "source": "docs/paper/README.md; the draft of 5 December 2026"
   },
   {
    "group": "decided",
-   "title": "A public release",
-   "text": "The repository, the tools under their names (FuncMatch_msvc pairs functions, FuncProve_x64 checks behaviour, FuncJudge_msvc grades), and this page as a static site.",
-   "state": "decided, not scheduled",
-   "waits": "the paper, and five release checks that are still open",
-   "source": "docs/repo/README.md; docs/paper/open_decisions.md section F"
+   "title": "More tools",
+   "text": "More tools for the toolbox, next to the ones on these pages: FuncMatch_msvc pairs functions, FuncProve_x64 checks behaviour, FuncJudge_msvc grades. Which tool comes first is not decided.",
+   "state": "direction set on 6 December 2026; nothing is scheduled",
+   "waits": "a choice of the first tool",
+   "source": "the author's decision of 6 December 2026"
+  },
+  {
+   "group": "decided",
+   "title": "Other compilers",
+   "text": "So far it is GCC on Linux for the C programs and MSVC on Windows for the two C++ projects. The same loop is to be set up for other compilers, and for what changes with them: the linker, the platform and the build settings.",
+   "state": "direction set on 6 December 2026; nothing is scheduled",
+   "waits": "a choice of the first compiler",
+   "source": "the author's decision of 6 December 2026"
   },
   {
    "group": "decided",
