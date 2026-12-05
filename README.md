@@ -99,8 +99,10 @@ The C arm was first described in:
 
 The original notebooks behind the pipeline statistics and the figures are in `bench/reports/thesis/`, with their
 outputs as they were produced. They are kept as records and do not run against this tree as they are. Scripts that
-reproduce the paper's analyses from the data release are in `bench/reports/paper_ac2026/`. The code as it stood
-for the paper, with the later corrections, is on the branch `fix/post-publication-errata`.
+reproduce the paper's analyses from the data release are in `bench/reports/paper_ac2026/`.
+
+The code as it stood for the paper is at the tag `paper-ac2026`. The same code with the corrections made after
+publication is at `errata-2026-11-27`.
 
 ## License
 
