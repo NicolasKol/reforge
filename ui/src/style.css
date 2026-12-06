@@ -234,6 +234,14 @@ button {
 .trail li.live .pt { border-color: var(--ink); }
 .trail li.live a { color: var(--ink-2); text-decoration: none; border-radius: 3px; }
 .trail li.live a:hover { color: var(--ink); }
+/* the point belongs to the link: its click area covers the whole station, point and label,
+   with a margin around the small point. Nothing moves; the area lies over the list item. */
+.trail li.live a::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.3rem -0.15rem;
+}
+.trail li.live:not(.current):has(a:hover) .pt { background: var(--rule-2); }
 .trail li.current .pt { background: var(--ink); }
 .trail li.current a { color: var(--ink); font-weight: 600; }
 
@@ -989,6 +997,8 @@ h1 {
   .top { gap: 0.8rem; padding-top: 0.9rem; }
   .theme-word { display: none; }
   .trail li { font-size: 0.68rem; letter-spacing: 0.02em; }
+  /* seven stations side by side: no margin to the sides, or neighbours would overlap */
+  .trail li.live a::before { inset: -0.5rem 0 -0.15rem; }
   /* seven labels need the whole row on a phone; the stations themselves are the way to step */
   .trail-step { display: none; }
   .head { margin-top: 1.8rem; }
